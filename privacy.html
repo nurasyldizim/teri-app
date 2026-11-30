@@ -30,7 +30,7 @@
 <!-- ================= RU ================= -->
 <section class="lang" id="ru" lang="ru">
 <h1>Политика конфиденциальности Teri</h1>
-<p class="muted">Действует с 29 октября 2026 года. Обновлена 26 ноября 2026 года.</p>
+<p class="muted">Действует с 29 октября 2026 года. Обновлена 30 ноября 2026 года.</p>
 
 <p>Teri — мобильное приложение интернет-магазина корейской косметики Teri в Казахстане. Оно помогает подобрать уход за кожей и заказать средства из нашего магазина. Здесь написано, какие данные мы получаем, зачем, кому их передаём и как их удалить.</p>
 <p>Вопросы о данных: <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
@@ -54,6 +54,8 @@
 <p>Даты цикла хранятся только в вашем телефоне: Teri не отправляет их на сервер, магазин их не видит. Если перед анализом вы укажете фазу цикла, она передаётся вместе с фото только для этого анализа и не сохраняется.</p>
 <h3>План ухода и активность</h3>
 <p>Средства на вашей полке, отметки о выполненных шагах, напоминания, достижения, бонусы и промокоды.</p>
+<h3>Погода для кожи</h3>
+<p>С версии 1.0.8 приложение показывает погоду для ухода за кожей — УФ-индекс, влажность и температуру. Для этого нужен город, который вы выбрали, или — если вы нажали «Определить моё место» и разрешили это в телефоне — ваше примерное место. Телефон округляет координаты примерно до 10 км, и только такая точка уходит на наш сервер; точное местоположение мы не получаем. Место хранится в памяти телефона и уточняется, пока телефон это разрешает. Наш сервер не записывает его в аккаунт: прогноз для этой точки он хранит до 3 часов без связи с аккаунтом. Доступ к местоположению можно в любой момент отключить в настройках телефона.</p>
 <h3>Заказы</h3>
 <p>Имя, телефон, город и адрес доставки, комментарий курьеру, товары и суммы, способ оплаты; номер Kaspi, если вы оплачиваете счётом Kaspi; чек об оплате (фото или PDF), если вы его прикрепляете. С версии 1.0.6 при оформлении заказа мы сохраняем ваши отметки согласия с офертой и на обработку персональных данных — с датой, временем и версиями документов; если в заказе есть товар с коротким сроком годности — отметку о том, что вы ознакомлены с его датой.</p>
 <h3>Обращения по заказам</h3>
@@ -72,6 +74,7 @@
 <ul>
   <li>подобрать уход по анализу кожи и анкете;</li>
   <li>сохранить ваш план ухода, полку и напоминания;</li>
+  <li>показать погоду для ухода за кожей там, где вы находитесь, или в выбранном городе;</li>
   <li>принять, оплатить и доставить заказ и связаться с вами по заказу;</li>
   <li>рассмотреть обращения по заказам, оформить возврат или обмен;</li>
   <li>хранить подтверждение ваших согласий;</li>
@@ -79,7 +82,7 @@
   <li>понимать по обезличенной статистике, какими функциями пользуются, и улучшать приложение;</li>
   <li>защищать приложение от злоупотреблений — например, ограничивать число кодов подтверждения.</li>
 </ul>
-<p>Основание — ваше согласие (ст. 7 и 8 Закона РК «О персональных данных и их защите»): на анализ фото — перед первым анализом; на обработку данных заказа — отметкой при оформлении; на уведомления — разрешением телефона; на новости и акции — переключателем в профиле.</p>
+<p>Основание — ваше согласие (ст. 7 и 8 Закона РК «О персональных данных и их защите»): на анализ фото — перед первым анализом; на обработку данных заказа — отметкой при оформлении; на уведомления — разрешением телефона; на определение примерного места для погоды — нажатием «Определить моё место» и разрешением телефона; на новости и акции — переключателем в профиле.</p>
 
 <h2>3. Кому передаются данные</h2>
 <p>Только сервисам, которые обслуживают приложение:</p>
@@ -87,6 +90,7 @@
   <li><b>Supabase</b> — база данных и вход в аккаунт; серверы в Евросоюзе (Франкфурт, Германия);</li>
   <li><b>Anthropic</b> (США) — анализ фото лица. По условиям Anthropic данные, полученные через его сервис, не используются для обучения моделей и удаляются в течение 30 дней;</li>
   <li><b>PostHog</b> — обезличенная статистика использования приложения Teri (с версии 1.0.5); серверы в Евросоюзе (Франкфурт, Германия), хранится около года;</li>
+  <li><b>MET Norway</b> (Норвегия) — прогноз погоды. Наш сервер спрашивает его о центре выбранного города или о точке, округлённой примерно до 10 км, — без данных аккаунта и без IP-адреса телефона; персональных данных MET Norway не получает;</li>
   <li><b>Expo</b> (США), <b>Apple</b> и <b>Google</b> — доставка push-уведомлений;</li>
   <li><b>Apple</b> и <b>Google</b> — вход в аккаунт, если вы его выбрали;</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> или SMS-оператор — доставка кода подтверждения номера;</li>
@@ -99,7 +103,7 @@
 <p>Передача данных в Германию и США — трансграничная; она осуществляется с вашего согласия (ст. 16 Закона РК «О персональных данных и их защите»).</p>
 
 <h2>4. Хранение и удаление</h2>
-<p>Данные хранятся, пока у вас есть аккаунт. Удалить его можно в приложении: <b>Профиль → «Удалить аккаунт»</b>. Удаляются профиль, анализы кожи, план ухода, полка, напоминания, бонусы, отзывы и токены уведомлений. Заказы остаются в учёте магазина (номер, товары, суммы) — без вашего имени, телефона и адреса; у оплаченного заказа, который ещё в пути, они удаляются после доставки. Записи о согласиях остаются вместе с заказами. Обращения по заказам с фото и ответами магазина остаются без привязки к аккаунту, без имени и телефона — в течение общего срока исковой давности (три года, ст. 178 Гражданского кодекса РК). Купленные подарочные сертификаты остаются действительными для получателя. Если вы не можете открыть приложение, напишите нам — удалим вручную. Даты цикла и «Фото до и после» хранятся только в телефоне и удаляются вместе с приложением. Обезличенная статистика не связана с аккаунтом, поэтому удаляется не вместе с ним, а автоматически — примерно через год. Пошагово: <a href="delete-account.html#ru">удаление аккаунта</a>.</p>
+<p>Данные хранятся, пока у вас есть аккаунт. Удалить его можно в приложении: <b>Профиль → «Удалить аккаунт»</b>. Удаляются профиль, анализы кожи, план ухода, полка, напоминания, бонусы, отзывы и токены уведомлений. Заказы остаются в учёте магазина (номер, товары, суммы) — без вашего имени, телефона и адреса; у оплаченного заказа, который ещё в пути, они удаляются после доставки. Записи о согласиях остаются вместе с заказами. Обращения по заказам с фото и ответами магазина остаются без привязки к аккаунту, без имени и телефона — в течение общего срока исковой давности (три года, ст. 178 Гражданского кодекса РК). Купленные подарочные сертификаты остаются действительными для получателя. Если вы не можете открыть приложение, напишите нам — удалим вручную. Даты цикла и «Фото до и после» хранятся только в телефоне и удаляются вместе с приложением. Примерное место для погоды тоже хранится только в телефоне: оно удаляется вместе с приложением или заменяется, когда вы выбираете город. Обезличенная статистика не связана с аккаунтом, поэтому удаляется не вместе с ним, а автоматически — примерно через год. Пошагово: <a href="delete-account.html#ru">удаление аккаунта</a>.</p>
 
 <h2>5. Ваши права</h2>
 <p>Вы вправе знать, какие ваши данные мы обрабатываем; требовать их изменения, дополнения, блокирования или уничтожения; отозвать согласие — напишите на <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a>. После отзыва обработка прекращается в течение 15 рабочих дней, если хранение данных не требуется по закону, или вы получаете мотивированный отказ. Согласие нельзя отозвать в части, нужной для исполнения ещё не завершённого заказа. Вы вправе обжаловать действия с вашими данными в уполномоченный орган по защите персональных данных или в суд.</p>
@@ -120,7 +124,7 @@
 <!-- ================= KK ================= -->
 <section class="lang" id="kk" lang="kk">
 <h1>Teri құпиялылық саясаты</h1>
-<p class="muted">2026 жылғы 29 қазаннан бастап күшінде. 2026 жылғы 26 қарашада жаңартылды.</p>
+<p class="muted">2026 жылғы 29 қазаннан бастап күшінде. 2026 жылғы 30 қарашада жаңартылды.</p>
 
 <p>Teri — Қазақстандағы Teri корей косметикасы интернет-дүкенінің мобильді қосымшасы. Ол теріге күтім таңдауға және дүкеніміздегі өнімдерге тапсырыс беруге көмектеседі. Мұнда біз қандай деректер алатынымыз, не үшін, кімге беретініміз және оларды қалай жоюға болатыны жазылған.</p>
 <p>Деректер туралы сұрақтар: <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
@@ -144,6 +148,8 @@
 <p>Цикл күндері тек телефоныңызда сақталады: Teri оларды серверге жібермейді, дүкен оларды көрмейді. Талдау алдында цикл фазасын көрсетсеңіз, ол суретпен бірге тек осы талдау үшін беріледі және сақталмайды.</p>
 <h3>Күтім жоспары және белсенділік</h3>
 <p>Сөредегі өнімдер, орындалған қадамдар белгілері, еске салғыштар, жетістіктер, бонустар мен промокодтар.</p>
+<h3>Тері үшін ауа райы</h3>
+<p>1.0.8 нұсқасынан бастап қосымша тері күтіміне арналған ауа райы болжамын — УК индексін, ылғалдылық пен температураны көрсетеді. Ол үшін сіз таңдаған қала немесе — «Орналасқан жерімді анықтау» батырмасын басып, телефонда рұқсат берсеңіз — шамамен орныңыз қажет. Телефон координаттарды шамамен 10 км-ге дейін дөңгелектейді, біздің серверге тек осындай нүкте жіберіледі; нақты орналасқан жеріңізді біз алмаймыз. Орын телефонның жадында сақталады және телефон рұқсат етіп тұрғанда нақтыланады. Біздің сервер оны аккаунтқа жазбайды: осы нүктенің ауа райы болжамын аккаунтпен байланыстырмай 3 сағатқа дейін сақтайды. Орналасқан жерге рұқсатты телефон баптауларында кез келген уақытта өшіруге болады.</p>
 <h3>Тапсырыстар</h3>
 <p>Аты-жөні, телефон, қала мен жеткізу мекенжайы, курьерге пікір, тауарлар мен сомалар, төлем тәсілі; Kaspi шотымен төлесеңіз — Kaspi нөміріңіз; төлем түбіртегі (сурет немесе PDF), егер оны тіркесеңіз. 1.0.6 нұсқасынан бастап тапсырыс рәсімдегенде офертамен келісу және дербес деректерді өңдеуге келісім белгілерін күнімен, уақытымен және құжаттардың редакцияларымен сақтаймыз; тапсырыста жарамдылық мерзімі қысқа тауар болса — оның күнімен танысқаныңыз туралы белгіні де сақтаймыз.</p>
 <h3>Тапсырыстар бойынша өтініштер</h3>
@@ -162,6 +168,7 @@
 <ul>
   <li>тері талдауы мен сауалнама бойынша күтім таңдау;</li>
   <li>күтім жоспарыңызды, сөреңізді және еске салғыштарыңызды сақтау;</li>
+  <li>тері күтіміне арналған ауа райы болжамын көрсету;</li>
   <li>тапсырысты қабылдау, төлеу, жеткізу және тапсырыс бойынша сізбен байланысу;</li>
   <li>тапсырыстар бойынша өтініштерді қарау, қайтаруды немесе айырбастауды рәсімдеу;</li>
   <li>келісімдеріңіздің растамасын сақтау;</li>
@@ -169,7 +176,7 @@
   <li>иесіздендірілген статистика бойынша қай функциялар қолданылатынын түсіну және қосымшаны жақсарту;</li>
   <li>қосымшаны теріс пайдаланудан қорғау — мысалы, растау кодтарының санын шектеу.</li>
 </ul>
-<p>Негізі — сіздің келісіміңіз («Дербес деректер және оларды қорғау туралы» ҚР Заңының 7 және 8-баптары): сурет талдауына — алғашқы талдау алдында; тапсырыс деректерін өңдеуге — рәсімдеу кезінде белгімен; хабарландыруларға — телефонның рұқсатымен; жаңалықтар мен акцияларға — профильдегі ауыстырғышпен.</p>
+<p>Негізі — сіздің келісіміңіз («Дербес деректер және оларды қорғау туралы» ҚР Заңының 7 және 8-баптары): сурет талдауына — алғашқы талдау алдында; тапсырыс деректерін өңдеуге — рәсімдеу кезінде белгімен; хабарландыруларға — телефонның рұқсатымен; ауа райы үшін шамамен орынды анықтауға — «Орналасқан жерімді анықтау» батырмасын басу және телефонның рұқсатымен; жаңалықтар мен акцияларға — профильдегі ауыстырғышпен.</p>
 
 <h2>3. Деректер кімге беріледі</h2>
 <p>Тек қосымшаға қызмет көрсететін сервистерге:</p>
@@ -177,6 +184,7 @@
   <li><b>Supabase</b> — дерекқор және аккаунтқа кіру; серверлер Еуропалық Одақта (Франкфурт, Германия);</li>
   <li><b>Anthropic</b> (АҚШ) — бет суретін талдау. Anthropic шарттары бойынша оның қызметі арқылы алынған деректер модельдерді оқытуға пайдаланылмайды және 30 күн ішінде жойылады;</li>
   <li><b>PostHog</b> — Teri қосымшасының иесіздендірілген пайдалану статистикасы (1.0.5 нұсқасынан бастап); серверлер Еуропалық Одақта (Франкфурт, Германия), шамамен бір жыл сақталады;</li>
+  <li><b>MET Norway</b> (Норвегия) — ауа райы болжамы. Біздің сервер одан таңдалған қаланың орталығы немесе шамамен 10 км-ге дейін дөңгелектенген нүкте туралы аккаунт деректерінсіз және телефонның IP-мекенжайынсыз сұрайды; MET Norway дербес деректерді алмайды;</li>
   <li><b>Expo</b> (АҚШ), <b>Apple</b> және <b>Google</b> — push-хабарландыруларды жеткізу;</li>
   <li><b>Apple</b> және <b>Google</b> — егер сіз солар арқылы кірсеңіз;</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> немесе SMS операторы — нөмірді растау кодын жеткізу;</li>
@@ -189,7 +197,7 @@
 <p>Деректерді Германия мен АҚШ-қа беру — трансшекаралық беру; ол сіздің келісіміңізбен жүзеге асырылады («Дербес деректер және оларды қорғау туралы» ҚР Заңының 16-бабы).</p>
 
 <h2>4. Сақтау және жою</h2>
-<p>Деректер аккаунтыңыз бар кезде сақталады. Оны қосымшада жоюға болады: <b>Профиль → «Аккаунтты жою»</b>. Профиль, тері талдаулары, күтім жоспары, сөре, еске салғыштар, бонустар, пікірлер және хабарландыру токендері жойылады. Тапсырыстар дүкен есебінде қалады (нөмір, тауарлар, сомалар) — атыңыз, телефоныңыз бен мекенжайыңызсыз; жолдағы төленген тапсырыста олар жеткізілгеннен кейін жойылады. Келісім жазбалары тапсырыстармен бірге қалады. Тапсырыстар бойынша өтініштер суреттерімен және дүкен жауаптарымен аккаунтқа байланыссыз, атысыз және телефонсыз — талап қоюдың жалпы ескіру мерзімі ішінде (үш жыл, ҚР Азаматтық кодексінің 178-бабы) сақталады. Сатып алынған сыйлық сертификаттары алушы үшін жарамды болып қалады. Қосымшаны аша алмасаңыз, бізге жазыңыз — қолмен жоямыз. Цикл күндері мен «Дейін және кейін фото» тек телефонда сақталады және қосымшамен бірге жойылады. Иесіздендірілген статистика аккаунтпен байланыстырылмаған, сондықтан ол аккаунтпен бірге емес, шамамен бір жылдан кейін автоматты түрде жойылады. Қадамдап: <a href="delete-account.html#kk">аккаунтты жою</a>.</p>
+<p>Деректер аккаунтыңыз бар кезде сақталады. Оны қосымшада жоюға болады: <b>Профиль → «Аккаунтты жою»</b>. Профиль, тері талдаулары, күтім жоспары, сөре, еске салғыштар, бонустар, пікірлер және хабарландыру токендері жойылады. Тапсырыстар дүкен есебінде қалады (нөмір, тауарлар, сомалар) — атыңыз, телефоныңыз бен мекенжайыңызсыз; жолдағы төленген тапсырыста олар жеткізілгеннен кейін жойылады. Келісім жазбалары тапсырыстармен бірге қалады. Тапсырыстар бойынша өтініштер суреттерімен және дүкен жауаптарымен аккаунтқа байланыссыз, атысыз және телефонсыз — талап қоюдың жалпы ескіру мерзімі ішінде (үш жыл, ҚР Азаматтық кодексінің 178-бабы) сақталады. Сатып алынған сыйлық сертификаттары алушы үшін жарамды болып қалады. Қосымшаны аша алмасаңыз, бізге жазыңыз — қолмен жоямыз. Цикл күндері мен «Дейін және кейін фото» тек телефонда сақталады және қосымшамен бірге жойылады. Ауа райына арналған шамамен орын тек телефонда сақталады: ол қосымшамен бірге жойылады немесе сіз қала таңдағанда ауыстырылады. Иесіздендірілген статистика аккаунтпен байланыстырылмаған, сондықтан ол аккаунтпен бірге емес, шамамен бір жылдан кейін автоматты түрде жойылады. Қадамдап: <a href="delete-account.html#kk">аккаунтты жою</a>.</p>
 
 <h2>5. Құқықтарыңыз</h2>
 <p>Сіз біз өңдейтін деректеріңіз туралы білуге; оларды өзгертуді, толықтыруды, бұғаттауды немесе жоюды талап етуге; келісімді кері қайтарып алуға құқылысыз — <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a> мекенжайына жазыңыз. Келісім кері қайтарылғаннан кейін, егер деректерді сақтау заң бойынша талап етілмесе, өңдеу 15 жұмыс күні ішінде тоқтатылады немесе сіз дәлелді бас тарту аласыз. Келісімді әлі аяқталмаған тапсырысты орындауға қажетті бөлігінде кері қайтарып алуға болмайды. Деректеріңізбен жасалған әрекеттерге дербес деректерді қорғау жөніндегі уәкілетті органға немесе сотқа шағымдануға құқылысыз.</p>
@@ -210,7 +218,7 @@
 <!-- ================= EN ================= -->
 <section class="lang" id="en" lang="en">
 <h1>Teri Privacy Policy</h1>
-<p class="muted">Effective 29 October 2026. Updated 26 November 2026.</p>
+<p class="muted">Effective 29 October 2026. Updated 30 November 2026.</p>
 
 <p>Teri is the mobile app of Teri, an online shop of Korean cosmetics in Kazakhstan. It helps you choose a skincare routine and order products from our shop. This policy explains what data we receive, why, who we share it with and how to delete it.</p>
 <p>Questions about your data: <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
@@ -234,6 +242,8 @@
 <p>Cycle dates are stored only on your phone: Teri never sends them to the server and the shop cannot see them. If you mention your cycle phase before an analysis, it is sent with the photo for that analysis only and is not stored.</p>
 <h3>Routine and activity</h3>
 <p>Products on your shelf, completed steps, reminders, achievements, bonuses and promo codes.</p>
+<h3>Weather for your skin</h3>
+<p>From version 1.0.8 the app shows the weather for skin care — the UV index, humidity and temperature. It uses a city you chose or — if you tapped “Определить моё место” (“Find my place”) and allowed it on your phone — your approximate location. The phone rounds the coordinates to about 10 km, and only that point goes to our server; we never receive your precise location. The place is kept in the phone’s memory and refreshed while the phone allows it. Our server does not write it to your account: it keeps the forecast for that point for up to 3 hours, not linked to any account. You can turn off location access in the phone’s settings at any time.</p>
 <h3>Orders</h3>
 <p>Name, phone number, city and delivery address, a note for the courier, products and amounts, payment method; your Kaspi number if you pay by Kaspi invoice; the payment receipt (photo or PDF) if you attach one. From version 1.0.6, when you place an order, we keep your ticks of consent to the offer and to the processing of personal data, with the date, time and versions of the documents; if the order has a short-dated product, also your tick that you have seen its expiry date.</p>
 <h3>Requests about orders</h3>
@@ -252,6 +262,7 @@
 <ul>
   <li>to choose your routine from the skin analysis and questionnaire;</li>
   <li>to keep your routine, shelf and reminders;</li>
+  <li>to show the weather for skin care where you are or in the city you chose;</li>
   <li>to take, get paid for and deliver your order, and contact you about it;</li>
   <li>to handle requests about orders, returns and exchanges;</li>
   <li>to keep a record of your consents;</li>
@@ -259,7 +270,7 @@
   <li>to see from anonymised statistics which features are used, and to improve the app;</li>
   <li>to protect the app from abuse, for example by limiting confirmation codes.</li>
 </ul>
-<p>The legal basis is your consent (Articles 7 and 8 of the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”): to the photo analysis, before the first analysis; to the processing of order data, with a tick at checkout; to notifications, with the phone’s permission; to news and offers, with the switch in your profile.</p>
+<p>The legal basis is your consent (Articles 7 and 8 of the Law of the Republic of Kazakhstan “On Personal Data and Their Protection”): to the photo analysis, before the first analysis; to the processing of order data, with a tick at checkout; to notifications, with the phone’s permission; to finding your approximate location for the weather, by tapping “Определить моё место” and the phone’s permission; to news and offers, with the switch in your profile.</p>
 
 <h2>3. Who we share data with</h2>
 <p>Only the services that run the app for us:</p>
@@ -267,6 +278,7 @@
   <li><b>Supabase</b> — database and sign-in; servers in the European Union (Frankfurt, Germany);</li>
   <li><b>Anthropic</b> (USA) — face photo analysis. Under Anthropic’s terms, data received through its service is not used to train models and is deleted within 30 days;</li>
   <li><b>PostHog</b> — anonymised usage statistics of the Teri app (from version 1.0.5); servers in the European Union (Frankfurt, Germany), kept for about a year;</li>
+  <li><b>MET Norway</b> (Norway) — the weather forecast. Our server asks it about the centre of the chosen city or a point rounded to about 10 km, without any account data and without the phone’s IP address; MET Norway receives no personal data;</li>
   <li><b>Expo</b> (USA), <b>Apple</b> and <b>Google</b> — delivering push notifications;</li>
   <li><b>Apple</b> and <b>Google</b> — sign-in, if you choose it;</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> or an SMS provider — delivering the phone confirmation code;</li>
@@ -279,7 +291,7 @@
 <p>Sending data to Germany and the USA is a cross-border transfer; it is made with your consent (Article 16 of the Law “On Personal Data and Their Protection”).</p>
 
 <h2>4. Retention and deletion</h2>
-<p>Data is kept while you have an account. You can delete it in the app: <b>Profile → “Delete account”</b>. This deletes your profile, skin analyses, routine, shelf, reminders, bonuses, reviews and notification tokens. Orders stay in the shop’s accounts (number, products, amounts) without your name, phone number and address; for a paid order still on its way, these are removed after delivery. Consent records stay with the orders. Requests about orders, with their photos and the shop’s answers, are kept without a link to the account and without the name and phone number for the general limitation period (three years, Article 178 of the Civil Code of Kazakhstan). Gift certificates you bought remain valid for the recipient. If you cannot open the app, write to us and we will delete it by hand. Cycle dates and “Before and after photos” are kept only on your phone and are removed together with the app. Anonymised statistics are not linked to your account, so they are not deleted with it; they are deleted automatically after about a year. Step by step: <a href="delete-account.html#en">deleting your account</a>.</p>
+<p>Data is kept while you have an account. You can delete it in the app: <b>Profile → “Delete account”</b>. This deletes your profile, skin analyses, routine, shelf, reminders, bonuses, reviews and notification tokens. Orders stay in the shop’s accounts (number, products, amounts) without your name, phone number and address; for a paid order still on its way, these are removed after delivery. Consent records stay with the orders. Requests about orders, with their photos and the shop’s answers, are kept without a link to the account and without the name and phone number for the general limitation period (three years, Article 178 of the Civil Code of Kazakhstan). Gift certificates you bought remain valid for the recipient. If you cannot open the app, write to us and we will delete it by hand. Cycle dates and “Before and after photos” are kept only on your phone and are removed together with the app. The approximate place for the weather is also kept only on your phone: it is removed together with the app, or replaced when you choose a city. Anonymised statistics are not linked to your account, so they are not deleted with it; they are deleted automatically after about a year. Step by step: <a href="delete-account.html#en">deleting your account</a>.</p>
 
 <h2>5. Your rights</h2>
 <p>You have the right to know what data of yours we process; to ask us to change, complete, block or destroy it; and to withdraw your consent: write to <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a>. After you withdraw consent, processing stops within 15 working days unless the law requires the data to be kept, or you receive a reasoned refusal. Consent cannot be withdrawn to the extent needed to fulfil an order that is not yet completed. You can complain about the handling of your data to the authorised body for personal data protection or to a court.</p>
