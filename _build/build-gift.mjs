@@ -9,7 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const SITE = 'https://nurasyldizim.github.io/teri-app';
+const SITE = 'https://teri.care';
 const tpl = fs.readFileSync(path.join(ROOT, '_build/gift.html'), 'utf8');
 const version = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(ROOT, 'g/gift.js')))

@@ -1,10 +1,10 @@
 // The gift card page, every state, against a mocked gift_card_view (27 Nov 2026). With the site served at
-// http://127.0.0.1:8200/teri-app/ (python3 -m http.server 8200 from the folder above) and Playwright:
+// http://127.0.0.1:8200/ (python3 -m http.server 8200 from the site folder) and Playwright:
 //   node _build/gift-walk.mjs chromium   ·   node _build/gift-walk.mjs webkit
 import { createRequire } from 'node:module';
 const { chromium, webkit, devices } = createRequire('/opt/npm-tools/node_modules/')('playwright');
 const ENGINE = process.argv[2] || 'chromium';
-const BASE = 'http://127.0.0.1:8200/teri-app/g';
+const BASE = 'http://127.0.0.1:8200/g';
 const TOKEN = 'ab12cd34ef56gh78jk90';
 const results = [];
 function check(name, ok, info = '') { results.push([name, !!ok]); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  ← ' + info}`); }

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026): _build/og.mjs opens this page
      for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both> -->
-<link rel="stylesheet" href="/teri-app/fonts/fonts.css">
-<link rel="stylesheet" href="/teri-app/g/gift.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/g/gift.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   .og { position: relative; width: 1200px; height: 630px; overflow: hidden; }
@@ -52,10 +52,10 @@
     <p class="over" id="over"></p>
     <h1 class="title" id="title"></h1>
     <p class="sub" id="sub"></p>
-    <div class="mark"><img src="/teri-app/icon.png" alt=""><span>Teri</span></div>
+    <div class="mark"><img src="/icon.png" alt=""><span>Teri</span></div>
   </div>
 </div>
-<script src="/teri-app/g/gift.js"></script>
+<script src="/g/gift.js"></script>
 <script>
   (function () {
     var q = new URLSearchParams(location.search), d = q.get('d') || 'any', l = q.get('l') || 'ru', G = window.TeriGift;

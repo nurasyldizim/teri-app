@@ -14,8 +14,8 @@
   var PLAY_LIVE = false; // Google Play: set to true when Teri is public there (also in ../go, ../i, ../p)
   var APPSTORE = 'https://apps.apple.com/kz/app/id6825749281';
   var PLAY = 'https://play.google.com/store/apps/details?id=kz.teri.app';
-  var GO = 'https://nurasyldizim.github.io/teri-app/go/?c=gift';
-  var ICON = '/teri-app/icon.png';
+  var GO = 'https://teri.care/go/?c=gift';
+  var ICON = '/icon.png';
   var DESIGNS = ['birthday', 'newyear', 'march8', 'thanks', 'any'];
 
   // the occasions' drawings, the same as in the app (src/lib/occasion-art.ts); classes for a little life
