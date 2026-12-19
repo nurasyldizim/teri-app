@@ -39,12 +39,16 @@
   --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:rgba(216,83,103,.15)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:12px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
 body{margin:0;background:var(--bg);color:var(--navy);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* soft glows behind the page */
@@ -62,9 +66,10 @@ button{font:inherit;color:inherit}
 .top .sp{flex:1}
 .lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 0 rgba(25,43,58,.06)}
 .lang button{border:0;background:none;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
+.lang button:hover{color:var(--navy)}
 .lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.dl{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.dl:hover{background:#C9485B}
+.dl{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#BC3B4B;color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.dl:hover{background:var(--crimson)}
 
 main{position:relative;z-index:1}
 
@@ -72,7 +77,8 @@ main{position:relative;z-index:1}
 .hero{text-align:center;padding:40px 0 8px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;box-shadow:0 1px 0 rgba(25,43,58,.06)}
 .pill img{width:26px;height:26px;border-radius:7px}
-h1,h2,.big{font-family:var(--display);font-weight:300;letter-spacing:-.03em;margin:0}
+h1,h2,.big{font-family:var(--display);font-weight:300;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p,.cap{text-wrap:pretty}
 h1{font-size:clamp(40px,7.4vw,76px);line-height:1.03;margin:22px auto 16px;max-width:12ch}
 .sub{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:34ch;margin:0 auto 26px}
 .stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -105,6 +111,10 @@ h1{font-size:clamp(40px,7.4vw,76px);line-height:1.03;margin:22px auto 16px;max-w
 .done .status .dot{animation:none;background:var(--ok)}
 .done .oval{opacity:.0}
 .shutter{position:absolute;left:50%;bottom:30px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35)}
+.pause{position:absolute;right:calc(50% - 196px);bottom:22px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+.pause svg{width:16px;height:16px}.pause .pl{display:none}.pause[aria-pressed="true"] .pl{display:block}.pause[aria-pressed="true"] .pz{display:none}
+.pause:hover{background:var(--glacier)}
+.stage.paused *{animation-play-state:paused!important}
 .chip{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 16px 12px 12px;box-shadow:var(--shadow);text-align:left;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
 .chip i{width:34px;height:34px;border-radius:12px;flex:none;display:grid;place-items:center}
 .chip i svg{width:20px;height:20px}
@@ -130,13 +140,10 @@ h1{font-size:clamp(40px,7.4vw,76px);line-height:1.03;margin:22px auto 16px;max-w
 h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 auto}
 .card{background:var(--card);border-radius:var(--r);padding:32px 24px;margin:28px auto 0;max-width:880px;position:relative;overflow:hidden}
 .cap{font-size:17px;color:var(--ink2);max-width:40ch;margin:22px auto 0}
-.grid2{display:grid;gap:16px;max-width:1040px;margin:96px auto 0}
+.grid2{display:grid;gap:96px 16px;max-width:1040px;margin:96px auto 0}
 .grid2 .sec{margin:0}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 10px}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 12px}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
 
 /* scan: three phones */
 .trio{display:flex;justify-content:center;align-items:flex-end;gap:0;height:330px;padding-top:10px}
@@ -156,13 +163,13 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 aut
 
 /* concerns cloud */
 .cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:6px auto 0}
-.cn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;font-size:15px;font-weight:500;opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.cn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;font-size:15px;font-weight:500}
 .cn i{width:22px;height:22px;border-radius:50%;flex:none;filter:blur(.3px)}
-.in .cn{opacity:1;transform:none}
 
 /* routine */
 .seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:18px}
 .seg button{border:0;background:none;border-radius:999px;padding:9px 22px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg button:hover{color:var(--navy)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(25,43,58,.08)}
 .steps{list-style:none;margin:0 auto;padding:0;max-width:480px;text-align:left}
 .steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--bg);margin-bottom:8px}
@@ -175,7 +182,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 aut
 .budget{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
 .budget span{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--bg)}
 .budget span.on{background:#fff;box-shadow:inset 0 0 0 2px var(--coral)}
-.blabel{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:22px}
+.blabel{font-size:15px;font-weight:500;color:var(--muted);margin-top:22px}
 
 /* fit */
 .prod{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border-radius:22px;padding:14px}
@@ -184,7 +191,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 aut
 .prod b{display:block;font-weight:600;font-size:17px}
 .prod small{color:var(--muted);font-size:14px}
 .facts{text-align:left;margin:16px 0 0;padding:0;list-style:none}
-.facts .h{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.facts .h{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:4px}
 .facts li{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:500;border-bottom:1px solid var(--line)}
 .facts li:last-child{border:0}
 .facts .ok{width:22px;height:22px;border-radius:50%;background:#EAF3E1;display:grid;place-items:center;flex:none}
@@ -205,28 +212,26 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 aut
 .chart{display:flex;justify-content:center;gap:36px;align-items:flex-end;height:220px;padding:0 8px}
 .grp{display:flex;flex-direction:column;align-items:center;gap:10px}
 .bars{display:flex;gap:10px;align-items:flex-end;height:170px}
-.bar{width:34px;border-radius:12px 12px 8px 8px;background:var(--mist);position:relative;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar{width:34px;border-radius:12px 12px 8px 8px;background:var(--mist);position:relative;height:var(--h)}
 .bar span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 .bar.b2{background:var(--blush)}.bar.b3{background:var(--coral)}
-.in .bar{height:var(--h)}
 .grp small{font-size:14px;font-weight:500;color:var(--ink2)}
 .legend{display:flex;justify-content:center;gap:16px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 
 /* gift */
-.env{position:relative;width:260px;height:180px;margin:20px auto 8px}
+.env{position:relative;width:260px;height:180px;margin:52px auto 8px}
 .env .back{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#F7E3E8,#F2C9D3)}
-.env .note{position:absolute;left:22px;right:22px;top:-46px;height:150px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(25,43,58,.10);padding:16px;text-align:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.in .env .note{transform:translateY(-14px)}
-.env .note small{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.env .note{position:absolute;left:22px;right:22px;top:-48px;height:150px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(25,43,58,.10);padding:16px;text-align:left}
+.env .note small{font-size:14px;color:var(--muted);font-weight:500}
 .env .note b{display:block;font-family:var(--display);font-weight:300;font-size:34px;letter-spacing:-.02em;margin-top:4px}
 .env .front{position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#F4D3DB,#EFC0CC);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
 .env .seal{position:absolute;left:50%;top:84px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F08A9B,var(--coral) 55%,var(--crimson));display:grid;place-items:center;box-shadow:0 6px 14px rgba(168,47,63,.35)}
 .env .seal svg{width:18px;height:24px}
 .amounts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .amounts span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--bg);font-variant-numeric:tabular-nums}
-.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;color:var(--crimson);text-decoration:none}
-.more:hover{text-decoration:underline}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;color:var(--crimson);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.more:hover{text-decoration-thickness:2px}
 
 /* order */
 .ways{display:grid;gap:10px;text-align:left}
@@ -303,6 +308,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   .phone{width:270px;height:560px}
   .oval{top:104px;width:186px;height:250px;margin-left:-93px}
   .status{bottom:104px}
+  .pause{right:calc(50% - 178px);bottom:14px}
   .chip{padding:10px 12px 10px 10px;gap:10px}
   .chip b{font-size:15px}.chip small{font-size:12px}
   .chip i{width:30px;height:30px}
@@ -328,16 +334,16 @@ footer .c{flex-basis:100%;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-t="skip">Негізгі мазмұнға өту</a>
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Teri">
+    <a class="logo" href="/" aria-label="Teri" translate="no">
       <svg viewBox="0 0 284.5 154.5" aria-hidden="true"><use href="#logo"/></svg>
     </a>
     <div class="sp"></div>
@@ -349,7 +355,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- HERO -->
   <section class="hero wrap">
     <div class="pill"><img src="/img/favicon-64.png" alt="" width="26" height="26"><span data-t="pill">App Store мен Google Play-де</span></div>
@@ -358,16 +364,17 @@ footer .c{flex-basis:100%;margin-top:6px}
     <div class="stores" id="download">
       <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281">
         <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg>
-        <span><small data-t="iosSmall">Жүктеп алыңыз</small><b>App Store</b></span>
+        <span><small data-t="iosSmall">Жүктеп алыңыз</small><b translate="no">App Store</b></span>
       </a>
       <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg>
-        <span><small data-t="playSmall">Жүктеп алыңыз</small><b>Google Play</b></span>
+        <span><small data-t="playSmall">Жүктеп алыңыз</small><b translate="no">Google Play</b></span>
       </a>
     </div>
 
-    <div class="stage scan" id="stage" aria-hidden="true">
-      <div class="phone">
+    <div class="stage scan" id="stage">
+      <button type="button" class="pause" id="pause" aria-label="Анимацияны тоқтату" data-ta="pause" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pz" d="M5 3.5v9M11 3.5v9" stroke="#192B3A" stroke-width="2.2" stroke-linecap="round"/><path class="pl" d="M5 3.2v9.6L12.8 8z" fill="#192B3A"/></svg></button>
+      <div class="phone" aria-hidden="true">
         <div class="screen">
           <div class="island"></div>
           <div class="veil"></div>
@@ -376,21 +383,21 @@ footer .c{flex-basis:100%;margin-top:6px}
           <div class="shutter"></div>
         </div>
       </div>
-      <div class="chip c1"><i style="background:#FCEEF1"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z"/></svg></i><span><b data-t="c1b">Майлы</b><small data-t="c1s">Тері түріңіз</small></span></div>
-      <div class="chip c2"><i style="background:#E8EEF8"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#D85367" stroke="#D85367"/></svg></i><span><b data-t="c2b">Пигментация</b><small data-t="c2s">Мақсатыңыз</small></span></div>
-      <div class="chip c3"><i style="background:#EAF3E1"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span><b data-t="c3b">Әжімдер</b><small data-t="c3s">Күшті жағы</small></span></div>
+      <div class="chip c1" aria-hidden="true"><i style="background:#FCEEF1"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z"/></svg></i><span><b data-t="c1b">Майлы</b><small data-t="c1s">Тері түріңіз</small></span></div>
+      <div class="chip c2" aria-hidden="true"><i style="background:#E8EEF8"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#D85367" stroke="#D85367"/></svg></i><span><b data-t="c2b">Пигментация</b><small data-t="c2s">Мақсатыңыз</small></span></div>
+      <div class="chip c3" aria-hidden="true"><i style="background:#EAF3E1"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span><b data-t="c3b">Әжімдер</b><small data-t="c3s">Күшті жағы</small></span></div>
     </div>
   </section>
 
   <!-- STATEMENT -->
-  <section class="intro rv">
+  <section class="intro">
     <p data-t="intro1">Teri — корей косметикасы дүкенінің қосымшасы.</p>
     <p data-t="intro2">Ол теріңізді <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></span> суреттен талдап, жауаптарыңызды <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2.2" stroke-linecap="round"><path d="M5 5h14v10H9l-4 4z"/></svg></span> ескереді және дүкеніміздегі өнімдерден күтімді <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A82F3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span> бюджетіңізге сай жинайды.</p>
     <p class="soft" data-t="intro3">Таңертең және кешке еске салады, ал 4 аптадан кейін нәтижені салыстырады.</p>
   </section>
 
   <!-- F1 SCAN -->
-  <section class="sec wrap rv">
+  <section class="sec wrap">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6.5" ry="8.5"/><circle cx="12" cy="3.5" r="1.3" fill="#D85367"/><circle cx="5.5" cy="12" r="1.3" fill="#D85367"/><circle cx="18.5" cy="12" r="1.3" fill="#D85367"/></svg></div>
     <h2 data-t="f1h">Үш сурет: алдынан және екі жағынан</h2>
     <div class="card">
@@ -404,7 +411,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   </section>
 
   <!-- F2 CONCERNS -->
-  <section class="sec wrap rv">
+  <section class="sec wrap">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="9" cy="9.5" r=".9" fill="#D85367" stroke="#D85367"/><circle cx="12" cy="11.5" r=".9" fill="#D85367" stroke="#D85367"/></svg></div>
     <h2 data-t="f2h">Тері күйі 10 белгі бойынша</h2>
     <div class="card">
@@ -425,11 +432,11 @@ footer .c{flex-basis:100%;margin-top:6px}
   </section>
 
   <!-- F3 ROUTINE -->
-  <section class="sec wrap rv">
+  <section class="sec wrap">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
     <h2 data-t="f3h">Таңғы және кешкі күтім — бюджетіңізге сай</h2>
     <div class="card">
-      <div class="seg" role="group">
+      <div class="seg" role="group" aria-label="Күтім уақыты" data-ta="segL">
         <button type="button" data-rt="am" aria-pressed="true"><span data-t="am">Таңертең</span></button>
         <button type="button" data-rt="pm" aria-pressed="false"><span data-t="pm">Кешке</span></button>
       </div>
@@ -446,7 +453,7 @@ footer .c{flex-basis:100%;margin-top:6px}
 
   <!-- F4 FIT + F5 CLIMATE -->
   <div class="grid2 wrap">
-    <section class="sec rv">
+    <section class="sec">
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M10 14l1.6 1.6L14.5 12" stroke="#D85367"/></svg></div>
       <h2 data-t="f4h">Өнім дәл сізге жарай ма?</h2>
       <div class="card">
@@ -465,7 +472,7 @@ footer .c{flex-basis:100%;margin-top:6px}
       </div>
     </section>
 
-    <section class="sec rv">
+    <section class="sec">
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
       <h2 data-t="f5h">Қалаңыз бен ауа райын ескереміз</h2>
       <div class="card">
@@ -482,7 +489,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   </div>
 
   <!-- F6 PROGRESS -->
-  <section class="sec wrap rv">
+  <section class="sec wrap">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4.5-4 3.5 3 6-6" stroke="#D85367"/></svg></div>
     <h2 data-t="f6h">4 аптадан кейін — жаңа скан және салыстыру</h2>
     <div class="card">
@@ -498,25 +505,25 @@ footer .c{flex-basis:100%;margin-top:6px}
 
   <!-- F7 GIFT + F8 ORDER -->
   <div class="grid2 wrap">
-    <section class="sec rv">
+    <section class="sec">
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></div>
       <h2 data-t="f7h">Ашықхаты бар сыйлық сертификаты</h2>
       <div class="card">
         <div class="env" aria-hidden="true">
           <div class="back"></div>
-          <div class="note"><small data-t="gfor">Сыйлық</small><b>15 000 ₸</b></div>
+          <div class="note"><small data-t="gfor">Сыйлық</small><b>15&nbsp;000&nbsp;₸</b></div>
           <div class="front"></div>
           <div class="seal"><svg viewBox="0 0 18 24"><path d="M9 1c3.6 5 7 8.6 7 13a7 7 0 0 1-14 0C2 9.6 5.4 6 9 1z" fill="#fff"/></svg></div>
         </div>
-        <div class="amounts"><span>5 000 ₸</span><span>10 000 ₸</span><span>15 000 ₸</span><span>30 000 ₸</span></div>
+        <div class="amounts"><span>5&nbsp;000&nbsp;₸</span><span>10&nbsp;000&nbsp;₸</span><span>15&nbsp;000&nbsp;₸</span><span>30&nbsp;000&nbsp;₸</span></div>
         <p class="cap" data-t="f7c">Алушы Teri-де өз селфиі бойынша күтімін өзі таңдайды, ал сертификат тапсырысты төлейді.</p>
-        <a class="more" id="giftDemo" href="/g/kk/birthday/?demo=birthday"><span data-t="gdemo">Ашықхатты қарау</span> →</a>
+        <a class="more" id="giftDemo" href="/g/kk/birthday/?demo=birthday"><span data-t="gdemo">Ашықхатты қарау</span></a>
       </div>
     </section>
 
-    <section class="sec rv">
+    <section class="sec">
       <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="#D85367"/></svg></div>
-      <h2 data-t="f8h">Тапсырыс беру оңай</h2>
+      <h2 data-t="f8h">Төлем және жеткізу</h2>
       <div class="card">
         <div class="ways">
           <div class="way"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></i><span><b data-t="w1">Қазақстан бойынша жеткізу</b><small data-t="w1s">Тапсырыс күйі қосымшада көрінеді</small></span></div>
@@ -528,21 +535,21 @@ footer .c{flex-basis:100%;margin-top:6px}
   </div>
 
   <!-- TRUST -->
-  <section class="sec wrap rv">
+  <section class="sec wrap">
     <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10.5" stroke="#D85367"/></svg></div>
-    <h2 data-t="trh">Ашық айтамыз</h2>
+    <h2 data-t="trh">Суреттер мен талдау туралы</h2>
     <div class="card">
       <div class="trust">
         <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/><path d="M3 3l18 18" stroke="#192B3A"/></svg></i><span><b data-t="t1">Дүкен суреттерді сақтамайды</b><span data-t="t1s">Талдаудан кейін бізде тек нәтижелер қалады.</span></span></div>
         <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z" stroke="#D85367"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></i><span><b data-t="t2">Талдауды Anthropic жасанды интеллектісі жасайды</b><span data-t="t2s">Суреттер мен жауаптар тек талдау үшін жіберіледі.</span></span></div>
         <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" stroke="#D85367"/></svg></i><span><b data-t="t3">Бұл — косметикалық кеңес, медициналық диагноз емес</b><span data-t="t3s">Қатты бөртпе болса немесе меңдер өзгерсе, дерматологқа көрініңіз.</span></span></div>
       </div>
-      <p class="cap"><a class="more" href="/privacy.html" style="margin:0"><span data-t="policy">Құпиялылық саясаты</span> →</a></p>
+      <p class="cap"><a class="more" href="/privacy.html" style="margin:0"><span data-t="policy">Құпиялылық саясаты</span></a></p>
     </div>
   </section>
 
   <!-- QUESTION -->
-  <section class="ask wrap rv">
+  <section class="ask wrap">
     <h2 data-t="qh">Теріңіздің қазіргі күйі ұнай ма?</h2>
     <div class="yn">
       <button type="button" data-yn="yes" aria-pressed="false"><span data-t="yes">Иә</span></button>
@@ -551,14 +558,14 @@ footer .c{flex-basis:100%;margin-top:6px}
     <div class="reply" id="reply" aria-live="polite">
       <p id="replyText" style="margin:0"></p>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall2">Жүктеп алыңыз</small><b>App Store</b></span></a>
-        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall2">Жүктеп алыңыз</small><b>Google Play</b></span></a>
+        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall2">Жүктеп алыңыз</small><b translate="no">App Store</b></span></a>
+        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall2">Жүктеп алыңыз</small><b translate="no">Google Play</b></span></a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="faq wrap rv">
+  <section class="faq wrap">
     <h2 data-t="faqh">Жиі қойылатын сұрақтар</h2>
     <details><summary><span data-t="q1">Teri деген не?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a1">Корей косметикасы дүкені және оның қосымшасы. Қосымша теріңізді суреттен талдап, дүкеніміздегі өнімдерден күтім таңдайды, тапсырысты да сол жерден бересіз.</p></details>
     <details><summary><span data-t="q2">Талдау ақылы ма?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a2">Жоқ, талдау тегін.</p></details>
@@ -569,13 +576,13 @@ footer .c{flex-basis:100%;margin-top:6px}
   </section>
 
   <!-- CLOSING -->
-  <section class="end wrap rv">
+  <section class="end wrap">
     <div class="txt">
       <span class="logo"><svg viewBox="0 0 284.5 154.5" aria-hidden="true"><use href="#logo"/></svg></span>
       <p class="big" data-t="endh">Тері күтімі — өзіңізге деген қамқорлық</p>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall3">Жүктеп алыңыз</small><b>App Store</b></span></a>
-        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall3">Жүктеп алыңыз</small><b>Google Play</b></span></a>
+        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall3">Жүктеп алыңыз</small><b translate="no">App Store</b></span></a>
+        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall3">Жүктеп алыңыз</small><b translate="no">Google Play</b></span></a>
       </div>
       <div class="soc">
         <a href="https://www.instagram.com/teri.kutim/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#192B3A" stroke="none"/></svg>Instagram</a>
@@ -583,7 +590,7 @@ footer .c{flex-basis:100%;margin-top:6px}
       </div>
       <p style="margin:14px 0 0;font-size:15px;color:var(--ink2)" data-t="soc">Тері күтімі туралы кеңестер: @teri.kutim</p>
     </div>
-    <div class="pic" role="img" aria-label=""></div>
+    <div class="pic" aria-hidden="true"></div>
   </section>
 </main>
 
@@ -593,7 +600,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   <a href="/delete-account.html" data-t="fDelete">Аккаунтты жою</a>
   <a href="/docs.html" data-t="fDocs">Дүкен құжаттары</a>
   <a href="/photo-credits.html" data-t="fPhotos">Фото авторлары</a>
-  <span class="c">© 2026 Teri · <span data-t="fKz">Қазақстан</span></span>
+  <span class="c">© 2026 Teri, <span data-t="fKz">Қазақстан</span></span>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -613,7 +620,7 @@ footer .c{flex-basis:100%;margin-top:6px}
     encodeURIComponent('utm_source=site&utm_medium=link&utm_campaign=home');
 
   var RU = {
-    navDl: 'Скачать',
+    navDl: 'Скачать', skip: 'Перейти к содержанию', segL: 'Время ухода', pause: 'Остановить анимацию', play: 'Запустить анимацию',
     pill: 'В App Store и Google Play',
     h1: 'Корейский уход под вашу кожу',
     sub: 'Три фото и несколько вопросов — Teri определит тип кожи и подберёт уход на утро и вечер.',
@@ -648,11 +655,11 @@ footer .c{flex-basis:100%;margin-top:6px}
     gfor: 'Подарок',
     f7c: 'Получатель сам выберет уход по своему селфи в Teri, а сертификат оплатит заказ.',
     gdemo: 'Посмотреть открытку',
-    f8h: 'Заказ — в пару нажатий',
+    f8h: 'Оплата и доставка',
     w1: 'Доставка по всему Казахстану', w1s: 'Статус заказа — в приложении',
     w2: 'Самовывоз из магазина в Алматы', w2s: 'Готовый заказ ждёт 7 дней',
     w3: 'Оплата счётом Kaspi', w3s: 'или переводом с чеком',
-    trh: 'Честно о главном',
+    trh: 'О фото и анализе',
     t1: 'Магазин не хранит фото', t1s: 'После анализа у нас остаются только результаты.',
     t2: 'Анализ делает искусственный интеллект Anthropic', t2s: 'Фото и ответы отправляются только для анализа.',
     t3: 'Это косметическая рекомендация, а не медицинский диагноз', t3s: 'При сильных высыпаниях или изменении родинок обратитесь к дерматологу.',
@@ -673,6 +680,7 @@ footer .c{flex-basis:100%;margin-top:6px}
     fSupport: 'Поддержка', fPrivacy: 'Политика конфиденциальности', fDelete: 'Удаление аккаунта', fDocs: 'Документы магазина', fPhotos: 'Авторы фото', fKz: 'Казахстан'
   };
   var KK_EXTRA = {
+    segL: 'Күтім уақыты', pause: 'Анимацияны тоқтату', play: 'Анимацияны қосу',
     rYes: 'Керемет! Teri осы күйін сақтауға көмектеседі.',
     rNo: 'Теріңізді «түзетудің» қажеті жоқ. Оған дәл келетін күтім керек — Teri соны таңдайды.'
   };
@@ -698,7 +706,7 @@ footer .c{flex-basis:100%;margin-top:6px}
   for (var k in KK_EXTRA) KK[k] = KK_EXTRA[k];
   RU.intro2 = RU.intro2; // built above with the same icons
 
-  var lang = 'kk', routine = 'am', answer = null;
+  var lang = 'kk', routine = 'am', answer = null, paused = false;
 
   function save(l) { try { localStorage.setItem('teri.lang', l); } catch (e) {} }
   function stored() { try { return localStorage.getItem('teri.lang'); } catch (e) { return null; } }
@@ -728,6 +736,12 @@ footer .c{flex-basis:100%;margin-top:6px}
       var key = nodes[j].getAttribute('data-t');
       if (dict[key] != null) nodes[j].innerHTML = dict[key];
     }
+    var labelled = document.querySelectorAll('[data-ta]');
+    for (j = 0; j < labelled.length; j++) {
+      var lk = labelled[j].getAttribute('data-ta');
+      if (lk === 'pause' && paused) lk = 'play';
+      if (dict[lk] != null) labelled[j].setAttribute('aria-label', dict[lk]);
+    }
     document.title = META[lang].title;
     document.querySelector('meta[name=description]').content = META[lang].desc;
     var b = document.querySelectorAll('.lang button');
@@ -744,7 +758,16 @@ footer .c{flex-basis:100%;margin-top:6px}
 
   // language: ?l=ru / ?l=kk, then the visitor's earlier choice, then a Russian phone; Kazakh by default
   var q = (new URLSearchParams(location.search).get('l') || '').toLowerCase();
-  var first = q === 'ru' || q === 'kk' ? q : stored() || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'kk');
+  // the first of the phone's languages that is Kazakh or Russian decides
+  function fromPhone() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var j = 0; j < ls.length; j++) {
+      var c = String(ls[j]).toLowerCase().slice(0, 2);
+      if (c === 'kk' || c === 'ru') return c;
+    }
+    return 'kk';
+  }
+  var first = q === 'ru' || q === 'kk' ? q : stored() || fromPhone();
   apply(first);
 
   document.querySelector('.lang').addEventListener('click', function (e) {
@@ -772,17 +795,6 @@ footer .c{flex-basis:100%;margin-top:6px}
     renderReply();
   });
 
-  // reveal on scroll
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    for (i = 0; i < rv.length; i++) io.observe(rv[i]);
-  } else {
-    for (i = 0; i < rv.length; i++) rv[i].classList.add('in');
-  }
-
   // hero: the scan, then the result cards, again and again
   var stage = document.getElementById('stage');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -792,15 +804,22 @@ footer .c{flex-basis:100%;margin-top:6px}
     stage.querySelector('.st-scan').hidden = done;
     stage.querySelector('.st-done').hidden = !done;
   }
-  if (still) { phase(true); }
-  else {
-    var isDone = false;
-    phase(false);
-    setTimeout(function loop() {
-      isDone = !isDone; phase(isDone);
-      setTimeout(loop, isDone ? 5200 : 3600);
-    }, 3600);
+  var pauseBtn = document.getElementById('pause'), timer = null, isDone = false;
+  function loop() {
+    isDone = !isDone; phase(isDone);
+    timer = setTimeout(loop, isDone ? 5200 : 3600);
   }
+  function setPaused(v) {
+    paused = v;
+    clearTimeout(timer); timer = null;
+    stage.classList.toggle('paused', v);
+    pauseBtn.setAttribute('aria-pressed', String(v));
+    pauseBtn.setAttribute('aria-label', (lang === 'ru' ? RU : KK_EXTRA)[v ? 'play' : 'pause']);
+    if (!v) timer = setTimeout(loop, isDone ? 5200 : 3600);
+  }
+  pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+  if (still) { phase(true); isDone = true; setPaused(true); }
+  else { phase(false); timer = setTimeout(loop, 3600); }
 })();
 </script>
 </body>
