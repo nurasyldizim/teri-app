@@ -11,7 +11,7 @@
 
   var SUPABASE_URL = 'https://czoqtfpljmfhczwvqyfh.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_ZJZq3Ja1BYEUalUcIYGS4g_tq31fFUC';
-  var PLAY_LIVE = false; // Google Play: set to true when Teri is public there (also in ../go, ../i, ../p)
+  var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there (also in ../go, ../i, ../p)
   var APPSTORE = 'https://apps.apple.com/kz/app/id6825749281';
   var PLAY = 'https://play.google.com/store/apps/details?id=kz.teri.app';
   var GO = 'https://teri.care/go/?c=gift';

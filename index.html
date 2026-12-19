@@ -1,115 +1,807 @@
-<!doctype html>
-<html lang="ru">
+<!DOCTYPE html>
+<html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teri — поддержка</title>
-<meta name="description" content="Teri — приложение магазина корейской косметики: анализ кожи по фото, уход на утро и вечер, заказ с доставкой по Казахстану. Поддержка и частые вопросы.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teri — теріңізге сай корей күтімі</title>
+<meta name="description" content="Үш сурет пен бірнеше сұрақ: Teri тері түрін анықтап, дүкеніміздегі корей косметикасынан таңғы және кешкі күтімді бюджетіңізге сай таңдайды. Қазақстан бойынша жеткізу.">
+<meta name="theme-color" content="#F3F6FA">
+<link rel="canonical" href="https://teri.care/">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teri">
+<meta property="og:url" content="https://teri.care/">
+<meta property="og:title" content="Teri — теріңізге сай корей күтімі · корейский уход под вашу кожу">
+<meta property="og:description" content="Тері талдауы суреттен, таңғы және кешкі күтім, Қазақстан бойынша жеткізу. Анализ кожи по фото, уход на утро и вечер, доставка по Казахстану.">
+<meta property="og:image" content="https://teri.care/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://teri.care/img/og.jpg">
+<meta name="apple-itunes-app" content="app-id=6825749281">
+<link rel="preload" href="/fonts/inter-display-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter Display";src:url(/fonts/inter-display-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --bg:#F3F6FA; --card:#fff; --navy:#192B3A; --ink2:#4B5866; --muted:#677180;
+  --ice:#E1ECF7; --glacier:#F0F8FF; --mist:#C9D5E1; --lav:#A2ADCC;
+  --coral:#D85367; --coral-pink:#EB6A80; --crimson:#A82F3F; --blush:#F2A7BA;
+  --ok:#4E7A27; --line:#E5EAF1;
+  --r:32px; --shadow:0 14px 44px rgba(25,43,58,.10);
+  --display:"Inter Display","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--navy);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* soft glows behind the page */
+.glow{position:absolute;inset:0 0 auto 0;height:1100px;pointer-events:none;z-index:0;overflow:hidden}
+.glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.glow i:nth-child(1){width:520px;height:520px;left:-160px;top:120px;background:#DCE7F6}
+.glow i:nth-child(2){width:420px;height:420px;right:-120px;top:40px;background:#F6DDE4}
+.glow i:nth-child(3){width:360px;height:360px;left:40%;top:560px;background:#E3E1F4}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);background:rgba(243,246,250,.72);border-bottom:1px solid rgba(25,43,58,.05)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:block;width:64px;height:35px;flex:none}
+.logo svg{width:100%;height:100%;display:block}
+.top .sp{flex:1}
+.lang{display:flex;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 0 rgba(25,43,58,.06)}
+.lang button{border:0;background:none;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.dl{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.dl:hover{background:#C9485B}
+
+main{position:relative;z-index:1}
+
+/* hero */
+.hero{text-align:center;padding:40px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;box-shadow:0 1px 0 rgba(25,43,58,.06)}
+.pill img{width:26px;height:26px;border-radius:7px}
+h1,h2,.big{font-family:var(--display);font-weight:300;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(40px,7.4vw,76px);line-height:1.03;margin:22px auto 16px;max-width:12ch}
+.sub{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:34ch;margin:0 auto 26px}
+.stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.store{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 18px 0 14px;border-radius:16px;background:var(--navy);color:#fff;text-decoration:none;min-width:172px;transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store svg{width:26px;height:26px;flex:none}
+.store span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.store small{font-size:11px;opacity:.8;font-weight:500}
+.store b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+
+.stage{position:relative;height:640px;margin:44px auto 0;max-width:760px}
+.phone{position:absolute;left:50%;top:0;width:300px;height:620px;transform:translateX(-50%);border-radius:50px;background:#0F1A24;padding:10px;box-shadow:0 40px 80px rgba(25,43,58,.22),inset 0 0 0 2px #2A3846}
+.screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#DCE7F2 url(/img/silk.jpg) center/cover}
+.island{position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#0F1A24;z-index:3}
+.screen .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(240,248,255,.15),rgba(240,248,255,0) 40%,rgba(25,43,58,.0) 70%,rgba(25,43,58,.18))}
+.oval{position:absolute;left:50%;top:116px;width:206px;height:276px;margin-left:-103px;border-radius:50%;border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 999px rgba(25,43,58,.10);transition:opacity .6s}
+.oval .m{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.oval .m.t{left:50%;top:-7px;margin-left:-6px}
+.oval .m.l{left:-7px;top:50%;margin-top:-6px}
+.oval .m.r{right:-7px;top:50%;margin-top:-6px}
+.scan .oval .m.t{background:var(--coral)}
+.scan .oval .m.l{animation:mark 6s infinite}
+.scan .oval .m.r{animation:mark 6s 1s infinite}
+@keyframes mark{0%,30%{background:#fff}45%,100%{background:var(--coral)}}
+.beam{position:absolute;left:8%;right:8%;height:40px;top:0;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.75) 50%,rgba(255,255,255,0));filter:blur(2px);animation:beam 2.4s ease-in-out infinite alternate}
+@keyframes beam{from{top:6%}to{top:82%}}
+.status{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.status .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.done .status .dot{animation:none;background:var(--ok)}
+.done .oval{opacity:.0}
+.shutter{position:absolute;left:50%;bottom:30px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:4px solid rgba(255,255,255,.9);background:rgba(255,255,255,.35)}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 16px 12px 12px;box-shadow:var(--shadow);text-align:left;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.chip i{width:34px;height:34px;border-radius:12px;flex:none;display:grid;place-items:center}
+.chip i svg{width:20px;height:20px}
+.chip b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.chip small{display:block;font-size:13px;color:var(--muted)}
+.done .chip{opacity:1;transform:none}
+.done .chip.c2{transition-delay:.18s}.done .chip.c3{transition-delay:.36s}
+.chip.c1{left:calc(50% - 300px);top:150px}
+.chip.c2{left:calc(50% + 130px);top:250px}
+.chip.c3{left:calc(50% - 280px);top:380px}
+
+/* intro statement */
+.intro{max-width:780px;margin:70px auto 0;padding:0 4px}
+.intro p{font-family:var(--display);font-weight:300;font-size:clamp(26px,3.6vw,38px);line-height:1.22;letter-spacing:-.02em;margin:0 0 26px}
+.ic{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:.32em;vertical-align:-.16em;margin:0 .08em;background:#fff;box-shadow:0 2px 10px rgba(25,43,58,.08)}
+.ic svg{width:.72em;height:.72em}
+.intro .soft{color:var(--muted)}
+
+/* sections */
+.sec{margin:96px auto 0;text-align:center}
+.tile{width:60px;height:60px;border-radius:20px;background:#fff;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 6px 22px rgba(25,43,58,.08)}
+.tile svg{width:28px;height:28px}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;max-width:18ch;margin:0 auto}
+.card{background:var(--card);border-radius:var(--r);padding:32px 24px;margin:28px auto 0;max-width:880px;position:relative;overflow:hidden}
+.cap{font-size:17px;color:var(--ink2);max-width:40ch;margin:22px auto 0}
+.grid2{display:grid;gap:16px;max-width:1040px;margin:96px auto 0}
+.grid2 .sec{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--bg);border-radius:999px;padding:4px 10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* scan: three phones */
+.trio{display:flex;justify-content:center;align-items:flex-end;gap:0;height:330px;padding-top:10px}
+.mini{width:150px;height:300px;border-radius:30px;background:#0F1A24;padding:6px;box-shadow:0 22px 50px rgba(25,43,58,.18);flex:none;position:relative}
+.mini .s{width:100%;height:100%;border-radius:25px;background:#DCE7F2 url(/img/silk-sm.jpg) center/cover;position:relative;overflow:hidden}
+.mini .o{position:absolute;left:50%;top:62px;width:96px;height:130px;margin-left:-48px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 400px rgba(25,43,58,.08)}
+.mini .o::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.mini.f .o::after{left:50%;top:-5px;margin-left:-4.5px}
+.mini.l .o::after{left:-5px;top:50%;margin-top:-4.5px}
+.mini.r .o::after{right:-5px;top:50%;margin-top:-4.5px}
+.mini .lb{position:absolute;left:8px;right:8px;bottom:12px;text-align:center;background:rgba(255,255,255,.9);border-radius:12px;padding:6px 4px;font-size:12px;font-weight:600}
+.mini .arr{position:absolute;top:118px;font-size:22px;color:#fff;text-shadow:0 2px 6px rgba(25,43,58,.3)}
+.mini.l .arr{left:10px}.mini.r .arr{right:10px}
+.mini.l{transform:rotate(-8deg) translate(26px,18px)}
+.mini.r{transform:rotate(8deg) translate(-26px,18px)}
+.mini.f{z-index:2;transform:translateY(-6px)}
+
+/* concerns cloud */
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:6px auto 0}
+.cn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;font-size:15px;font-weight:500;opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.cn i{width:22px;height:22px;border-radius:50%;flex:none;filter:blur(.3px)}
+.in .cn{opacity:1;transform:none}
+
+/* routine */
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg button{border:0;background:none;border-radius:999px;padding:9px 22px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(25,43,58,.08)}
+.steps{list-style:none;margin:0 auto;padding:0;max-width:480px;text-align:left}
+.steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:var(--bg);margin-bottom:8px}
+.steps .n{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none}
+.steps .t{flex:1;font-weight:500}
+.steps .k{width:26px;height:26px;border-radius:50%;border:2px solid var(--mist);flex:none;display:grid;place-items:center}
+.steps .k.on{background:var(--coral);border-color:var(--coral)}
+.steps .k svg{width:14px;height:14px;opacity:0}
+.steps .k.on svg{opacity:1}
+.budget{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.budget span{font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--bg)}
+.budget span.on{background:#fff;box-shadow:inset 0 0 0 2px var(--coral)}
+.blabel{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:22px}
+
+/* fit */
+.prod{display:flex;gap:16px;align-items:center;text-align:left;background:var(--bg);border-radius:22px;padding:14px}
+.prod .pic{width:72px;height:88px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none}
+.prod .pic svg{width:40px;height:68px}
+.prod b{display:block;font-weight:600;font-size:17px}
+.prod small{color:var(--muted);font-size:14px}
+.facts{text-align:left;margin:16px 0 0;padding:0;list-style:none}
+.facts .h{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.facts li{display:flex;align-items:center;gap:10px;padding:7px 0;font-weight:500;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts .ok{width:22px;height:22px;border-radius:50%;background:#EAF3E1;display:grid;place-items:center;flex:none}
+.facts .ok svg{width:12px;height:12px}
+.warn{display:flex;gap:10px;text-align:left;background:#FCEEF1;color:var(--crimson);border-radius:18px;padding:12px 14px;margin-top:12px;font-size:15px;font-weight:500}
+.warn svg{width:20px;height:20px;flex:none;margin-top:2px}
+
+/* climate */
+.place{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
+.place svg{width:16px;height:16px}
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.wx div{background:var(--bg);border-radius:20px;padding:14px 8px;text-align:center}
+.wx svg{width:28px;height:28px;margin:0 auto 6px;display:block}
+.wx small{display:block;font-size:13px;color:var(--muted)}
+.wx b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+
+/* progress */
+.chart{display:flex;justify-content:center;gap:36px;align-items:flex-end;height:220px;padding:0 8px}
+.grp{display:flex;flex-direction:column;align-items:center;gap:10px}
+.bars{display:flex;gap:10px;align-items:flex-end;height:170px}
+.bar{width:34px;border-radius:12px 12px 8px 8px;background:var(--mist);position:relative;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar.b2{background:var(--blush)}.bar.b3{background:var(--coral)}
+.in .bar{height:var(--h)}
+.grp small{font-size:14px;font-weight:500;color:var(--ink2)}
+.legend{display:flex;justify-content:center;gap:16px;margin-top:18px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+
+/* gift */
+.env{position:relative;width:260px;height:180px;margin:20px auto 8px}
+.env .back{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#F7E3E8,#F2C9D3)}
+.env .note{position:absolute;left:22px;right:22px;top:-46px;height:150px;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(25,43,58,.10);padding:16px;text-align:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .env .note{transform:translateY(-14px)}
+.env .note small{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.env .note b{display:block;font-family:var(--display);font-weight:300;font-size:34px;letter-spacing:-.02em;margin-top:4px}
+.env .front{position:absolute;left:0;right:0;bottom:0;height:120px;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#F4D3DB,#EFC0CC);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env .seal{position:absolute;left:50%;top:84px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F08A9B,var(--coral) 55%,var(--crimson));display:grid;place-items:center;box-shadow:0 6px 14px rgba(168,47,63,.35)}
+.env .seal svg{width:18px;height:24px}
+.amounts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.amounts span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--bg);font-variant-numeric:tabular-nums}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;color:var(--crimson);text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* order */
+.ways{display:grid;gap:10px;text-align:left}
+.way{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:20px;padding:16px}
+.way i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none}
+.way i svg{width:24px;height:24px}
+.way b{display:block;font-weight:600}
+.way small{display:block;color:var(--muted);font-size:14px}
+
+/* trust */
+.trust{display:grid;gap:10px;text-align:left;max-width:640px;margin:0 auto}
+.tr{display:flex;gap:14px;align-items:flex-start;padding:14px 6px;border-bottom:1px solid var(--line)}
+.tr:last-child{border:0}
+.tr i{width:40px;height:40px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.tr i svg{width:22px;height:22px}
+.tr b{display:block;font-weight:600}
+.tr span{color:var(--ink2);font-size:15px}
+
+/* question */
+.ask{max-width:880px;margin:96px auto 0;text-align:center}
+.yn{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.yn button{min-width:130px;height:56px;border-radius:999px;border:0;background:#fff;font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(25,43,58,.06);transition:transform .2s,box-shadow .2s}
+.yn button:hover{transform:translateY(-2px)}
+.yn button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--coral),0 2px 10px rgba(25,43,58,.06)}
+.reply{max-width:34ch;margin:22px auto 0;font-size:19px;min-height:0;opacity:0;transition:opacity .5s}
+.reply.show{opacity:1}
+.reply .stores{margin-top:18px}
+
+/* faq */
+.faq{max-width:880px;margin:96px auto 0;background:#fff;border-radius:var(--r);padding:28px 24px 12px;text-align:left}
+.faq h2{margin:0 0 10px;max-width:none}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .pl{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none;transition:transform .3s}
+summary .pl svg{width:12px;height:12px}
+details[open] summary .pl{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--ink2);max-width:62ch}
+details a{color:var(--crimson)}
+
+/* closing */
+.end{max-width:1040px;margin:96px auto 0;border-radius:var(--r);overflow:hidden;background:#E3ECF6;display:grid;position:relative}
+.end .txt{padding:40px 28px;position:relative;z-index:2}
+.end .big{font-size:clamp(34px,5vw,56px);line-height:1.05;max-width:12ch;margin:18px 0 22px}
+.end .logo{width:84px;height:46px}
+.end .pic{min-height:360px;background:url(/img/silk.jpg) center 30%/cover}
+.end .soc{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.end .soc a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:500;font-size:15px}
+.end .soc svg{width:18px;height:18px}
+.end .stores{justify-content:flex-start}
+
+footer{max-width:1040px;margin:40px auto 0;padding:0 16px 48px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer a{text-decoration:none}
+footer a:hover{color:var(--navy);text-decoration:underline}
+footer .c{flex-basis:100%;margin-top:6px}
+
+/* bigger screens */
+@media (min-width:760px){
+  .card{padding:44px 40px}
+  .grid2{grid-template-columns:1fr 1fr;align-items:stretch}
+  .grid2 .sec{display:flex;flex-direction:column}
+  .grid2 .card{flex:1;margin-top:28px;width:100%}
+  .grid2 h2{min-height:2.16em;display:flex;align-items:flex-end;justify-content:center}
+  .ways{grid-template-columns:1fr}
+  .end{grid-template-columns:1.1fr .9fr}
+  .end .txt{padding:56px 48px}
+  .end .pic{min-height:520px}
+  .faq{padding:40px 40px 16px}
+}
+@media (max-width:759px){
+  .top .dl{display:none}
+  .stage{height:600px}
+  .phone{width:270px;height:560px}
+  .oval{top:104px;width:186px;height:250px;margin-left:-93px}
+  .status{bottom:104px}
+  .chip{padding:10px 12px 10px 10px;gap:10px}
+  .chip b{font-size:15px}.chip small{font-size:12px}
+  .chip i{width:30px;height:30px}
+  .chip.c1{left:0;top:120px}
+  .chip.c2{left:auto;right:0;top:250px}
+  .chip.c3{left:4px;top:400px}
+  .mini{width:104px;height:214px;border-radius:24px;padding:5px}
+  .mini .s{border-radius:19px}
+  .mini.l{transform:rotate(-7deg) translate(10px,16px)}
+  .mini.r{transform:rotate(7deg) translate(-10px,16px)}
+  .mini .o{top:44px;width:68px;height:94px;margin-left:-34px}
+  .mini .arr{top:80px;font-size:18px}
+  .mini .lb{font-size:10px;left:5px;right:5px;bottom:8px;padding:5px 2px}
+  .trio{height:244px}
+  .chart{gap:22px}
+  .bar{width:28px}
+}
+@media (max-width:380px){
+  .mini{width:96px;height:200px}
+  .chip.c1,.chip.c3{left:-4px}
+  .chip.c2{right:-4px}
+  .lang button{padding:7px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
-  <img src="icon.png" alt="Teri">
-  <div>
-    <div class="name">Teri</div>
-    <div class="tag">уход за кожей · теріге күтім · skincare</div>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Teri">
+      <svg viewBox="0 0 284.5 154.5" aria-hidden="true"><use href="#logo"/></svg>
+    </a>
+    <div class="sp"></div>
+    <div class="lang" role="group" aria-label="Тіл · Язык">
+      <button type="button" data-lang="kk" aria-pressed="true">Қаз</button>
+      <button type="button" data-lang="ru" aria-pressed="false">Рус</button>
+    </div>
+    <a class="dl" href="#download" data-t="navDl">Жүктеу</a>
   </div>
 </header>
 
-<nav class="langs">
-  <a href="#ru">Русский</a>
-  <a href="#kk">Қазақша</a>
-  <a href="#en">English</a>
-  <a href="privacy.html">Конфиденциальность · Құпиялылық · Privacy</a>
-</nav>
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="pill"><img src="/img/favicon-64.png" alt="" width="26" height="26"><span data-t="pill">App Store мен Google Play-де</span></div>
+    <h1 data-t="h1">Теріңізге сай корей күтімі</h1>
+    <p class="sub" data-t="sub">Үш сурет пен бірнеше сұрақ — Teri тері түрін анықтап, таңғы және кешкі күтімді таңдап береді.</p>
+    <div class="stores" id="download">
+      <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg>
+        <span><small data-t="iosSmall">Жүктеп алыңыз</small><b>App Store</b></span>
+      </a>
+      <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg>
+        <span><small data-t="playSmall">Жүктеп алыңыз</small><b>Google Play</b></span>
+      </a>
+    </div>
 
-<!-- ================= RU ================= -->
-<section class="lang" id="ru" lang="ru">
-<h1>Teri — поддержка</h1>
-<p>Teri — приложение магазина корейской косметики Teri. Бесплатный анализ кожи по фото, уход на утро и вечер из средств нашего магазина, напоминания и советы по сезону, заказ с оплатой через Kaspi и доставкой по Казахстану.</p>
+    <div class="stage scan" id="stage" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="veil"></div>
+          <div class="oval"><i class="m t"></i><i class="m l"></i><i class="m r"></i><div class="beam"></div></div>
+          <div class="status"><i class="dot"></i><span class="st-scan" data-t="scanning">Бет сканы…</span><span class="st-done" data-t="ready" hidden>Талдау дайын</span></div>
+          <div class="shutter"></div>
+        </div>
+      </div>
+      <div class="chip c1"><i style="background:#FCEEF1"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z"/></svg></i><span><b data-t="c1b">Майлы</b><small data-t="c1s">Тері түріңіз</small></span></div>
+      <div class="chip c2"><i style="background:#E8EEF8"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#D85367" stroke="#D85367"/></svg></i><span><b data-t="c2b">Пигментация</b><small data-t="c2s">Мақсатыңыз</small></span></div>
+      <div class="chip c3"><i style="background:#EAF3E1"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><span><b data-t="c3b">Әжімдер</b><small data-t="c3s">Күшті жағы</small></span></div>
+    </div>
+  </section>
 
-<div class="card">
-  <p><b>Напишите нам:</b> <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
-  <p class="muted">Укажите модель телефона и опишите, что случилось; если это заказ — его номер.</p>
-</div>
+  <!-- STATEMENT -->
+  <section class="intro rv">
+    <p data-t="intro1">Teri — корей косметикасы дүкенінің қосымшасы.</p>
+    <p data-t="intro2">Ол теріңізді <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2.2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/></svg></span> суреттен талдап, жауаптарыңызды <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2.2" stroke-linecap="round"><path d="M5 5h14v10H9l-4 4z"/></svg></span> ескереді және дүкеніміздегі өнімдерден күтімді <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#A82F3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg></span> бюджетіңізге сай жинайды.</p>
+    <p class="soft" data-t="intro3">Таңертең және кешке еске салады, ал 4 аптадан кейін нәтижені салыстырады.</p>
+  </section>
 
-<h2>Частые вопросы</h2>
-<h3>Как работает анализ кожи?</h3>
-<p>Вы отвечаете на несколько вопросов и делаете фото лица при дневном свете. Приложение определяет тип кожи и что её беспокоит и собирает уход на утро и вечер из средств нашего магазина. Это косметическая рекомендация, а не медицинский диагноз: при сильных высыпаниях, сыпи или изменении родинок обратитесь к дерматологу.</p>
-<h3>Сохраняется ли моё фото?</h3>
-<p>Нет. Фото используется только для одного анализа, а у нас остаются только результаты. Если вы сами включите «Фото до и после» (Профиль → Моя кожа), снимки сохраняются только на вашем телефоне, чтобы сравнивать кожу; мы их не получаем. Подробнее — в <a href="privacy.html#ru">политике конфиденциальности</a>.</p>
-<h3>Как оплатить заказ?</h3>
-<p>Счётом Kaspi на ваш номер Kaspi или переводом на счёт магазина — доступные способы видны при оформлении. После перевода прикрепите чек в заказе: «Я оплатил(а) — прикрепить чек».</p>
-<h3>Куда вы доставляете?</h3>
-<p>По всему Казахстану. Стоимость доставки видна при оформлении заказа.</p>
-<h3>Как посмотреть фото товара крупнее?</h3>
-<p>Нажмите на фото на странице товара: оно откроется на весь экран. Увеличьте двумя пальцами или двойным нажатием; чтобы закрыть, смахните вниз или нажмите ×.</p>
-<h3>Не приходят уведомления</h3>
-<p>Разрешите уведомления для Teri в настройках телефона: Настройки → Уведомления → Teri.</p>
-<h3>Как удалить аккаунт?</h3>
-<p>Профиль → «Удалить аккаунт». Удаляются профиль, анализы кожи, план ухода, полка, напоминания и бонусы. Если не получается открыть приложение — напишите нам.</p>
-</section>
+  <!-- F1 SCAN -->
+  <section class="sec wrap rv">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="6.5" ry="8.5"/><circle cx="12" cy="3.5" r="1.3" fill="#D85367"/><circle cx="5.5" cy="12" r="1.3" fill="#D85367"/><circle cx="18.5" cy="12" r="1.3" fill="#D85367"/></svg></div>
+    <h2 data-t="f1h">Үш сурет: алдынан және екі жағынан</h2>
+    <div class="card">
+      <div class="trio" aria-hidden="true">
+        <div class="mini l"><div class="s"><div class="o"></div><span class="arr">‹</span><div class="lb" data-t="f1l">Солға бұрылу</div></div></div>
+        <div class="mini f"><div class="s"><div class="o"></div><div class="lb" data-t="f1f">Алдынан</div></div></div>
+        <div class="mini r"><div class="s"><div class="o"></div><span class="arr">›</span><div class="lb" data-t="f1r">Оңға бұрылу</div></div></div>
+      </div>
+      <p class="cap" data-t="f1c">Бүйірден түсірілген суреттерде екі бетіңіз бен иек сызығы анық көрінеді — бір селфиде оларды байқау қиын.</p>
+    </div>
+  </section>
 
-<!-- ================= KK ================= -->
-<section class="lang" id="kk" lang="kk">
-<h1>Teri — қолдау</h1>
-<p>Teri — Teri корей косметикасы дүкенінің қосымшасы. Фото бойынша теріні тегін талдау, дүкеніміздегі өнімдерден таңғы және кешкі күтім, еске салғыштар мен маусымдық кеңестер, Kaspi арқылы төлеу және Қазақстан бойынша жеткізу.</p>
+  <!-- F2 CONCERNS -->
+  <section class="sec wrap rv">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><circle cx="9" cy="9.5" r=".9" fill="#D85367" stroke="#D85367"/><circle cx="12" cy="11.5" r=".9" fill="#D85367" stroke="#D85367"/></svg></div>
+    <h2 data-t="f2h">Тері күйі 10 белгі бойынша</h2>
+    <div class="card">
+      <div class="cloud">
+        <span class="cn" style="transition-delay:.05s"><i style="background:radial-gradient(#E5677C,#F5B9C4)"></i><span data-t="k1">Безеу мен бөртпелер</span></span>
+        <span class="cn" style="transition-delay:.1s"><i style="background:radial-gradient(#4B5866,#B3BFCB)"></i><span data-t="k2">Қара нүктелер</span></span>
+        <span class="cn" style="transition-delay:.15s"><i style="background:radial-gradient(#7FA6D9,#D3E2F5)"></i><span data-t="k3">Кеңейген тері тесіктері</span></span>
+        <span class="cn" style="transition-delay:.2s"><i style="background:radial-gradient(#E9C46A,#F8E8B8)"></i><span data-t="k4">Майлы жылтыр</span></span>
+        <span class="cn" style="transition-delay:.25s"><i style="background:radial-gradient(#6CB7D9,#CDEAF6)"></i><span data-t="k5">Сусыздану</span></span>
+        <span class="cn" style="transition-delay:.3s"><i style="background:radial-gradient(#E0533F,#F7B6A9)"></i><span data-t="k6">Қызару</span></span>
+        <span class="cn" style="transition-delay:.35s"><i style="background:radial-gradient(#B07D5B,#EBD2BF)"></i><span data-t="k7">Пигментация және безеуден кейінгі дақтар</span></span>
+        <span class="cn" style="transition-delay:.4s"><i style="background:radial-gradient(#A2ADCC,#E3E6F2)"></i><span data-t="k8">Күңгірт реңк</span></span>
+        <span class="cn" style="transition-delay:.45s"><i style="background:radial-gradient(#9C86D6,#E2DAF6)"></i><span data-t="k9">Ұсақ әжімдер</span></span>
+        <span class="cn" style="transition-delay:.5s"><i style="background:radial-gradient(#7BB07A,#D9EDD5)"></i><span data-t="k10">Әлсіреген тері тосқауылы</span></span>
+      </div>
+      <p class="cap" data-t="f2c">Тері түрі мен оның сезімталдығын да анықтайды.</p>
+    </div>
+  </section>
 
-<div class="card">
-  <p><b>Бізге жазыңыз:</b> <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
-  <p class="muted">Телефоныңыздың моделін көрсетіп, не болғанын жазыңыз; тапсырыс туралы болса — оның нөмірін.</p>
-</div>
+  <!-- F3 ROUTINE -->
+  <section class="sec wrap rv">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+    <h2 data-t="f3h">Таңғы және кешкі күтім — бюджетіңізге сай</h2>
+    <div class="card">
+      <div class="seg" role="group">
+        <button type="button" data-rt="am" aria-pressed="true"><span data-t="am">Таңертең</span></button>
+        <button type="button" data-rt="pm" aria-pressed="false"><span data-t="pm">Кешке</span></button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div class="blabel" data-t="budget">Бюджет</div>
+      <div class="budget">
+        <span data-t="b1">Ақылды үнемдеу</span>
+        <span class="on" data-t="b2">Баға мен сапа теңгерімі</span>
+        <span data-t="b3">Кәсіби әрі инновациялық</span>
+      </div>
+      <p class="cap" data-t="f3c">Әр қадамда — дүкеніміздегі нақты өнім және оның бағасы. Қадамдарды белгілеңіз, ал Teri таңертең және кешке еске салады.</p>
+    </div>
+  </section>
 
-<h2>Жиі қойылатын сұрақтар</h2>
-<h3>Тері талдауы қалай жұмыс істейді?</h3>
-<p>Бірнеше сұраққа жауап беріп, күндізгі жарықта бетіңізді суретке түсіресіз. Қосымша теріңіздің түрін және оны не мазалайтынын анықтап, дүкеніміздегі өнімдерден таңғы және кешкі күтім жинап береді. Бұл медициналық диагноз емес, косметикалық кеңес: қатты безеу, бөртпе немесе меңнің өзгеруі болса, дерматологқа қаралыңыз.</p>
-<h3>Суретім сақтала ма?</h3>
-<p>Жоқ. Сурет тек бір талдау үшін қолданылады, бізде тек нәтижелер қалады. «Дейін және кейін фото» функциясын өзіңіз қоссаңыз (Профиль → Терім), суреттер теріні салыстыру үшін тек телефоныңызда сақталады; біз оларды алмаймыз. Толығырақ — <a href="privacy.html#kk">құпиялылық саясатында</a>.</p>
-<h3>Тапсырысты қалай төлеуге болады?</h3>
-<p>Kaspi нөміріңізге жіберілген Kaspi шотымен немесе дүкен шотына аударыммен — қолжетімді тәсілдер тапсырыс беру кезінде көрінеді. Аударымнан кейін тапсырыста чекті тіркеңіз.</p>
-<h3>Қайда жеткізесіздер?</h3>
-<p>Бүкіл Қазақстан бойынша. Жеткізу құны тапсырыс беру кезінде көрінеді.</p>
-<h3>Тауар суретін қалай үлкейтіп көруге болады?</h3>
-<p>Тауар бетіндегі суретті басыңыз: ол толық экранға ашылады. Екі саусақпен немесе екі рет басып үлкейтіңіз; жабу үшін төмен сырғытыңыз немесе × белгісін басыңыз.</p>
-<h3>Хабарландырулар келмейді</h3>
-<p>Телефон баптауларында Teri үшін хабарландыруларға рұқсат беріңіз: Баптаулар → Хабарландырулар → Teri.</p>
-<h3>Аккаунтты қалай жоюға болады?</h3>
-<p>Профиль → «Аккаунтты жою». Профиль, тері талдаулары, күтім жоспары, сөре, еске салғыштар мен бонустар жойылады. Қосымшаны аша алмасаңыз — бізге жазыңыз.</p>
-</section>
+  <!-- F4 FIT + F5 CLIMATE -->
+  <div class="grid2 wrap">
+    <section class="sec rv">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M10 14l1.6 1.6L14.5 12" stroke="#D85367"/></svg></div>
+      <h2 data-t="f4h">Өнім дәл сізге жарай ма?</h2>
+      <div class="card">
+        <div class="prod">
+          <div class="pic"><svg viewBox="0 0 40 68" aria-hidden="true"><rect x="13" y="2" width="14" height="10" rx="3" fill="#D85367"/><rect x="7" y="11" width="26" height="54" rx="9" fill="#E1ECF7" stroke="#192B3A" stroke-width="2"/><rect x="12" y="30" width="16" height="16" rx="4" fill="#fff"/></svg></div>
+          <div><b data-t="p1">Центелла тонері</b><small>150 ml</small></div>
+        </div>
+        <ul class="facts">
+          <li class="h" data-t="imp">Сіз үшін маңызды</li>
+          <li><span class="ok"><svg viewBox="0 0 12 12" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.3l2.3 2.2L9.5 3.5"/></svg></span><span data-t="fa1">Хош иіссіз</span></li>
+          <li><span class="ok"><svg viewBox="0 0 12 12" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.3l2.3 2.2L9.5 3.5"/></svg></span><span data-t="fa2">Комедогенді емес</span></li>
+          <li><span class="ok"><svg viewBox="0 0 12 12" fill="none" stroke="#4E7A27" stroke-width="2" stroke-linecap="round"><path d="M2.5 6.3l2.3 2.2L9.5 3.5"/></svg></span><span data-t="fa3">Вегандық</span></li>
+        </ul>
+        <div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17.2v.3"/></svg><span data-t="warn">Ретинолы бар крем: сіз оған реакция болғанын белгілегенсіз. Оны күтімге ұсынбаймыз.</span></div>
+        <p class="cap" data-t="f4c">Аллергия, жүктілік пен бала емізу кезеңі және сезімтал тері ескеріледі.</p>
+      </div>
+    </section>
 
-<!-- ================= EN ================= -->
-<section class="lang" id="en" lang="en">
-<h1>Teri — support</h1>
-<p>Teri is the app of Teri, a Korean cosmetics shop in Kazakhstan: a free skin analysis from a photo, a morning and evening routine from our shop’s products, reminders and seasonal tips, and orders paid via Kaspi and delivered across Kazakhstan.</p>
+    <section class="sec rv">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <h2 data-t="f5h">Қалаңыз бен ауа райын ескереміз</h2>
+      <div class="card">
+        <span class="tag" data-t="ex">Мысал</span>
+        <div style="margin-top:14px"><span class="place"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/></svg><span data-t="city">Алматы, Қазақстан</span></span></div>
+        <div class="wx">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#E9B949" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#F8E3A3"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><small data-t="uv">УК индексі</small><b>3</b></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#5B8FD0" stroke-width="2" stroke-linecap="round"><path d="M12 3.5c2.8 3.7 5.5 6.6 5.5 9.6a5.5 5.5 0 0 1-11 0c0-3 2.7-5.9 5.5-9.6z" fill="#DCE9F8"/></svg><small data-t="hum">Ылғалдылық</small><b>64%</b></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#A2ADCC" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg><small data-t="season">Маусым</small><b data-t="winter">Қыс</b></div>
+        </div>
+        <p class="cap" data-t="f5c">Күн, ылғалдылық және маусым теріге әсер етеді — Teri күтімде соларды ескереді.</p>
+      </div>
+    </section>
+  </div>
 
-<div class="card">
-  <p><b>Write to us:</b> <a class="mail" href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a></p>
-  <p class="muted">Please include your phone model, what happened and, for an order, its number.</p>
-</div>
+  <!-- F6 PROGRESS -->
+  <section class="sec wrap rv">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4.5-4 3.5 3 6-6" stroke="#D85367"/></svg></div>
+    <h2 data-t="f6h">4 аптадан кейін — жаңа скан және салыстыру</h2>
+    <div class="card">
+      <span class="tag" data-t="ex2">Мысал</span>
+      <div class="chart" style="margin-top:34px">
+        <div class="grp"><div class="bars"><div class="bar b1" style="--h:116px"><span>58</span></div><div class="bar b2" style="--h:88px"><span>44</span></div><div class="bar b3" style="--h:62px"><span>31</span></div></div><small data-t="g1">Сусыздану</small></div>
+        <div class="grp"><div class="bars"><div class="bar b1" style="--h:104px"><span>52</span></div><div class="bar b2" style="--h:92px"><span>46</span></div><div class="bar b3" style="--h:74px"><span>37</span></div></div><small data-t="g2">Майлы жылтыр</small></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--mist)"></i><span data-t="s1">1-скан</span></span><span><i style="background:var(--blush)"></i><span data-t="s2">4 аптадан кейін</span></span><span><i style="background:var(--coral)"></i><span data-t="s3">8 аптадан кейін</span></span></div>
+      <p class="cap" data-t="f6c">Күтімнің не бергенін көресіз: не жақсарды және нені ауыстырған жөн.</p>
+    </div>
+  </section>
 
-<h2>Frequently asked questions</h2>
-<h3>How does the skin analysis work?</h3>
-<p>You answer a few questions and take a photo of your face in daylight. The app finds your skin type and concerns and builds a morning and evening routine from our shop’s products. It is cosmetic advice, not a medical diagnosis: for severe breakouts, rashes or changing moles, see a dermatologist.</p>
-<h3>Is my photo stored?</h3>
-<p>No. The photo is used for one analysis only, and we keep only the results. If you turn on “Before and after photos” yourself (Profile → My skin), the photos are kept only on your phone so you can compare your skin; we never receive them. See the <a href="privacy.html#en">privacy policy</a>.</p>
-<h3>How do I pay?</h3>
-<p>By a Kaspi invoice sent to your Kaspi number, or by a bank transfer to the shop’s account; the options are shown at checkout. After a transfer, attach the receipt to your order.</p>
-<h3>Where do you deliver?</h3>
-<p>Across Kazakhstan. The delivery price is shown at checkout.</p>
-<h3>How do I see a product photo up close?</h3>
-<p>Tap the photo on a product page: it opens full screen. Pinch or double-tap to zoom; swipe down or tap × to close.</p>
-<h3>Notifications don’t arrive</h3>
-<p>Allow notifications for Teri in your phone’s Settings → Notifications → Teri.</p>
-<h3>How do I delete my account?</h3>
-<p>Profile → “Delete account”. This deletes your profile, skin analyses, routine, shelf, reminders and bonuses. If you cannot open the app, write to us.</p>
-</section>
+  <!-- F7 GIFT + F8 ORDER -->
+  <div class="grid2 wrap">
+    <section class="sec rv">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></div>
+      <h2 data-t="f7h">Ашықхаты бар сыйлық сертификаты</h2>
+      <div class="card">
+        <div class="env" aria-hidden="true">
+          <div class="back"></div>
+          <div class="note"><small data-t="gfor">Сыйлық</small><b>15 000 ₸</b></div>
+          <div class="front"></div>
+          <div class="seal"><svg viewBox="0 0 18 24"><path d="M9 1c3.6 5 7 8.6 7 13a7 7 0 0 1-14 0C2 9.6 5.4 6 9 1z" fill="#fff"/></svg></div>
+        </div>
+        <div class="amounts"><span>5 000 ₸</span><span>10 000 ₸</span><span>15 000 ₸</span><span>30 000 ₸</span></div>
+        <p class="cap" data-t="f7c">Алушы Teri-де өз селфиі бойынша күтімін өзі таңдайды, ал сертификат тапсырысты төлейді.</p>
+        <a class="more" id="giftDemo" href="/g/kk/birthday/?demo=birthday"><span data-t="gdemo">Ашықхатты қарау</span> →</a>
+      </div>
+    </section>
+
+    <section class="sec rv">
+      <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="#D85367"/></svg></div>
+      <h2 data-t="f8h">Тапсырыс беру оңай</h2>
+      <div class="card">
+        <div class="ways">
+          <div class="way"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8" fill="#fff"/><circle cx="17" cy="17.5" r="1.8" fill="#fff"/></svg></i><span><b data-t="w1">Қазақстан бойынша жеткізу</b><small data-t="w1s">Тапсырыс күйі қосымшада көрінеді</small></span></div>
+          <div class="way"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l1.5-5h13L20 10"/><path d="M5 10v9h14v-9"/><path d="M4 10a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/></svg></i><span><b data-t="w2">Алматыда дүкеннен өзі алып кету</b><small data-t="w2s">Дайын тапсырыс 7 күн сақталады</small></span></div>
+          <div class="way"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h3" stroke="#D85367"/></svg></i><span><b data-t="w3">Kaspi шотымен төлеу</b><small data-t="w3s">немесе аударым және түбіртек</small></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TRUST -->
+  <section class="sec wrap rv">
+    <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10.5" stroke="#D85367"/></svg></div>
+    <h2 data-t="trh">Ашық айтамыз</h2>
+    <div class="card">
+      <div class="trust">
+        <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#D85367" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/><path d="M3 3l18 18" stroke="#192B3A"/></svg></i><span><b data-t="t1">Дүкен суреттерді сақтамайды</b><span data-t="t1s">Талдаудан кейін бізде тек нәтижелер қалады.</span></span></div>
+        <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z" stroke="#D85367"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg></i><span><b data-t="t2">Талдауды Anthropic жасанды интеллектісі жасайды</b><span data-t="t2s">Суреттер мен жауаптар тек талдау үшін жіберіледі.</span></span></div>
+        <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z" stroke="#D85367"/></svg></i><span><b data-t="t3">Бұл — косметикалық кеңес, медициналық диагноз емес</b><span data-t="t3s">Қатты бөртпе болса немесе меңдер өзгерсе, дерматологқа көрініңіз.</span></span></div>
+      </div>
+      <p class="cap"><a class="more" href="/privacy.html" style="margin:0"><span data-t="policy">Құпиялылық саясаты</span> →</a></p>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="ask wrap rv">
+    <h2 data-t="qh">Теріңіздің қазіргі күйі ұнай ма?</h2>
+    <div class="yn">
+      <button type="button" data-yn="yes" aria-pressed="false"><span data-t="yes">Иә</span></button>
+      <button type="button" data-yn="no" aria-pressed="false"><span data-t="no">Жоқ</span></button>
+    </div>
+    <div class="reply" id="reply" aria-live="polite">
+      <p id="replyText" style="margin:0"></p>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall2">Жүктеп алыңыз</small><b>App Store</b></span></a>
+        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall2">Жүктеп алыңыз</small><b>Google Play</b></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq wrap rv">
+    <h2 data-t="faqh">Жиі қойылатын сұрақтар</h2>
+    <details><summary><span data-t="q1">Teri деген не?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a1">Корей косметикасы дүкені және оның қосымшасы. Қосымша теріңізді суреттен талдап, дүкеніміздегі өнімдерден күтім таңдайды, тапсырысты да сол жерден бересіз.</p></details>
+    <details><summary><span data-t="q2">Талдау ақылы ма?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a2">Жоқ, талдау тегін.</p></details>
+    <details><summary><span data-t="q3">Суреттерім қайда сақталады?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a3">Суреттер бір талдау үшін ғана жіберіледі, дүкен оларды сақтамайды — бізде тек нәтижелер қалады. Толығырақ <a href="/privacy.html">құпиялылық саясатында</a>.</p></details>
+    <details><summary><span data-t="q4">Тапсырысты қалай төлеп, алуға болады?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a4">Kaspi нөміріңізге жіберілген Kaspi шотымен немесе дүкен шотына аударыммен төлейсіз. Қазақстан бойынша жеткіземіз, ал Алматыда тапсырысты дүкеннен өзіңіз алып кете аласыз.</p></details>
+    <details><summary><span data-t="q5">Дүкен қашан ашылады?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a5">2027 жылғы қаңтардың соңында. Талдау жасап, күтіміңізді қазірдің өзінде көре аласыз.</p></details>
+    <details><summary><span data-t="q6">Қалай байланысуға болады?</span><span class="pl"><svg viewBox="0 0 12 12" stroke="#192B3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"/></svg></span></summary><p data-t="a6">Поштаға жазыңыз: <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a>. Сұрақ тапсырыс туралы болса, оның нөмірін көрсетіңіз. Басқа жауаптар — <a href="/support/">қолдау бетінде</a>.</p></details>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="end wrap rv">
+    <div class="txt">
+      <span class="logo"><svg viewBox="0 0 284.5 154.5" aria-hidden="true"><use href="#logo"/></svg></span>
+      <p class="big" data-t="endh">Тері күтімі — өзіңізге деген қамқорлық</p>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/kz/app/id6825749281"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.37 12.6c-.02-2.28 1.86-3.38 1.95-3.43-1.06-1.55-2.71-1.77-3.3-1.79-1.4-.14-2.74.83-3.45.83-.72 0-1.81-.81-2.98-.79-1.53.02-2.94.89-3.73 2.26-1.59 2.76-.41 6.84 1.14 9.08.76 1.1 1.66 2.33 2.84 2.28 1.14-.05 1.57-.74 2.95-.74 1.37 0 1.76.74 2.97.71 1.23-.02 2-1.11 2.75-2.21.87-1.27 1.22-2.51 1.24-2.57-.03-.01-2.37-.91-2.38-3.63zM14.1 5.9c.63-.76 1.05-1.82.94-2.88-.9.04-2 .6-2.65 1.36-.58.67-1.09 1.75-.95 2.79 1 .08 2.03-.51 2.66-1.27z"/></svg><span><small data-t="iosSmall3">Жүктеп алыңыз</small><b>App Store</b></span></a>
+        <a class="store play" href="https://play.google.com/store/apps/details?id=kz.teri.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3l10.2 10.2L3.6 22.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 9.1l3 1.7c.9.5.9 1.9 0 2.4l-3 1.7-3.4-3.4 3.4-3.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0l12.4 6.8-3.4 3.4L3.6 2.3z"/><path fill="#EA4335" d="M13.8 12.5l3.4 3.4-12.4 6.8c-.4.2-.9.2-1.2 0l10.2-10.2z"/></svg><span><small data-t="playSmall3">Жүктеп алыңыз</small><b>Google Play</b></span></a>
+      </div>
+      <div class="soc">
+        <a href="https://www.instagram.com/teri.kutim/" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#192B3A" stroke="none"/></svg>Instagram</a>
+        <a href="https://www.threads.net/@teri.kutim" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#192B3A" stroke-width="2" stroke-linecap="round"><path d="M16.5 11.2c-.6-2.6-2.4-3.7-4.4-3.7-2.6 0-4.4 2-4.4 4.6 0 2.5 1.6 4.4 4.3 4.4 2.4 0 3.9-1.4 3.9-3.2 0-2-2-2.8-4.4-2.5-1.6.2-2.6 1-2.5 2.1.1 1 1 1.5 2.2 1.5 2.5 0 3.5-2 3.5-4.6"/><path d="M19.5 8.5C18.2 4.9 15.4 3 12 3 6.9 3 3.5 6.8 3.5 12S6.9 21 12 21c3.4 0 6-1.5 7.2-4.4"/></svg>Threads</a>
+      </div>
+      <p style="margin:14px 0 0;font-size:15px;color:var(--ink2)" data-t="soc">Тері күтімі туралы кеңестер: @teri.kutim</p>
+    </div>
+    <div class="pic" role="img" aria-label=""></div>
+  </section>
+</main>
 
 <footer>
-  © 2026 Teri · <a href="privacy.html">Политика конфиденциальности · Құпиялылық саясаты · Privacy Policy</a> · <a href="docs.html">Документы магазина · Дүкен құжаттары</a> · <a href="photo-credits.html">Фото товаров · Photo credits</a> · <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a>
+  <a href="/support/" data-t="fSupport">Қолдау</a>
+  <a href="/privacy.html" data-t="fPrivacy">Құпиялылық саясаты</a>
+  <a href="/delete-account.html" data-t="fDelete">Аккаунтты жою</a>
+  <a href="/docs.html" data-t="fDocs">Дүкен құжаттары</a>
+  <a href="/photo-credits.html" data-t="fPhotos">Фото авторлары</a>
+  <span class="c">© 2026 Teri · <span data-t="fKz">Қазақстан</span></span>
 </footer>
-</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 284.5 154.5">
+    <path d="M16.25 53C14.25 53 12.25 53 10.25 53C9.18 53 8.08 52.93 7.02 53.06C6.31 53.15 5.6 53.33 4.94 53.61C-1.01 56.07 -1.72 64.31 3.72 67.76C4.61 68.32 5.6 68.7 6.63 68.88C7.9 69.1 9.22 69 10.5 69C12.42 69 14.33 69 16.25 69C16.25 82.92 16.25 96.83 16.25 110.75C16.25 121.79 15.24 130.18 21.77 139.94C26.82 147.5 34.96 152.7 43.93 154.11C46.28 154.47 48.63 154.5 51 154.5C52.86 154.5 54.83 154.68 56.67 154.36C60.68 153.66 63.91 150.43 64.61 146.42C65 144.13 64.56 141.73 63.36 139.74C62.62 138.5 61.61 137.44 60.42 136.64C56.02 133.7 50.61 135.81 45.78 134.6C42.29 133.73 39.25 131.41 37.47 128.28C36.72 126.96 36.2 125.51 35.95 124.02C35.62 122.13 35.75 120.16 35.75 118.25C35.75 115.42 35.75 112.58 35.75 109.75C35.75 96.17 35.75 82.58 35.75 69C39.5 69 43.25 69 47 69C48.85 69 50.74 69.11 52.59 68.98C53.31 68.93 54.02 68.77 54.7 68.53C61.09 66.24 61.86 57.39 55.94 54.04C55.03 53.52 54.02 53.19 52.98 53.06C51.14 52.83 49.11 53 47.25 53C43.42 53 39.58 53 35.75 53C35.75 46.33 35.75 39.67 35.75 33C35.75 29.81 36.16 25.43 34.81 22.58C31.37 15.29 20.92 15.16 17.29 22.37C15.81 25.3 16.25 29.47 16.25 32.75C16.25 39.5 16.25 46.25 16.25 53ZM143.39 53.02C159.52 59.28 171.65 73.14 175.61 89.99C176.24 92.67 176.66 95.4 176.86 98.14C176.97 99.72 177.14 101.4 176.94 102.98C176.62 105.61 174.96 107.96 172.6 109.15C171.72 109.59 170.76 109.87 169.78 109.96C167.81 110.16 165.06 110 163 110C158.33 110 153.66 110 149 110C130.16 110 111.32 110 92.48 110C96.85 127.18 113.9 137.95 131.29 134.29C135.26 133.46 139.06 131.89 142.46 129.69C144.87 128.12 146.85 125.94 149.73 125.26C155.21 123.96 160.8 127.75 161.62 133.32C162.06 136.27 161.09 139.33 159.02 141.49C157.96 142.6 156.66 143.53 155.42 144.43C153.36 145.93 151.2 147.28 148.95 148.46C133.57 156.55 115.08 156.45 99.75 148.3C70.56 132.61 62.89 94.06 84.08 68.5C89.07 62.47 95.41 57.6 102.52 54.32C108.69 51.48 115.4 49.85 122.18 49.55C129.41 49.23 136.64 50.43 143.39 53.02ZM210.8 58.54C220.92 51.82 233.67 49.76 245.38 53.08C247.46 53.67 249.75 54.32 251.54 55.57C256.01 58.67 257.04 65.04 253.82 69.39C251.6 72.37 247.78 73.86 244.13 73.15C243.05 72.94 242.07 72.49 241.04 72.14C239.23 71.54 237.34 71.17 235.43 71.05C226.61 70.48 218.2 75.34 214.16 83.18C211.9 87.69 211.75 91.09 211.75 96C211.75 98.08 211.75 100.17 211.75 102.25C211.75 112.5 211.75 122.75 211.75 133C211.75 135.08 211.75 137.17 211.75 139.25C211.75 141.5 211.99 143.9 211.33 146.08C209.11 153.38 199.6 155.4 194.62 149.62C192.45 147.11 192.25 144.66 192.25 141.5C192.25 140.08 192.25 138.67 192.25 137.25C192.25 120.5 192.25 103.75 192.25 87C192.25 81.33 192.25 75.67 192.25 70C192.25 68.25 192.25 66.5 192.25 64.75C192.25 63.77 192.2 62.77 192.3 61.79C193.25 52.07 206.36 49.67 210.8 58.54ZM281.75 62.75C281.62 51.86 266.73 49.33 262.9 59.24C262.59 60.06 262.38 60.92 262.3 61.79C262.15 63.26 262.25 64.78 262.25 66.25C262.25 68.92 262.25 71.58 262.25 74.25C262.25 84.75 262.25 95.25 262.25 105.75C262.25 115.08 262.25 124.42 262.25 133.75C262.25 136 262.25 138.25 262.25 140.5C262.25 141.81 262.16 143.15 262.32 144.44C262.44 145.39 262.7 146.33 263.09 147.2C266.05 153.89 275.18 155.02 279.69 149.25C282.32 145.87 281.75 141.76 281.75 137.75L281.75 62.75ZM92.48 94L156.52 94C155.04 88.19 152.03 82.83 147.77 78.6C129.61 60.54 98.77 69.28 92.48 94Z" fill="#192B3A"/>
+    <path d="M269.75 1.3C270.62 -0.13 272.62 -0.45 273.84 0.76C274.57 1.5 275.42 3.34 275.95 4.31C279.49 10.73 281.62 16.35 283.48 23.42C283.8 24.66 284.18 25.91 284.37 27.18C284.88 30.64 283.88 34.24 281.65 36.94C275.36 44.59 263.31 42.19 260.13 32.91C259.67 31.48 259.45 29.99 259.51 28.49C259.59 26.49 260.22 24.54 260.73 22.62C262.94 14.35 265.48 8.71 269.75 1.3Z" fill="#D85367"/>
+  </symbol>
+</svg>
+
+<script>
+(function () {
+  'use strict';
+  // Store links: the tag "site" shows installs that came from teri.care
+  // (App Store Connect → Analytics → campaigns; Google Play Console → acquisition by UTM source).
+  var IOS_URL = 'https://apps.apple.com/app/apple-store/id6825749281?pt=129650158&ct=site&mt=8';
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=kz.teri.app&referrer=' +
+    encodeURIComponent('utm_source=site&utm_medium=link&utm_campaign=home');
+
+  var RU = {
+    navDl: 'Скачать',
+    pill: 'В App Store и Google Play',
+    h1: 'Корейский уход под вашу кожу',
+    sub: 'Три фото и несколько вопросов — Teri определит тип кожи и подберёт уход на утро и вечер.',
+    iosSmall: 'Загрузите в', playSmall: 'Доступно в', iosSmall2: 'Загрузите в', playSmall2: 'Доступно в', iosSmall3: 'Загрузите в', playSmall3: 'Доступно в',
+    scanning: 'Сканируем лицо…', ready: 'Анализ готов',
+    c1b: 'Жирная', c1s: 'Ваш тип кожи', c2b: 'Пигментация', c2s: 'Ваша цель', c3b: 'Морщины', c3s: 'Ваш плюс',
+    intro1: 'Teri — приложение магазина корейской косметики.',
+    intro2: 'Оно анализирует кожу <span class="ic">' + icon('scan') + '</span> по фото, учитывает ваши ответы <span class="ic">' + icon('chat') + '</span> и собирает уход из средств нашего магазина <span class="ic">' + icon('tag') + '</span> под ваш бюджет.',
+    intro3: 'Напоминает об уходе утром и вечером, а через 4 недели сравнивает результат.',
+    f1h: 'Три фото: анфас и с двух сторон',
+    f1l: 'Поворот влево', f1f: 'Анфас', f1r: 'Поворот вправо',
+    f1c: 'На снимках сбоку хорошо видны щёки и линия подбородка — по одному селфи их не разглядеть.',
+    f2h: 'Состояние кожи по 10 признакам',
+    k1: 'Акне и высыпания', k2: 'Чёрные точки', k3: 'Расширенные поры', k4: 'Жирный блеск', k5: 'Обезвоженность',
+    k6: 'Покраснения', k7: 'Пигментация и постакне', k8: 'Тусклый тон', k9: 'Мелкие морщины', k10: 'Ослабленный барьер кожи',
+    f2c: 'А ещё определит тип кожи и её чувствительность.',
+    f3h: 'Уход утром и вечером — под ваш бюджет',
+    am: 'Утро', pm: 'Вечер', budget: 'Бюджет',
+    b1: 'Умная экономия', b2: 'Баланс цены и качества', b3: 'Профессиональные и инновационные',
+    f3c: 'На каждом шаге — средство из нашего магазина с ценой. Отмечайте шаги, а Teri напомнит утром и вечером.',
+    f4h: 'Подходит ли средство именно вам?',
+    p1: 'Тонер с центеллой', imp: 'Важно для вас', fa1: 'Без отдушек', fa2: 'Некомедогенное', fa3: 'Веганское',
+    warn: 'Крем с ретинолом: вы отмечали на него реакцию. В уход мы его не предложим.',
+    f4c: 'Учитываем аллергии, беременность и кормление грудью, чувствительную кожу.',
+    f5h: 'Учитываем ваш город и погоду',
+    ex: 'Пример', ex2: 'Пример', city: 'Алматы, Казахстан', uv: 'УФ-индекс', hum: 'Влажность', season: 'Сезон', winter: 'Зима',
+    f5c: 'Солнце, влажность и сезон влияют на кожу — Teri учитывает их в уходе.',
+    f6h: 'Через 4 недели — новый скан и сравнение',
+    g1: 'Обезвоженность', g2: 'Жирный блеск', s1: 'Первый скан', s2: 'Через 4 недели', s3: 'Через 8 недель',
+    f6c: 'Видно, что дал уход: что стало лучше и что стоит заменить.',
+    f7h: 'Сертификат в подарок с открыткой',
+    gfor: 'Подарок',
+    f7c: 'Получатель сам выберет уход по своему селфи в Teri, а сертификат оплатит заказ.',
+    gdemo: 'Посмотреть открытку',
+    f8h: 'Заказ — в пару нажатий',
+    w1: 'Доставка по всему Казахстану', w1s: 'Статус заказа — в приложении',
+    w2: 'Самовывоз из магазина в Алматы', w2s: 'Готовый заказ ждёт 7 дней',
+    w3: 'Оплата счётом Kaspi', w3s: 'или переводом с чеком',
+    trh: 'Честно о главном',
+    t1: 'Магазин не хранит фото', t1s: 'После анализа у нас остаются только результаты.',
+    t2: 'Анализ делает искусственный интеллект Anthropic', t2s: 'Фото и ответы отправляются только для анализа.',
+    t3: 'Это косметическая рекомендация, а не медицинский диагноз', t3s: 'При сильных высыпаниях или изменении родинок обратитесь к дерматологу.',
+    policy: 'Политика конфиденциальности',
+    qh: 'Вам нравится, как сейчас выглядит ваша кожа?',
+    yes: 'Да', no: 'Нет',
+    rYes: 'Отлично! Teri поможет это сохранить.',
+    rNo: 'Кожу не нужно «исправлять». Ей нужен уход, который подойдёт именно ей, — его и подберёт Teri.',
+    faqh: 'Частые вопросы',
+    q1: 'Что такое Teri?', a1: 'Магазин корейской косметики и его приложение. Приложение анализирует кожу по фото и подбирает уход из средств нашего магазина, а заказ оформляется там же.',
+    q2: 'Анализ платный?', a2: 'Нет, анализ бесплатный.',
+    q3: 'Где хранятся мои фото?', a3: 'Фото отправляются только для одного анализа, магазин их не хранит — у нас остаются только результаты. Подробнее — в <a href="/privacy.html#ru">политике конфиденциальности</a>.',
+    q4: 'Как оплатить и получить заказ?', a4: 'Счётом Kaspi, который придёт на ваш номер Kaspi, или переводом на счёт магазина. Доставляем по всему Казахстану, а в Алматы заказ можно забрать в магазине самим.',
+    q5: 'Когда откроется магазин?', a5: 'В конце января 2027 года. Сделать анализ и посмотреть свой уход можно уже сейчас.',
+    q6: 'Как с вами связаться?', a6: 'Напишите на почту <a href="mailto:dev.dizim.nurasyl@gmail.com">dev.dizim.nurasyl@gmail.com</a>. Если вопрос о заказе, укажите его номер. Другие ответы — на <a href="/support/#ru">странице поддержки</a>.',
+    endh: 'Уход за кожей — это забота о себе',
+    soc: 'Советы по уходу за кожей: @teri.kutim',
+    fSupport: 'Поддержка', fPrivacy: 'Политика конфиденциальности', fDelete: 'Удаление аккаунта', fDocs: 'Документы магазина', fPhotos: 'Авторы фото', fKz: 'Казахстан'
+  };
+  var KK_EXTRA = {
+    rYes: 'Керемет! Teri осы күйін сақтауға көмектеседі.',
+    rNo: 'Теріңізді «түзетудің» қажеті жоқ. Оған дәл келетін күтім керек — Teri соны таңдайды.'
+  };
+  var STEPS = {
+    kk: { am: ['Жуынуға арналған көбік', 'Тонер', 'Сарысу', 'Ылғалдандыратын крем', 'Күннен қорғайтын крем (SPF)'],
+          pm: ['Макияжды кетіретін өнім', 'Жуынуға арналған көбік', 'Тонер', 'Сарысу', 'Ылғалдандыратын крем'] },
+    ru: { am: ['Пенка для умывания', 'Тонер', 'Сыворотка', 'Увлажняющий крем', 'Солнцезащитный крем (SPF)'],
+          pm: ['Средство для снятия макияжа', 'Пенка для умывания', 'Тонер', 'Сыворотка', 'Увлажняющий крем'] }
+  };
+  var META = {
+    kk: { title: 'Teri — теріңізге сай корей күтімі', desc: document.querySelector('meta[name=description]').content },
+    ru: { title: 'Teri — корейский уход под вашу кожу', desc: 'Три фото и несколько вопросов: Teri определит тип кожи и подберёт уход на утро и вечер из корейской косметики нашего магазина под ваш бюджет. Доставка по Казахстану.' }
+  };
+
+  function icon(n) {
+    var el = document.querySelector('.intro .ic:nth-of-type(' + ({ scan: 1, chat: 2, tag: 3 })[n] + ')');
+    return el ? el.innerHTML : '';
+  }
+
+  var KK = {};
+  var nodes = document.querySelectorAll('[data-t]');
+  for (var i = 0; i < nodes.length; i++) KK[nodes[i].getAttribute('data-t')] = nodes[i].innerHTML;
+  for (var k in KK_EXTRA) KK[k] = KK_EXTRA[k];
+  RU.intro2 = RU.intro2; // built above with the same icons
+
+  var lang = 'kk', routine = 'am', answer = null;
+
+  function save(l) { try { localStorage.setItem('teri.lang', l); } catch (e) {} }
+  function stored() { try { return localStorage.getItem('teri.lang'); } catch (e) { return null; } }
+
+  function renderSteps() {
+    var list = STEPS[lang][routine], html = '';
+    for (var j = 0; j < list.length; j++) {
+      var on = routine === 'am' ? j < 2 : j < 1;
+      html += '<li><span class="n">' + (j + 1) + '</span><span class="t">' + list[j] + '</span>' +
+        '<span class="k' + (on ? ' on' : '') + '"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 7.3l2.6 2.5L11 4.2"/></svg></span></li>';
+    }
+    document.getElementById('steps').innerHTML = html;
+  }
+
+  function renderReply() {
+    var r = document.getElementById('reply');
+    if (!answer) { r.classList.remove('show'); return; }
+    document.getElementById('replyText').textContent = (lang === 'ru' ? RU : KK)[answer === 'yes' ? 'rYes' : 'rNo'];
+    r.classList.add('show');
+  }
+
+  function apply(l) {
+    lang = l === 'ru' ? 'ru' : 'kk';
+    var dict = lang === 'ru' ? RU : KK;
+    document.documentElement.lang = lang;
+    for (var j = 0; j < nodes.length; j++) {
+      var key = nodes[j].getAttribute('data-t');
+      if (dict[key] != null) nodes[j].innerHTML = dict[key];
+    }
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    var b = document.querySelectorAll('.lang button');
+    for (j = 0; j < b.length; j++) b[j].setAttribute('aria-pressed', String(b[j].getAttribute('data-lang') === lang));
+    document.getElementById('giftDemo').href = '/g/' + lang + '/birthday/?demo=birthday';
+    renderSteps();
+    renderReply();
+  }
+
+  // store links with the "site" tag
+  var ios = document.querySelectorAll('a.store.ios'), play = document.querySelectorAll('a.store.play');
+  for (i = 0; i < ios.length; i++) ios[i].href = IOS_URL;
+  for (i = 0; i < play.length; i++) play[i].href = PLAY_URL;
+
+  // language: ?l=ru / ?l=kk, then the visitor's earlier choice, then a Russian phone; Kazakh by default
+  var q = (new URLSearchParams(location.search).get('l') || '').toLowerCase();
+  var first = q === 'ru' || q === 'kk' ? q : stored() || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'kk');
+  apply(first);
+
+  document.querySelector('.lang').addEventListener('click', function (e) {
+    var t = e.target.closest('button[data-lang]');
+    if (!t) return;
+    apply(t.getAttribute('data-lang'));
+    save(lang);
+  });
+
+  document.querySelector('.seg').addEventListener('click', function (e) {
+    var t = e.target.closest('button[data-rt]');
+    if (!t) return;
+    routine = t.getAttribute('data-rt');
+    var b = this.querySelectorAll('button');
+    for (var j = 0; j < b.length; j++) b[j].setAttribute('aria-pressed', String(b[j] === t));
+    renderSteps();
+  });
+
+  document.querySelector('.yn').addEventListener('click', function (e) {
+    var t = e.target.closest('button[data-yn]');
+    if (!t) return;
+    answer = t.getAttribute('data-yn');
+    var b = this.querySelectorAll('button');
+    for (var j = 0; j < b.length; j++) b[j].setAttribute('aria-pressed', String(b[j] === t));
+    renderReply();
+  });
+
+  // reveal on scroll
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    for (i = 0; i < rv.length; i++) io.observe(rv[i]);
+  } else {
+    for (i = 0; i < rv.length; i++) rv[i].classList.add('in');
+  }
+
+  // hero: the scan, then the result cards, again and again
+  var stage = document.getElementById('stage');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function phase(done) {
+    stage.classList.toggle('scan', !done);
+    stage.classList.toggle('done', done);
+    stage.querySelector('.st-scan').hidden = done;
+    stage.querySelector('.st-done').hidden = !done;
+  }
+  if (still) { phase(true); }
+  else {
+    var isDone = false;
+    phase(false);
+    setTimeout(function loop() {
+      isDone = !isDone; phase(isDone);
+      setTimeout(loop, isDone ? 5200 : 3600);
+    }, 3600);
+  }
+})();
+</script>
 </body>
 </html>
