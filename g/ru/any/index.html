@@ -7,128 +7,123 @@
 <meta name="description" content="Откройте открытку: внутри пожелание и подарочный сертификат на корейский уход.">
 <meta property="og:title" content="Вам подарок · Teri">
 <meta property="og:description" content="Откройте открытку: внутри пожелание и подарочный сертификат на корейский уход.">
-<meta property="og:image" content="https://teri.care/g/og/ru-any.jpg?v=1f7314e8">
+<meta property="og:image" content="https://teri.care/g/og/ru-any.jpg?v=3e8d40a2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Конверт с открыткой Teri">
+<meta property="og:image:alt" content="Открытка Teri с подарочным сертификатом">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Teri">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://teri.care/g/og/ru-any.jpg?v=1f7314e8">
+<meta name="twitter:image" content="https://teri.care/g/og/ru-any.jpg?v=3e8d40a2">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F4EDFF">
-<link rel="icon" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
-<link rel="preload" href="/fonts/cormorant-garamond-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/cormorant-garamond-cyrillic-600-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/caveat-cyrillic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/g/gift.css?v=1f7314e8">
+<meta name="theme-color" content="#D6E0EB">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-display-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/g/hero.jpg" as="image">
+<link rel="stylesheet" href="/g/gift.css?v=3e8d40a2">
 </head>
 <body data-design="any" data-page-lang="ru">
 <!-- Made by _build/build-gift.mjs from _build/gift.html: change the template, then run the script. -->
-<div class="room" aria-hidden="true"></div>
 <canvas class="fx" id="ambient" aria-hidden="true"></canvas>
 <canvas class="fx" id="burst" aria-hidden="true" hidden></canvas>
 
 <main class="wrap">
-  <a class="brand" href="/"><img src="/icon.png" alt=""><span>Teri</span></a>
+  <a class="brand" href="/" aria-label="Teri" translate="no"><img src="/img/logo.svg" alt="" width="58" height="32"></a>
 
   <section class="wait" id="loading">
     <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 18l23 17 23-17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c7 9.6 15 18.4 15 28.6a15 15 0 0 1-30 0C17 26.4 25 17.6 32 8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
       <p data-t="loading"></p>
     </div>
   </section>
 
-  <div class="scene" id="scene" hidden>
-    <section class="closed" id="closed" hidden>
-      <div id="closedText">
-        <p class="over" data-t="over"></p>
-        <h1 class="title"><span id="titleA"></span> <em id="titleB"></em></h1>
-        <p class="from" id="from" hidden></p>
+  <div class="scene-all" id="sceneAll" hidden>
+    <!-- the sky, the coral silk and the glass tile of the app's first screen; the occasion's drop in the tile -->
+    <div class="hero" id="stage" aria-hidden="false">
+      <div class="tile" id="env">
+        <span class="halo" id="halo" aria-hidden="true"></span>
+        <button class="drop" id="seal" type="button"><img id="dropImg" src="" alt="" width="150" height="226"></button>
       </div>
-      <div class="spacer s1"></div>
-      <div class="stage" id="stage">
-        <div class="env" id="env">
-          <div class="env-back"></div>
-          <div class="env-card" id="envCard" aria-hidden="true"></div>
-          <div class="pocket">
-            <div class="pocket-svg" id="pocket"></div>
-            <div class="flap-shadow" id="flapShadow"><i></i></div>
-          </div>
-          <div class="env-flap" id="flap"></div>
-          <div class="sheen"></div>
-          <button class="seal" id="seal" type="button"></button>
-        </div>
-      </div>
-      <p class="tap" id="tap"><span id="tapIcon"></span><span data-t="tap"></span></p>
-      <div class="spacer s2"></div>
-      <div id="closedFoot" class="foot">
-        <button class="btn main" id="openBtn" type="button" data-t="open"></button>
-      </div>
-    </section>
+    </div>
 
-    <section class="open" id="open" hidden>
-      <div class="card-wrap" id="cardWrap">
-        <article class="card" id="card">
-          <div class="gloss" id="gloss" aria-hidden="true"></div>
-          <div class="art" id="art" aria-hidden="true"></div>
+    <div class="scene" id="scene" hidden>
+      <section class="closed" id="closed" hidden>
+        <div id="closedText">
+          <h1 class="title"><span id="titleA"></span> <span id="titleB"></span></h1>
+          <p class="from" id="from" hidden></p>
+        </div>
+        <p class="tap" id="tap"><span id="tapIcon"></span><span data-t="tap"></span></p>
+        <div id="closedFoot" class="foot">
+          <button class="btn main" id="openBtn" type="button" data-t="open"></button>
+        </div>
+      </section>
+
+      <section class="open" id="open" hidden>
+        <div class="greeting" id="greeting">
           <p class="to" id="to" hidden></p>
           <h1 class="greet" id="greet"></h1>
           <p class="wish" id="wish"></p>
           <p class="sign" id="sign" hidden></p>
-          <div class="perf" id="perf"></div>
-          <div class="cert">
-            <p class="label" id="certLabel" data-t="certificate"></p>
-            <p class="amount" id="amount"></p>
-          </div>
-          <div class="code" id="code" hidden>
-            <p class="label" id="codeLabel" data-t="codeLabel"></p>
-            <button class="code-box" id="codeBox" type="button">
-              <span class="code-value" id="codeValue"></span>
-              <canvas id="dust" aria-hidden="true"></canvas>
-              <span class="code-hint" aria-hidden="true"><span><span id="revealIcon"></span><span id="revealText"></span></span></span>
-            </button>
-            <div class="code-tools" id="codeTools">
-              <button class="link" id="copy" type="button"></button>
-              <button class="link" id="toggleCode" type="button"></button>
+        </div>
+
+        <div class="card-wrap" id="cardWrap">
+          <article class="card" id="card">
+            <div class="gloss" id="gloss" aria-hidden="true"></div>
+            <div class="cert">
+              <p class="label" id="certLabel" data-t="certificate"></p>
+              <p class="amount" id="amount"></p>
             </div>
-            <p class="lock" id="lock"><span id="lockIcon"></span><span id="lockText"></span></p>
-          </div>
-          <div class="done" id="done" hidden>
-            <b><span id="doneIcon"></span><span data-t="redeemed"></span></b>
-            <p data-t="redeemedText"></p>
-          </div>
-        </article>
-      </div>
+            <div class="perf" id="perf"></div>
+            <div class="code" id="code" hidden>
+              <p class="label" id="codeLabel" data-t="codeLabel"></p>
+              <button class="code-box" id="codeBox" type="button">
+                <span class="code-value" id="codeValue"></span>
+                <canvas id="dust" aria-hidden="true"></canvas>
+                <span class="code-hint" aria-hidden="true"><span><span id="revealIcon"></span><span id="revealText"></span></span></span>
+              </button>
+              <div class="code-tools" id="codeTools">
+                <button class="link" id="copy" type="button"></button>
+                <button class="link" id="toggleCode" type="button"></button>
+              </div>
+              <p class="lock" id="lock"><span id="lockIcon"></span><span id="lockText"></span></p>
+            </div>
+            <div class="done" id="done" hidden>
+              <b><span id="doneIcon"></span><span data-t="redeemed"></span></b>
+              <p data-t="redeemedText"></p>
+            </div>
+          </article>
+        </div>
 
-      <div class="actions">
-        <p class="noapp" id="noApp" hidden><span id="noAppText"></span> <a class="link" id="noAppStore" href="#">App Store</a></p>
-        <a class="btn main" id="activate" href="teri://gift-cards"><img src="/icon.png" alt="" width="24" height="24" style="border-radius:6px"><span></span></a>
-        <button class="btn glass" id="shareBtn" type="button"><span></span></button>
-        <p class="store" id="storeRow"><span data-t="noApp"></span><a class="link" id="appstore" href="#">App Store</a><a class="link" id="playLink" href="#" hidden>Google Play</a><span class="soon" id="playSoon" data-t="playSoon"></span></p>
-      </div>
+        <div class="actions">
+          <p class="noapp" id="noApp" hidden><span id="noAppText"></span> <a class="link" id="noAppStore" href="#">App Store</a></p>
+          <a class="btn main" id="activate" href="teri://gift-cards"><span></span></a>
+          <button class="btn tonal" id="shareBtn" type="button"><span></span></button>
+          <p class="store" id="storeRow"><span data-t="noApp"></span><a class="link" id="appstore" href="#">App Store</a><a class="link" id="playLink" href="#" hidden>Google Play</a><span class="soon" id="playSoon" data-t="playSoon"></span></p>
+        </div>
 
-      <section class="how" id="how" hidden>
-        <h2 data-t="howTitle"></h2>
-        <ol>
-          <li id="step1"></li>
-          <li data-t="step2"></li>
-          <li id="step3"></li>
-          <li data-t="step4"></li>
-        </ol>
-        <p class="note" data-t="note"></p>
+        <section class="how" id="how" hidden>
+          <h2 data-t="howTitle"></h2>
+          <ol>
+            <li id="step1"></li>
+            <li data-t="step2"></li>
+            <li id="step3"></li>
+            <li data-t="step4"></li>
+          </ol>
+          <p class="note" data-t="note"></p>
+        </section>
+        <div class="again"><button class="link" id="again" type="button"><span></span></button></div>
       </section>
-      <div class="again"><button class="link" id="again" type="button"><span></span></button></div>
-    </section>
+    </div>
   </div>
 
   <section class="problem" id="problem" hidden>
-    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".55"/><path d="M9 18l23 17 23-17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" opacity=".55"/></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c7 9.6 15 18.4 15 28.6a15 15 0 0 1-30 0C17 26.4 25 17.6 32 8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 27v10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="43" r="1.8" fill="currentColor"/></svg>
     <p id="problemText"></p>
-    <button class="btn" id="retry" type="button" data-t="retry" hidden></button>
+    <button class="btn main" id="retry" type="button" data-t="retry" hidden></button>
   </section>
 
   <nav class="langs" aria-label="Язык · Тіл"><a class="link" href="#" data-lang="ru">Русский</a><a class="link" href="#" data-lang="kk">Қазақша</a></nav>
@@ -145,12 +140,12 @@
     <label class="toggle"><span data-t="shareWish"></span><input type="checkbox" id="withWish" checked></label>
     <div class="btns">
       <button class="btn main" id="shareNow" type="button" hidden><span data-t="shareNow"></span></button>
-      <a class="btn plain" id="save" href="#" download="teri-gift.png"><span data-t="save"></span></a>
+      <a class="btn tonal" id="save" href="#" download="teri-gift.png"><span data-t="save"></span></a>
       <button class="btn plain" id="sheetClose" type="button" data-t="close"></button>
     </div>
     <p class="hint" id="holdHint" data-t="holdHint" hidden></p>
   </div>
 </div>
-<script src="/g/gift.js?v=1f7314e8"></script>
+<script src="/g/gift.js?v=3e8d40a2"></script>
 </body>
 </html>

@@ -16,7 +16,8 @@ const version = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(ROOT, 'g/gift.css')))
   .digest('hex').slice(0, 8);
 
-const THEME = { birthday: '#FFEEE2', newyear: '#155443', march8: '#FFEDF3', thanks: '#F2F8E8', any: '#F4EDFF' };
+// the browser's bar: the sky of Teri v15 for every occasion (21 Dec 2026; the occasions had their own colours before)
+const THEME = { birthday: '#D6E0EB', newyear: '#D6E0EB', march8: '#D6E0EB', thanks: '#D6E0EB', any: '#D6E0EB' };
 const TITLE = {
   ru: { birthday: 'Вам подарок на день рождения', newyear: 'Вам новогодний подарок', march8: 'Вам подарок к 8 Марта', thanks: 'Вам подарок в знак благодарности', any: 'Вам подарок' },
   kk: { birthday: 'Туған күніңізге сыйлық', newyear: 'Сізге жаңажылдық сыйлық', march8: '8 наурыз мерекесіне сыйлық', thanks: 'Сізге алғыс ретінде сыйлық', any: 'Сізге сыйлық' },
@@ -25,7 +26,7 @@ const DESC = {
   ru: 'Откройте открытку: внутри пожелание и подарочный сертификат на корейский уход.',
   kk: 'Ашықхатты ашыңыз: ішінде тілек пен корей күтіміне арналған сыйлық сертификаты бар.',
 };
-const ALT = { ru: 'Конверт с открыткой Teri', kk: 'Teri ашықхаты салынған конверт' };
+const ALT = { ru: 'Открытка Teri с подарочным сертификатом', kk: 'Teri сыйлық сертификаты бар ашықхат' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 function page(file, v) {
@@ -43,7 +44,7 @@ page('g/index.html', {
   LANG: 'ru', DESIGN: 'any', THEME: THEME.any,
   TITLE: 'Вам подарок · Сізге сыйлық · Teri',
   DESC: 'Откройте открытку с пожеланием и подарочным сертификатом Teri. Тілегі мен Teri сыйлық сертификаты бар ашықхатты ашыңыз.',
-  IMAGE: `${SITE}/g/og/gift.jpg?v=${version}`, ALT: 'Конверт с открыткой Teri · Teri ашықхаты салынған конверт',
+  IMAGE: `${SITE}/g/og/gift.jpg?v=${version}`, ALT: 'Открытка Teri с подарочным сертификатом · Teri сыйлық сертификаты бар ашықхат',
 });
 for (const lang of ['ru', 'kk']) {
   for (const design of Object.keys(THEME)) {

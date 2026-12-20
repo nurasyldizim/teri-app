@@ -2,57 +2,45 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026): _build/og.mjs opens this page
-     for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both> -->
-<link rel="stylesheet" href="/fonts/fonts.css">
+<!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026; Teri v15 since 21 Dec 2026): _build/og.mjs opens
+     this page for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both>
+     The app's first screen on the left (the sky, the coral silk, the glass tile with the occasion's drop), the words
+     on the right. -->
 <link rel="stylesheet" href="/g/gift.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; }
-  .room { position: absolute; }
+  body { background: #D6E0EB; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(180deg, #D9E3ED 0%, #D6E0EB 100%); }
+  /* the hero scaled so the tile is 330 wide, its centre at (300, 315): 1080 × 860 × 0.7432 */
+  .ogh { position: absolute; left: -101px; top: -17px; width: 803px; height: 639px; background: url(/g/hero.jpg) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: linear-gradient(90deg, #000 0, #000 72%, transparent 92%), linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, #000 0, #000 72%, transparent 92%), linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
+    mask-composite: intersect; }
+  /* the drop as in the app's card: its 150 × 226 box at 236 tall, scaled the same */
+  .ogd { position: absolute; left: 240.7px; top: 230.3px; width: 118.5px; height: 178.5px; filter: drop-shadow(0 5px 8px rgba(168, 47, 63, .18)); }
   #parts { position: absolute; inset: 0; width: 1200px; height: 630px; z-index: 1; }
-  .group { position: absolute; z-index: 2; left: 70px; top: 0; width: 560px; height: 630px; }
-  .ogcard { position: absolute; left: 132px; top: 22px; width: 300px; height: 400px; border-radius: 22px; background: var(--paper);
-    transform: rotate(6.5deg); padding: 30px 26px; text-align: center; color: var(--ink);
-    box-shadow: 0 30px 50px -22px rgba(var(--shadow), .45), 0 8px 18px -8px rgba(var(--shadow), .25); overflow: hidden; }
-  .ogcard::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 170px;
-    background: radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 75%); }
-  .ogcard .art { width: 128px; height: 128px; margin: 0 auto 2px; position: relative; z-index: 1; }
-  .ogcard .greet { position: relative; z-index: 1; font-size: 40px; }
-  .ogcard .lines { position: relative; z-index: 1; margin: 18px auto 0; width: 80%; }
-  .ogcard .lines i { display: block; height: 7px; margin: 12px auto 0; border-radius: 4px; background: var(--line); }
-  .ogcard .lines i:nth-child(2) { width: 86%; } .ogcard .lines i:nth-child(3) { width: 60%; }
-  .og .stage { position: absolute; left: 26px; top: 318px; width: 470px; margin: 0; transform: rotate(-5deg); }
-  .og .stage::after, .og .env, .og .seal::before, .og .sheen::after { animation: none !important; }
-  .og .seal { width: 92px; height: 92px; margin: -46px 0 0 -46px; }
-  .text { position: absolute; z-index: 3; left: 640px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
-  .text .over { margin: 0 0 22px; font-size: 19px; letter-spacing: .3em; }
-  .text .title { font-size: 104px; line-height: .98; text-wrap: balance; }
-  .text .title.both { font-size: 84px; }
-  .text .sub { margin: 26px 0 0; font: 500 30px/1.3 var(--sans); color: var(--on-bg-muted); }
-  .text .mark { display: flex; align-items: center; gap: 14px; margin-top: 44px; font: 650 30px/1 var(--sans); color: var(--on-bg); }
-  .text .mark img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+  .text { position: absolute; z-index: 3; left: 652px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
+  .text .title { margin: 0; font: 300 100px/1.02 var(--display); letter-spacing: -.025em; color: #192B3A; text-wrap: balance; }
+  .text .title > span { display: block; }
+  .text .title.both { font-size: 76px; line-height: 1.06; }
+  .text .greet { margin: 18px 0 0; font: 300 44px/1.1 var(--display); letter-spacing: -.015em; color: #B33A4F; }
+  .text .sub { margin: 16px 0 0; font: 400 28px/1.3 var(--text); color: #4B5866; }
+  .text .title.both ~ .sub { font-size: 24px; }
+  .text .mark { margin-top: 40px; }
+  .text .mark img { display: block; width: 92px; height: 50px; }
 </style>
 </head>
 <body data-og data-design="any">
 <div class="og">
-  <div class="room"></div>
+  <div class="ogh"></div>
+  <img class="ogd" id="drop" alt="">
   <canvas id="parts" width="2400" height="1260"></canvas>
-  <div class="group">
-    <div class="ogcard"><div class="art" id="art"></div><p class="greet" id="greet"></p><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="stage"><div class="env">
-      <div class="env-back"></div>
-      <div class="pocket"><div class="pocket-svg" id="pocket"></div><div class="flap-shadow"><i></i></div></div>
-      <div class="env-flap" id="flap"></div>
-      <div class="sheen"></div>
-      <button class="seal" id="seal" type="button" tabindex="-1"></button>
-    </div></div>
-  </div>
   <div class="text">
-    <p class="over" id="over"></p>
     <h1 class="title" id="title"></h1>
+    <p class="greet" id="greet"></p>
     <p class="sub" id="sub"></p>
-    <div class="mark"><img src="/icon.png" alt=""><span>Teri</span></div>
+    <div class="mark"><img src="/img/logo.svg" alt=""></div>
   </div>
 </div>
 <script src="/g/gift.js"></script>
@@ -61,35 +49,34 @@
     var q = new URLSearchParams(location.search), d = q.get('d') || 'any', l = q.get('l') || 'ru', G = window.TeriGift;
     document.body.setAttribute('data-design', d);
     var W = {
-      ru: { over: 'Открытка', title: '<span>Вам</span> <em>подарок</em>', sub: 'Откройте открытку',
-            greet: { birthday: 'С днём рождения!', newyear: 'С Новым годом!', march8: 'С 8 Марта!', thanks: 'Спасибо!', any: 'Это вам!' } },
-      kk: { over: 'Ашықхат', title: '<span>Сізге</span> <em>сыйлық</em>', sub: 'Ашықхатты ашыңыз',
-            greet: { birthday: 'Туған күніңізбен!', newyear: 'Жаңа жылыңызбен!', march8: '8 наурыз мерекесімен!', thanks: 'Рахмет!', any: 'Бұл — сізге!' } },
-      both: { over: 'Открытка · Ашықхат', title: '<span>Вам подарок</span> <em>Сізге сыйлық</em>', sub: 'Откройте открытку · Ашықхатты ашыңыз' }
+      ru: { title: ['Вам', 'подарок'], sub: 'Откройте открытку', greet: G.T.ru.greet },
+      kk: { title: ['Сізге', 'сыйлық'], sub: 'Ашықхатты ашыңыз', greet: G.T.kk.greet },
+      both: { title: ['Вам подарок', 'Сізге сыйлық'], sub: 'Откройте открытку · Ашықхатты ашыңыз' }
     }[l];
-    document.getElementById('over').textContent = W.over;
-    document.getElementById('title').innerHTML = W.title;
-    if (l === 'both') document.getElementById('title').classList.add('both');
+    var title = document.getElementById('title');
+    W.title.forEach(function (t) { var s = document.createElement('span'); s.textContent = t; title.appendChild(s); });
+    if (l === 'both') title.classList.add('both');
     document.getElementById('sub').textContent = W.sub;
-    document.getElementById('art').innerHTML = G.ART[d];
-    // the bilingual picture (older links) keeps the card without words
-    document.getElementById('greet').textContent = l === 'both' ? '' : W.greet[d];
-    document.getElementById('greet').hidden = l === 'both';
-    document.getElementById('pocket').innerHTML = G.pocketSvg();
-    document.getElementById('flap').innerHTML = G.flapSvg();
-    document.getElementById('seal').innerHTML = G.sealSvg();
-    // the occasion in the air, never over the words
+    // the occasion's greeting; not for «any» («Это вам!» after «Вам подарок») nor on the bilingual picture
+    var greet = document.getElementById('greet');
+    greet.hidden = l === 'both' || d === 'any';
+    if (!greet.hidden) greet.textContent = W.greet[d];
+    var drop = document.getElementById('drop');
+    var dropReady = new Promise(function (res) { drop.onload = res; drop.onerror = res; });
+    drop.src = G.DROP(d);
+    // a few of the occasion's drops and sparks in the sky, never over the words or the tile
     var c = document.getElementById('parts'), ctx = c.getContext('2d'), k = G.KINDS[d], rnd = G.seeded(['birthday', 'newyear', 'march8', 'thanks', 'any'].indexOf(d) * 131 + 7);
     ctx.scale(2, 2);
-    for (var i = 0, n = 0; i < 400 && n < 64; i++) {
+    for (var i = 0, n = 0; i < 400 && n < 26; i++) {
       var x = rnd() * 1200, y = rnd() * 630;
-      if (x > 600 && x < 1150 && y > 120 && y < 520) continue;       // the words
-      if (x > 90 && x < 560 && y > 40 && y < 600) continue;           // the card and the envelope
+      if (x > 620 && x < 1160 && y > 90 && y < 560) continue;       // the words
+      if (x > 110 && x < 490 && y > 110 && y < 520) continue;       // the tile
       n++;
-      ctx.save(); ctx.globalAlpha = 0.55 + rnd() * 0.4; ctx.translate(x, y); ctx.rotate(rnd() * 6.28);
-      G.drawShape(ctx, k.shapes[n % k.shapes.length], 5 + rnd() * 6, k.colors[n % k.colors.length]); ctx.restore();
+      var shape = k.shapes[n % k.shapes.length], upright = shape === 'drop' || shape === 'heart';
+      ctx.save(); ctx.globalAlpha = 0.45 + rnd() * 0.4; ctx.translate(x, y); ctx.rotate(upright ? (rnd() - 0.5) * 0.5 : rnd() * 6.28);
+      G.drawShape(ctx, shape, 4 + rnd() * 5, k.colors[n % k.colors.length]); ctx.restore();
     }
-    document.fonts.ready.then(function () { document.body.setAttribute('data-ready', '1'); });
+    Promise.all([document.fonts.ready, dropReady]).then(function () { document.body.setAttribute('data-ready', '1'); });
   })();
 </script>
 </body>
