@@ -45,7 +45,8 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
 // 1. a paid card, the buyer confirms
 {
   const { ctx, page, errors } = await open(`/ru/birthday/?t=${TOKEN}`, paid);
-  check('closed: the envelope with her name', await vis(page, 'closed') && (await text(page, 'titleA')) === 'Айгерим,' && (await text(page, 'titleB')) === 'вам подарок');
+  check('closed: the gift with her name', await vis(page, 'closed') && (await text(page, 'titleA')) === 'Айгерим,' && (await text(page, 'titleB')) === 'вам подарок');
+  check('closed: the occasion\'s drop in the glass tile', await vis(page, 'stage') && (await page.getAttribute('#dropImg', 'src')) === '/g/drops/birthday.png' && await page.evaluate(() => document.getElementById('dropImg').complete && document.getElementById('dropImg').naturalWidth === 150));
   check('closed: the sender', (await text(page, 'from')) === 'Бота присылает открытку');
   check('closed: the code is not on the page', !(await page.content()).includes('K7QM-4TZX-9HWP'));
   await openIt(page);
@@ -90,7 +91,7 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
   // open again
   await page.evaluate(() => document.getElementById('again').click());
   await page.waitForTimeout(500);
-  check('again: the envelope is back', await vis(page, 'closed') && !(await vis(page, 'open')));
+  check('again: the closed gift is back', await vis(page, 'closed') && !(await vis(page, 'open')));
   await openIt(page);
   check('again: opens again', await vis(page, 'open'));
   check('no errors on the page', errors.length === 0, errors.join(' | '));
@@ -103,7 +104,7 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
   check('old link /g/?t=: opens', await vis(page, 'closed'));
   check('card language kk by default', (await page.evaluate(() => document.documentElement.lang)) === 'kk' && (await text(page, 'titleA')) === 'Сізге');
   check('no sender line without a name', !(await vis(page, 'from')));
-  check('new year colours', (await page.getAttribute('body', 'data-design')) === 'newyear');
+  check('new year: its drop', (await page.getAttribute('body', 'data-design')) === 'newyear' && (await page.getAttribute('#dropImg', 'src')) === '/g/drops/newyear.png');
   await openIt(page);
   check('no name: the greeting alone', !(await vis(page, 'to')) && (await text(page, 'greet')) === 'Жаңа жылыңызбен!' && !(await vis(page, 'sign')));
   check('number lock text', (await text(page, 'lockText')).includes('67'));
@@ -163,14 +164,15 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
   await ctx.close();
 }
 
-// 7. reduced motion and Android while Google Play is not open yet
+// 7. reduced motion and Android
 {
   const { ctx, page, errors } = await open(`/kk/birthday/?t=${TOKEN}`, paid, { reduced: true,
     ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' });
   await page.evaluate(() => document.getElementById('openBtn').click());
   await page.waitForTimeout(900);
-  check('reduced motion: the card without the envelope animation', await vis(page, 'open') && await page.evaluate(() => document.getElementById('burst').hidden && document.getElementById('ambient').hidden));
-  check('android: honest first step', (await text(page, 'step1')).startsWith('Teri для Android') || (await text(page, 'step1')).startsWith('Android-қа'));
+  check('reduced motion: the card without the opening animation', await vis(page, 'open') && await page.evaluate(() => document.getElementById('burst').hidden && document.getElementById('ambient').hidden));
+  // Google Play is open since 6 Dec 2026 (PLAY_LIVE): both stores in the first step
+  check('android: the first step names Google Play', (await text(page, 'step1')).includes('Google Play'));
   check('no errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

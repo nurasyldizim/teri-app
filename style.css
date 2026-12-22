@@ -1,30 +1,22 @@
-/* Teri's look since version 1.1.0 (22 Dec 2026): ice, navy and coral, as on the first page and in the app */
-@font-face { font-family: "Inter"; src: url(fonts/inter-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter"; src: url(fonts/inter-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Inter"; src: url(fonts/inter-600.woff2) format("woff2"); font-weight: 600 800; font-display: swap; }
+/* Teri's pages in Teri v15 (21 Dec 2026; was the pistachio of «Фисташка»): the app's pearl ground, white cards, Deep Navy
+   words, coral for links and the main button, the ice of the first screen for the quiet blocks. Always light, as the app.
+   The old names stay for the pages' own styles: --pistachio is the main button's coral, --on-pistachio the words on it. */
+@font-face { font-family: "Inter Display"; src: url(/fonts/inter-display-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 :root {
-  --bg: #F3F6FA;
+  color-scheme: light;
+  --bg: #F2F2F5;
   --card: #FFFFFF;
   --text: #192B3A;
   --muted: #5F6670;
-  --border: #DFE5EC;
+  --border: #E6E6EC;
   --primary: #B33A4F;
-  --accent: #BF4458;
-  --on-accent: #FFFFFF;
-  --soft: #E1ECF7;
-  --on-soft: #192B3A;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #151B22;
-    --card: #222A33;
-    --text: #E3E8EE;
-    --muted: #A9B4C0;
-    --border: #323D48;
-    --primary: #F2A7BA;
-    --soft: #26313D;
-    --on-soft: #F2A7BA;
-  }
+  --pistachio: #BF4458;
+  --soft: #EDF2F8;
+  --on-pistachio: #FFFFFF;
+  --display: "Inter Display", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -32,23 +24,24 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 56px; }
 header.top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-header.top img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 2px 10px rgba(25, 43, 58, 0.18); }
-header.top .name { font-size: 22px; font-weight: 700; line-height: 1.2; }
+header.top img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 2px 10px rgba(25, 43, 58, 0.16); }
+header.top .name { font-size: 22px; font-weight: 600; line-height: 1.2; }
 header.top .tag { color: var(--muted); font-size: 14px; }
 nav.langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
 nav.langs a, nav.links a {
   display: inline-block; padding: 6px 14px; border-radius: 999px;
-  background: var(--soft); color: var(--on-soft); text-decoration: none; font-weight: 600; font-size: 14px;
+  background: var(--soft); color: var(--text); text-decoration: none; font-weight: 500; font-size: 14px;
 }
 nav.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
 section.lang { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--border); }
 section.lang:first-of-type { border-top: 0; }
-h1 { font-size: 26px; line-height: 1.25; margin: 18px 0 4px; }
-h2 { font-size: 19px; margin: 28px 0 8px; }
+h1 { font: 300 30px/1.2 var(--display); letter-spacing: -.015em; margin: 18px 0 4px; }
+h2 { font-size: 19px; font-weight: 600; margin: 28px 0 8px; }
 h3 { font-size: 16px; margin: 18px 0 4px; }
 p, li { margin: 6px 0; }
 ul { padding-left: 22px; }
