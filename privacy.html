@@ -58,8 +58,6 @@
 <p>С версии 1.0.8 приложение показывает погоду для ухода за кожей — УФ-индекс, влажность и температуру. Новые версии приложения показывают и качество воздуха. Для этого нужен город, который вы выбрали, или — если вы разрешили это в телефоне на странице «В каком городе вы живёте?» или нажав «Определить моё место» — ваше примерное место. Телефон округляет координаты примерно до 10 км, и только такая точка уходит на наш сервер; точное местоположение мы не получаем. Место хранится в памяти телефона и уточняется, пока телефон это разрешает. Наш сервер не записывает его в аккаунт: прогноз для этой точки он хранит до 3 часов без связи с аккаунтом. Доступ к местоположению можно в любой момент отключить в настройках телефона.</p>
 <h3>Поиск средства по фото</h3>
 <p>Если вы ищете средство по фото, мы получаем фото упаковки или состава. Оно передаётся через наш сервер сервису Anthropic, только чтобы прочитать название, штрихкод или состав, и не сохраняется. Список проверенных средств хранится только в памяти телефона.</p>
-<h3>Адрес по месту телефона</h3>
-<p>Если при оформлении заказа вы нажмёте «Определить адрес», телефон один раз определяет место и своей службой (Apple или Google) находит по нему улицу и дом. Адрес вписывается в поле; само место приложение не сохраняет и нам не отправляет.</p>
 <h3>Контакты</h3>
 <p>Если вы нажмёте «Выбрать из контактов», приложение получает только выбранный контакт: имя и номер получателя подарка или сертификата. Список контактов приложение не читает и не сохраняет.</p>
 <h3>Дневник кожи</h3>
@@ -104,7 +102,6 @@
   <li><b>OpenWeather</b> (Великобритания): качество воздуха. Наш сервер спрашивает его о центре выбранного города или о точке, округлённой примерно до 10 км, без данных аккаунта и без IP-адреса телефона; персональных данных OpenWeather не получает;</li>
   <li><b>Expo</b> (США), <b>Apple</b> и <b>Google</b> — доставка push-уведомлений;</li>
   <li><b>Apple</b> и <b>Google</b> — вход в аккаунт, если вы его выбрали;</li>
-  <li><b>Apple</b> и <b>Google</b>: поиск улицы и дома по месту телефона, если вы нажали «Определить адрес» (это делает служба телефона);</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> или SMS-оператор — доставка кода подтверждения номера;</li>
   <li><b>Resend</b> (США): отправка писем с кодом для входа по e-mail (адрес e-mail и код);</li>
   <li><b>Kaspi.kz</b> — счёт на оплату на ваш номер Kaspi, если вы выбрали эту оплату;</li>
@@ -165,8 +162,6 @@
 <p>1.0.8 нұсқасынан бастап қосымша тері күтіміне арналған ауа райы болжамын — УК индексін, ылғалдылық пен температураны көрсетеді. Қосымшаның жаңа нұсқалары ауа сапасын да көрсетеді. Ол үшін сіз таңдаған қала немесе — «Қай қалада тұрасыз?» бетінде немесе «Орналасқан жерімді анықтау» батырмасын басып, телефонда рұқсат берсеңіз — шамамен орныңыз қажет. Телефон координаттарды шамамен 10 км-ге дейін дөңгелектейді, біздің серверге тек осындай нүкте жіберіледі; нақты орналасқан жеріңізді біз алмаймыз. Орын телефонның жадында сақталады және телефон рұқсат етіп тұрғанда нақтыланады. Біздің сервер оны аккаунтқа жазбайды: осы нүктенің ауа райы болжамын аккаунтпен байланыстырмай 3 сағатқа дейін сақтайды. Орналасқан жерге рұқсатты телефон баптауларында кез келген уақытта өшіруге болады.</p>
 <h3>Өнімді сурет бойынша іздеу</h3>
 <p>Өнімді сурет бойынша іздесеңіз, қаптаманың немесе құрамның суретін аламыз. Ол атауын, штрихкодын немесе құрамын оқу үшін ғана біздің сервер арқылы Anthropic қызметіне беріледі және сақталмайды. Тексерілген өнімдер тізімі тек телефонның жадында сақталады.</p>
-<h3>Телефон орны бойынша мекенжай</h3>
-<p>Тапсырысты рәсімдегенде «Мекенжайды анықтау» батырмасын бассаңыз, телефон орнын бір рет анықтап, өз қызметі (Apple немесе Google) арқылы көше мен үйді табады. Мекенжай өріске жазылады; орынның өзін қосымша сақтамайды және бізге жібермейді.</p>
 <h3>Контактілер</h3>
 <p>«Контактілерден таңдау» батырмасын бассаңыз, қосымша тек таңдалған контактіні алады: сыйлықты немесе сертификатты алушының аты мен нөмірін. Контактілер тізімін қосымша оқымайды және сақтамайды.</p>
 <h3>Тері күнделігі</h3>
@@ -211,7 +206,6 @@
   <li><b>OpenWeather</b> (Ұлыбритания): ауа сапасы. Біздің сервер одан таңдалған қаланың орталығы немесе шамамен 10 км-ге дейін дөңгелектенген нүкте туралы аккаунт деректерінсіз және телефонның IP-мекенжайынсыз сұрайды; OpenWeather дербес деректерді алмайды;</li>
   <li><b>Expo</b> (АҚШ), <b>Apple</b> және <b>Google</b> — push-хабарландыруларды жеткізу;</li>
   <li><b>Apple</b> және <b>Google</b> — егер сіз солар арқылы кірсеңіз;</li>
-  <li><b>Apple</b> және <b>Google</b>: «Мекенжайды анықтау» батырмасын бассаңыз, телефон орны бойынша көше мен үйді табу (мұны телефонның қызметі жасайды);</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> немесе SMS операторы — нөмірді растау кодын жеткізу;</li>
   <li><b>Resend</b> (АҚШ): e-mail арқылы кіру коды бар хаттарды жіберу (e-mail мекенжайы мен код);</li>
   <li><b>Kaspi.kz</b> — осы төлемді таңдасаңыз, Kaspi нөміріңізге төлем шоты;</li>
@@ -272,8 +266,6 @@
 <p>From version 1.0.8 the app shows the weather for skin care — the UV index, humidity and temperature. Newer versions of the app also show the air quality. It uses a city you chose or — if you allowed it on your phone on the page “В каком городе вы живёте?” (“Which city do you live in?”) or after tapping “Определить моё место” (“Find my place”) — your approximate location. The phone rounds the coordinates to about 10 km, and only that point goes to our server; we never receive your precise location. The place is kept in the phone’s memory and refreshed while the phone allows it. Our server does not write it to your account: it keeps the forecast for that point for up to 3 hours, not linked to any account. You can turn off location access in the phone’s settings at any time.</p>
 <h3>Product search by photo</h3>
 <p>If you look for a product by its photo, we receive the photo of the box or of the ingredient list. It goes through our server to Anthropic only to read the name, the barcode or the ingredients, and is not stored. The list of products you checked is kept only in the phone’s memory.</p>
-<h3>Address from the phone’s location</h3>
-<p>If you tap “Определить адрес” (“Find my address”) at checkout, the phone finds its location once and its own service (Apple or Google) finds the street and building there. The address is written into the field; the app neither keeps the location nor sends it to us.</p>
 <h3>Contacts</h3>
 <p>If you tap “Выбрать из контактов” (“Choose from contacts”), the app receives only the contact you choose: the name and number of the person receiving a gift or certificate. The app does not read or keep your contact list.</p>
 <h3>Skin diary</h3>
@@ -318,7 +310,6 @@
   <li><b>OpenWeather</b> (United Kingdom): the air quality. Our server asks it about the centre of the chosen city or a point rounded to about 10 km, without any account data and without the phone’s IP address; OpenWeather receives no personal data;</li>
   <li><b>Expo</b> (USA), <b>Apple</b> and <b>Google</b> — delivering push notifications;</li>
   <li><b>Apple</b> and <b>Google</b> — sign-in, if you choose it;</li>
-  <li><b>Apple</b> and <b>Google</b>: finding the street and building from the phone’s location, if you tap “Определить адрес” (the phone’s own service does it);</li>
   <li><b>WhatsApp</b> (Meta), <b>Telegram</b> or an SMS provider — delivering the phone confirmation code;</li>
   <li><b>Resend</b> (USA): sending the emails with the sign-in code (the email address and the code);</li>
   <li><b>Kaspi.kz</b> — a payment invoice to your Kaspi number, if you choose that payment;</li>
