@@ -63,15 +63,13 @@
   // ?l=kk or ?l=ru opens the page in that language.
   var IOS_LIVE = true;   // App Store: Teri is there since 24 Nov 2026 (1.0.4 on 25 Nov)
   var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there (also in ../i/index.html and ../p/index.html)
-  var OPENING = '2026-12-26T10:00:00+05:00'; // the shop's opening, Almaty time; keep in step with Teri Admin
+  // The shop is opened by hand (Teri Admin → «Открытие магазина»): set to true on that day. No date switches this page by
+  // itself since 22 Dec 2026: it promised «26 декабря» after the opening had moved to the end of January.
+  var SHOP_OPEN = false;
   var APPLE_ID = '6825749281';
   var APPLE_PT = '129650158';
   var PLAY_ID = 'kz.teri.app';
 
-  var MONTHS = {
-    kk: ['қаңтарда', 'ақпанда', 'наурызда', 'сәуірде', 'мамырда', 'маусымда', 'шілдеде', 'тамызда', 'қыркүйекте', 'қазанда', 'қарашада', 'желтоқсанда'],
-    ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-  };
   var T = {
     kk: {
       pageTitle: 'Teri — теріңіздің түрін 2 минутта біліңіз',
@@ -84,8 +82,8 @@
       iosSoon: 'Жақында App Store-да',
       android: 'Google Play-ден жүктеу',
       androidSoon: 'Жақында Google Play-де',
-      appSoon: 'Teri жақында шығады. Дүкен {date} ашылады.',
-      shopSoon: 'Дүкен {date} ашылады. Тері талдауы қазірдің өзінде тегін.',
+      appSoon: 'Teri жақында шығады. Дүкен 2027 жылғы қаңтардың соңында ашылады.',
+      shopSoon: 'Дүкен 2027 жылғы қаңтардың соңында ашылады. Тері талдауы қазірдің өзінде тегін.',
       shopOpen: 'Дүкен ашық. Қазақстан бойынша жеткіземіз.',
       photo: 'Біз фотоны сақтамаймыз: талдаудан кейін бізде тек нәтиже қалады.',
       disclaimer: 'Медициналық диагноз емес, косметикалық кеңес.'
@@ -101,8 +99,8 @@
       iosSoon: 'Скоро в App Store',
       android: 'Скачать в Google Play',
       androidSoon: 'Скоро в Google Play',
-      appSoon: 'Teri скоро выйдет. Магазин откроется {date}.',
-      shopSoon: 'Магазин откроется {date}. Анализ кожи бесплатный уже сейчас.',
+      appSoon: 'Teri скоро выйдет. Магазин откроется в конце января 2027 года.',
+      shopSoon: 'Магазин откроется в конце января 2027 года. Анализ кожи бесплатный уже сейчас.',
       shopOpen: 'Магазин открыт. Доставляем по Казахстану.',
       photo: 'Мы не храним фото: после анализа у нас остаются только результаты.',
       disclaimer: 'Косметическая рекомендация, не диагноз.'
@@ -119,10 +117,6 @@
     '&referrer=' + encodeURIComponent('utm_source=' + tag + '&utm_medium=link&utm_campaign=go');
   var lang = 'kk';
 
-  function openingDate(l) {
-    var d = new Date(Date.parse(OPENING) + 5 * 3600 * 1000); // Almaty is UTC+5
-    return d.getUTCDate() + '\u00a0' + MONTHS[l][d.getUTCMonth()]; // the day and the month stay on one line
-  }
   function setButton(el, live, url, label, soonLabel, main) {
     el.textContent = live ? label : soonLabel;
     el.className = 'btn ' + (live ? (main ? 'main' : 'alt') : 'soon');
@@ -143,8 +137,7 @@
     var iosMain = IOS_LIVE && (!androidFirst || !PLAY_LIVE);
     setButton(ios, IOS_LIVE, IOS_URL, t.ios, t.iosSoon, iosMain);
     setButton(android, PLAY_LIVE, PLAY_URL, t.android, t.androidSoon, PLAY_LIVE && !iosMain);
-    var line = !IOS_LIVE && !PLAY_LIVE ? t.appSoon : Date.now() < Date.parse(OPENING) ? t.shopSoon : t.shopOpen;
-    document.getElementById('opening').textContent = line.replace('{date}', openingDate(lang));
+    document.getElementById('opening').textContent = !IOS_LIVE && !PLAY_LIVE ? t.appSoon : SHOP_OPEN ? t.shopOpen : t.shopSoon;
   }
   function show(l, remember) {
     lang = l;
