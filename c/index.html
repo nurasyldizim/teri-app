@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teri: вам подобрали уход</title>
+<meta name="description" content="Уход за кожей, который подобрали для вас в Teri: средства по порядку, утром и вечером.">
+<meta property="og:title" content="Вам подобрали уход в Teri">
+<meta property="og:description" content="Откройте ссылку: средства по порядку, шаги и напоминания утром и вечером.">
+<meta property="og:image" content="https://teri.care/icon.png?v=15">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .hero { text-align: center; padding: 28px 0 8px; }
+  .hero img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 6px 20px rgba(25, 43, 58, 0.18); }
+  .hero h1 { margin: 18px 0 6px; font-size: 32px; }
+  .hero p { color: var(--muted); margin: 0 auto; max-width: 440px; }
+  .actions { display: grid; gap: 10px; max-width: 360px; margin: 22px auto 0; }
+  .btn { display: block; text-align: center; padding: 15px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.main { background: var(--pistachio); color: var(--on-pistachio); box-shadow: 0 12px 24px -14px rgba(191, 68, 88, .7); }
+  .btn.alt { background: var(--card); color: var(--text); border: 1px solid #D4D5DD; }
+  .steps { max-width: 420px; margin: 22px auto 0; color: var(--muted); font-size: 14px; padding-left: 20px; }
+  .switch { text-align: center; margin-top: 28px; }
+  .switch a { margin: 0 8px; font-weight: 600; font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="../icon.png" alt="Teri">
+    <h1 data-t="title"></h1>
+    <p data-t="text"></p>
+  </div>
+  <div class="actions">
+    <a class="btn main" id="open" href="teri://" data-t="open"></a>
+    <a class="btn alt" id="appstore" href="https://apps.apple.com/kz/app/id6825749281" data-t="appstore"></a>
+    <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" data-t="play" hidden></a>
+  </div>
+  <ol class="steps" id="steps" hidden>
+    <li data-t="step1"></li>
+    <li data-t="step2"></li>
+  </ol>
+  <div class="switch"><a href="#" data-lang="ru">Русский</a><a href="#" data-lang="kk">Қазақша</a></div>
+  <footer><a href="../">Teri</a> · <a href="../privacy.html">Конфиденциальность · Құпиялылық</a> · <a href="../docs.html">Документы · Құжаттар</a></footer>
+</div>
+<script>
+  // 25 Dec 2026: a care sent from Teri, …/c/?t=<36 letters and digits>.
+  // «Открыть в Teri» opens teri://care/<token>: the products, «Взять этот уход». Without Teri: the store, then this link again.
+  var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
+  var T = {
+    ru: {
+      title: 'Вам подобрали уход',
+      titleNo: 'Teri: уход за кожей',
+      text: 'Средства подходят друг к другу и стоят по порядку. В Teri его можно взять себе: приложение напомнит утром и вечером.',
+      textNo: 'Магазин корейской косметики с бесплатным подбором ухода по фото.',
+      open: 'Открыть уход в Teri',
+      openNo: 'Открыть Teri',
+      appstore: 'Скачать в App Store',
+      play: 'Скачать в Google Play',
+      step1: 'Нет Teri? Установите приложение и откройте эту ссылку ещё раз.',
+      step2: 'Ссылка работает 30 дней.'
+    },
+    kk: {
+      title: 'Сізге күтім таңдалды',
+      titleNo: 'Teri: теріге күтім',
+      text: 'Өнімдер бір-біріне сай, реті бойынша тұр. Teri-де күтімді өзіңізге ала аласыз: қосымша таңертең және кешке еске салады.',
+      textNo: 'Фото бойынша тегін күтім таңдайтын корей косметикасы дүкені.',
+      open: 'Күтімді Teri-де ашу',
+      openNo: 'Teri-ді ашу',
+      appstore: 'App Store-дан жүктеу',
+      play: 'Google Play-ден жүктеу',
+      step1: 'Teri жоқ па? Қосымшаны орнатып, осы сілтемені қайта ашыңыз.',
+      step2: 'Сілтеме 30 күн жарамды.'
+    }
+  };
+  var raw = (new URLSearchParams(location.search).get('t') || '').trim().toLowerCase();
+  var token = /^[0-9a-f]{36}$/.test(raw) ? raw : '';
+  document.getElementById('open').href = token ? 'teri://care/' + token : 'teri://';
+  document.getElementById('play').hidden = !PLAY_LIVE;
+  document.getElementById('steps').hidden = !token;
+  function show(l) {
+    var t = T[l];
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var k = el.getAttribute('data-t');
+      if (!token && (k === 'title' || k === 'text' || k === 'open')) k = k + 'No';
+      el.textContent = t[k];
+    });
+    try { localStorage.setItem('teri.lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('teri.lang'); } catch (e) {}
+  show(saved === 'kk' || saved === 'ru' ? saved : /^kk/i.test(navigator.language || '') ? 'kk' : 'ru');
+  document.querySelectorAll('[data-lang]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-lang')); });
+  });
+</script>
+</body>
+</html>

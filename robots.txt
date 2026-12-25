@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /i/
 Disallow: /g/
+Disallow: /c/
 
 Sitemap: https://teri.care/sitemap.xml
