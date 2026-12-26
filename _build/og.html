@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026; «Свет» since 26 Dec 2026): _build/og.mjs opens this
      page for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both>;
-     ?d=two&l=invite is a friend's invite (i/og.jpg).
+     ?d=two&l=invite is a friend's invite (i/og.jpg), l=care a care sent from Teri (c/og.jpg).
      The envelope in the window's light with the occasion's card half out of it on the left, the words on the right. -->
 <link rel="stylesheet" href="/g/gift.css">
 <style>
@@ -17,6 +17,7 @@
   .set .flap-in { opacity: 1; }
   .out { position: absolute; z-index: 3; left: 50%; top: 34px; margin-left: -205px; width: 410px; height: 560px; overflow: hidden; }
   .out .card { --u: .37963px; border-radius: 26px; box-shadow: 0 10px 34px -10px rgba(25, 43, 58, .4); }
+  .set .shelf { position: absolute; left: -6px; top: 58px; width: 490px; height: 514px; object-fit: cover; border-radius: 34px; box-shadow: 0 26px 50px -20px rgba(25, 43, 58, .5), 0 0 0 7px rgba(255, 255, 255, .72); }
   .text { position: absolute; z-index: 5; left: 590px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
   .text .title { margin: 0; font: 300 136px/.98 var(--show); letter-spacing: -.01em; color: #192B3A; }
   .text .title > span { display: block; white-space: nowrap; }
@@ -52,16 +53,19 @@
       kk: { title: ['Сізге', 'сыйлық'], sub: 'Ашықхатты ашыңыз', greet: G.T.kk.greet },
       both: { title: ['Вам подарок', 'Сізге сыйлық'], sub: 'Откройте открытку · Ашықхатты ашыңыз' },
       // a friend's invite (i/og.jpg)
-      invite: { title: ['Вам скидка', 'Сізге жеңілдік'], sub: 'Подарок от подруги · Құрбыңыздың сыйлығы' }
+      invite: { title: ['Вам скидка', 'Сізге жеңілдік'], sub: 'Подарок от подруги · Құрбыңыздың сыйлығы' },
+      // a care sent from Teri (c/og.jpg): the shelf in place of the envelope
+      care: { title: ['Вам подобрали уход', 'Сізге күтім таңдалды'], sub: 'Средства по порядку · Өнімдер ретімен' }
     }[l];
     document.fonts.load('300 100px "Teri Show"', 'Аа Әә Ққ').then(function () {
       var title = document.getElementById('title'), greet = document.getElementById('greet');
       G.setLines(title, W.title);
-      title.classList.toggle('both', l === 'both' || l === 'invite');
+      title.classList.toggle('both', l !== 'ru' && l !== 'kk');
+      if (l === 'care') document.querySelector('.set').innerHTML = '<img class="shelf" src="/c/shelf.webp" alt="">';
       title.style.fontSize = G.showSize(W.title, 540, 150) + 'px';
       document.getElementById('sub').textContent = W.sub;
       // the occasion's greeting; not for «any» («Это вам!» after «Вам подарок») nor on the bilingual picture
-      greet.hidden = l === 'both' || l === 'invite' || d === 'any';
+      greet.hidden = (l !== 'ru' && l !== 'kk') || d === 'any';
       if (!greet.hidden) { greet.textContent = W.greet[d]; greet.style.fontSize = G.showSize([W.greet[d]], 530, 64) + 'px'; }
       return document.fonts.ready;
     }).then(function () { document.body.setAttribute('data-ready', '1'); });

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teri: вам подобрали уход · сізге күтім таңдалды</title>
+<meta name="description" content="Уход за кожей, который подобрали для вас в Teri: средства по порядку, утром и вечером.">
+<meta property="og:title" content="Вам подобрали уход в Teri · Teri-де сізге күтім таңдалды">
+<meta property="og:description" content="Откройте ссылку: средства по порядку, шаги и напоминания утром и вечером. Сілтемені ашыңыз: өнімдер ретімен, таңғы және кешкі күтім.">
+<meta property="og:image" content="https://teri.care/c/og.jpg?v={{VERSION}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://teri.care/c/og.jpg?v={{VERSION}}">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="{{THEME}}">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/teri-display-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/g/light.webp" as="image">
+<link rel="stylesheet" href="/g/gift.css?v={{VERSION}}">
+<style>
+  /* a care sent from Teri, as in the app (teri/src/app/care/[token].tsx): from whom, the products in their order */
+  .head { padding: 34px 0 0; text-align: center; }
+  .head .title { margin: 0; font: 300 50px/1.05 var(--show); letter-spacing: -.01em; color: var(--ink); }
+  .head .title > span { display: block; white-space: nowrap; }
+  .head p { margin: 14px auto 0; max-width: 340px; font: 400 17px/1.45 var(--text); color: var(--ink); text-wrap: balance; }
+  .list { list-style: none; margin: 24px 0 0; padding: 4px 18px; border-radius: 28px; background: var(--card); box-shadow: 0 18px 40px -30px rgba(var(--shadow), .4); }
+  .list li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .list li + li { border-top: 1px solid var(--hair); }
+  .list .ph { position: relative; flex: none; width: 60px; height: 60px; border-radius: 15px; background: #F5F6F8; overflow: hidden; }
+  .list .ph img { position: absolute; inset: 4px; width: 52px; height: 52px; object-fit: contain; }
+  .list small { display: block; font: 400 14px/1.35 var(--text); color: var(--ink-2); }
+  .list b { display: block; font: 600 16px/1.35 var(--text); color: var(--ink); overflow-wrap: anywhere; }
+  .shelf { display: block; width: 100%; height: auto; margin: 24px 0 0; border-radius: 28px; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+  .next { display: grid; gap: 6px; margin-top: 18px; }
+  .tip { margin: 12px 0 0; text-align: center; font: 400 15px/1.45 var(--text); color: var(--ink-2); text-wrap: balance; }
+</style>
+</head>
+<body>
+<!-- {{NOTE}} -->
+<div class="light" aria-hidden="true"></div>
+<main class="wrap">
+  <a class="brand" href="/" aria-label="Teri" translate="no"><img src="/img/logo.svg" alt="" width="58" height="32"></a>
+  <div class="head"><h1 class="title" id="title"></h1><p id="text"></p></div>
+  <ol class="list" id="list" hidden></ol>
+  <img class="shelf" id="shelf" src="/c/shelf.webp" alt="" width="800" height="800" hidden>
+  <div class="next">
+    <a class="btn main go" id="open" href="teri://"><span></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></svg></i></a>
+    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" hidden>Google Play</a></p>
+  </div>
+  <p class="tip" id="tip" hidden></p>
+  <div class="foot">
+    <nav class="langs" aria-label="Язык · Тіл"><a class="link" href="#" data-lang="ru">Русский</a><a class="link" href="#" data-lang="kk">Қазақша</a></nav>
+    <footer><a href="/">Teri</a> · <a href="/privacy.html">Конфиденциальность · Құпиялылық</a></footer>
+  </div>
+</main>
+<script>
+  // 25 Dec 2026: a care sent from Teri, …/c/?t=<36 letters and digits>; «Свет» and the products themselves since 26 Dec.
+  // The list comes from the database (shared_care, with the app's publishable key, as in the app): from whom and the products
+  // in their order; nothing else of the analysis is shown. «Открыть уход в Teri» opens teri://care/<token>: «Взять этот уход».
+  // Without Teri: the store, then this link again. Without an answer the page says the same without the list.
+  (function () {
+    'use strict';
+    var URL_ = 'https://czoqtfpljmfhczwvqyfh.supabase.co', KEY = 'sb_publishable_ZJZq3Ja1BYEUalUcIYGS4g_tq31fFUC';
+    var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
+    var T = {
+      ru: {
+        from: ['{name}', 'отправляет вам уход'], title: ['Вам', 'подобрали уход'], none: ['Уход', 'за вашей кожей'], over: ['Ссылка больше', 'не работает'],
+        text: 'Средства подходят друг к другу и стоят по порядку. Возьмите уход себе: Teri напомнит утром и вечером.',
+        textNone: 'Teri подберёт корейскую косметику по фото, бесплатно.', textOver: 'Она живёт 30 дней. Попросите отправить уход ещё раз.',
+        open: 'Открыть уход в Teri', openNone: 'Открыть Teri', noApp: 'Ещё нет Teri?', tip: 'Установите Teri и откройте эту ссылку ещё раз. Она работает 30 дней.',
+        step: { cleanser_oil: 'Гидрофильное масло', cleanser: 'Умывание', toner: 'Тонер', serum: 'Сыворотка', moisturizer: 'Крем', eye_care: 'Для глаз', sunscreen: 'SPF', spot_care: 'Точечный уход', mask: 'Маска' }
+      },
+      kk: {
+        from: ['{name}', 'сізге күтім жіберді'], title: ['Сізге', 'күтім таңдалды'], none: ['Теріңізге', 'сай күтім'], over: ['Сілтеме енді', 'жұмыс істемейді'],
+        text: 'Өнімдер бір-біріне сай, реті бойынша тұр. Күтімді өзіңізге алыңыз: Teri таңертең және кешке еске салады.',
+        textNone: 'Teri корей косметикасын фото бойынша тегін таңдап береді.', textOver: 'Ол 30 күн жарамды. Күтімді қайта жіберуін сұраңыз.',
+        open: 'Күтімді Teri-де ашу', openNone: 'Teri-ді ашу', noApp: 'Teri әлі жоқ па?', tip: 'Teri-ді орнатып, осы сілтемені қайта ашыңыз. Ол 30 күн жарамды.',
+        step: { cleanser_oil: 'Гидрофильді май', cleanser: 'Жуыну', toner: 'Тонер', serum: 'Сарысу', moisturizer: 'Крем', eye_care: 'Көз айналасы', sunscreen: 'SPF', spot_care: 'Нүктелік күтім', mask: 'Маска' }
+      }
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var raw = (new URLSearchParams(location.search).get('t') || '').trim().toLowerCase();
+    var token = /^[0-9a-f]{36}$/.test(raw) ? raw : '', care, lang = 'ru';   // care: undefined while it is read, null when the link is over
+    var ruler = document.createElement('canvas').getContext('2d');
+    $('play').hidden = !PLAY_LIVE;
+    function whole(s) { return lang === 'kk' ? s.replace(/-(?=[а-яәғқңөұүһі])/g, '\u2011') : s; }
+    function fit() {
+      var el = $('title'), room = el.clientWidth;
+      ruler.font = '300 100px "Teri Show"';
+      var wide = Math.max.apply(null, [].map.call(el.children, function (s) { return ruler.measureText(s.textContent).width / 100 - 0.01 * s.textContent.length; }));
+      if (room && wide > 0) el.style.fontSize = Math.min(54, Math.floor(room / wide * 10) / 10) + 'px';
+    }
+    function photo(path) { return !path ? '' : /^http/.test(path) ? path : URL_ + '/storage/v1/object/public/products/' + path.split('/').map(encodeURIComponent).join('/'); }
+    function show() {
+      var t = T[lang], over = !!token && care === null, items = (care && care.items) || [], from = care && care.from;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = whole(t[el.getAttribute('data-t')]); });
+      var title = $('title');
+      title.textContent = '';
+      (over ? t.over : !token ? t.none : from ? [t.from[0].replace('{name}', from), t.from[1]] : t.title).forEach(function (line) { var s = document.createElement('span'); s.textContent = line; title.appendChild(s); });
+      $('text').textContent = whole(over ? t.textOver : token ? t.text : t.textNone);
+      $('open').firstElementChild.textContent = whole(token && !over ? t.open : t.openNone);
+      $('open').href = token && !over ? 'teri://care/' + token : 'teri://';
+      $('tip').hidden = !token || over;
+      $('tip').textContent = whole(t.tip);
+      var list = $('list');
+      list.hidden = !items.length;
+      list.textContent = '';
+      items.forEach(function (it) {
+        var li = document.createElement('li'), ph = document.createElement('span'), words = document.createElement('span'), small = document.createElement('small'), b = document.createElement('b'), src = photo(it.image_path);
+        ph.className = 'ph';
+        if (src) { var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; im.src = src; ph.appendChild(im); }
+        small.textContent = [t.step[it.step], it.brand].filter(Boolean).join(' · ');
+        b.textContent = (lang === 'kk' && it.name_kk) || it.name_ru;
+        words.appendChild(small); words.appendChild(b); li.appendChild(ph); li.appendChild(words); list.appendChild(li);
+      });
+      // the shelf stands where there is no list; not while the list is on its way
+      $('shelf').hidden = !!items.length || over || (!!token && care === undefined);
+      document.querySelectorAll('.langs [data-lang]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+      fit();
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('teri.lang'); } catch (e) {}
+    lang = saved === 'kk' || saved === 'ru' ? saved : /^kk/i.test(navigator.language || '') ? 'kk' : 'ru';
+    show();
+    if (document.fonts && document.fonts.load) document.fonts.load('300 50px "Teri Show"', 'Аа Әә Ққ').then(fit, function () {});
+    window.addEventListener('resize', fit);
+    if (token) {
+      fetch(URL_ + '/rest/v1/rpc/shared_care', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (c) { care = c && c.items ? c : null; show(); })
+        .catch(function () { care = { items: [] }; show(); });
+    }
+    document.querySelectorAll('.langs [data-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        lang = a.getAttribute('data-lang'); show();
+        try { localStorage.setItem('teri.lang', lang); } catch (x) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>

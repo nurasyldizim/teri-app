@@ -51,11 +51,11 @@ button { font: inherit; color: inherit; }
 a { color: inherit; }
 
 /* the window's light on the wall, melting into the page (the app's Ground «light») */
-.light { position: absolute; z-index: 0; top: -8px; left: -8px; right: -8px; height: 700px; pointer-events: none;
+.light { position: absolute; z-index: 0; top: 0; left: 0; right: 0; height: 700px; pointer-events: none;
   background: url(/g/light.webp) 50% 0 / max(100%, 420px) auto no-repeat;
   -webkit-mask: linear-gradient(180deg, #000 0, #000 260px, rgba(0, 0, 0, .38) 460px, transparent 640px);
   mask: linear-gradient(180deg, #000 0, #000 260px, rgba(0, 0, 0, .38) 460px, transparent 640px); }
-@media (min-width: 700px) { .light { height: 900px; background-size: cover; filter: blur(5px);
+@media (min-width: 700px) { html { overflow-x: hidden; } .light { top: -8px; left: -8px; right: -8px; height: 900px; background-size: cover; filter: blur(5px);
   -webkit-mask: linear-gradient(180deg, #000 0, #000 340px, rgba(0, 0, 0, .38) 600px, transparent 860px);
   mask: linear-gradient(180deg, #000 0, #000 340px, rgba(0, 0, 0, .38) 600px, transparent 860px); } }
 

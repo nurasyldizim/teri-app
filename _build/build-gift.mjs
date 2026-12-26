@@ -3,7 +3,7 @@
 //   g/<ru|kk>/<occasion>/index.html — the links the apps send since Teri 1.0.6: the same page, but the
 //                                  link preview (WhatsApp, Telegram, Instagram) shows the occasion's
 //                                  picture and words in the card's language.
-//   i/index.html                 — a friend's invite (from _build/invite.html), in the same look
+//   i/index.html, c/index.html    — a friend's invite and a care sent from Teri (from _build/invite.html and care.html), in the same look
 // Folders starting with «_» are not published by GitHub Pages, so this file and the templates stay private.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const SITE = 'https://teri.care';
 const tpl = fs.readFileSync(path.join(ROOT, '_build/gift.html'), 'utf8');
 const invite = fs.readFileSync(path.join(ROOT, '_build/invite.html'), 'utf8');
+const care = fs.readFileSync(path.join(ROOT, '_build/care.html'), 'utf8');
 const version = crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(ROOT, 'g/gift.js')))
   .update(fs.readFileSync(path.join(ROOT, 'g/gift.css')))
@@ -61,4 +62,5 @@ for (const lang of ['ru', 'kk']) {
 // the browser's bar over the invite: the colour of its picture's top
 const top = fs.readFileSync(path.join(ROOT, 'g/gift.css'), 'utf8').match(/data-design="two"[^}]*--art-top: ([^;]+)/)[1];
 page('i/index.html', { THEME: top }, invite);
+page('c/index.html', { THEME }, care);
 console.log('version', version);
