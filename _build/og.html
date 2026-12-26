@@ -2,43 +2,42 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026; Teri v15 since 21 Dec 2026): _build/og.mjs opens
-     this page for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both>
-     The app's first screen on the left (the sky, the coral silk, the glass tile with the occasion's drop), the words
-     on the right. -->
+<!-- The link-preview picture of a gift card, 1200 × 630 (27 Nov 2026; «Свет» since 26 Dec 2026): _build/og.mjs opens this
+     page for every occasion and language and saves g/og/<lang>-<design>.jpg. ?d=<design>&l=<ru|kk|both>;
+     ?d=two&l=invite is a friend's invite (i/og.jpg).
+     The envelope in the window's light with the occasion's card half out of it on the left, the words on the right. -->
 <link rel="stylesheet" href="/g/gift.css">
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { background: #D6E0EB; }
-  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: linear-gradient(180deg, #D9E3ED 0%, #D6E0EB 100%); }
-  /* the hero scaled so the tile is 330 wide, its centre at (300, 315): 1080 × 860 × 0.7432 */
-  .ogh { position: absolute; left: -101px; top: -17px; width: 803px; height: 639px; background: url(/g/hero.jpg) 0 0 / 100% 100% no-repeat;
-    -webkit-mask: linear-gradient(90deg, #000 0, #000 72%, transparent 92%), linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask: linear-gradient(90deg, #000 0, #000 72%, transparent 92%), linear-gradient(180deg, #000 0, #000 86%, transparent 100%);
-    mask-composite: intersect; }
-  /* the drop as in the app's card: its 150 × 226 box at 236 tall, scaled the same */
-  .ogd { position: absolute; left: 240.7px; top: 230.3px; width: 118.5px; height: 178.5px; filter: drop-shadow(0 5px 8px rgba(168, 47, 63, .18)); }
-  #parts { position: absolute; inset: 0; width: 1200px; height: 630px; z-index: 1; }
-  .text { position: absolute; z-index: 3; left: 652px; top: 0; bottom: 0; width: 500px; display: flex; flex-direction: column; justify-content: center; }
-  .text .title { margin: 0; font: 300 100px/1.02 var(--display); letter-spacing: -.025em; color: #192B3A; text-wrap: balance; }
-  .text .title > span { display: block; }
-  .text .title.both { font-size: 76px; line-height: 1.06; }
-  .text .greet { margin: 18px 0 0; font: 300 44px/1.1 var(--display); letter-spacing: -.015em; color: #B33A4F; }
-  .text .sub { margin: 16px 0 0; font: 400 28px/1.3 var(--text); color: #4B5866; }
-  .text .title.both ~ .sub { font-size: 24px; }
-  .text .mark { margin-top: 40px; }
-  .text .mark img { display: block; width: 92px; height: 50px; }
+  html, body { margin: 0; width: 1200px; height: 630px; min-height: 0; overflow: hidden; }
+  .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #98AAB9 url(/g/light.webp) 50% 26% / 1240px auto no-repeat; }
+  .og::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(242, 242, 245, 0) 45%, rgba(242, 242, 245, .5) 100%); }
+  .set { position: absolute; z-index: 1; left: 62px; top: 0; width: 460px; height: 630px; --w: 460px; }
+  .set .env { top: 316px; }
+  .set .flap { display: none; } .set .seal, .set .glow, .set .name { display: none; }
+  .set .flap-in { opacity: 1; }
+  .out { position: absolute; z-index: 3; left: 50%; top: 34px; margin-left: -205px; width: 410px; height: 560px; overflow: hidden; }
+  .out .card { --u: .37963px; border-radius: 26px; box-shadow: 0 10px 34px -10px rgba(25, 43, 58, .4); }
+  .text { position: absolute; z-index: 5; left: 590px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center; }
+  .text .title { margin: 0; font: 300 136px/.98 var(--show); letter-spacing: -.01em; color: #192B3A; }
+  .text .title > span { display: block; white-space: nowrap; }
+  .text .title.both { line-height: 1.08; }
+  .text .greet2 { margin: 22px 0 0; font: 300 60px/1.05 var(--show); letter-spacing: -.01em; color: #A02B41; white-space: nowrap; }
+  .text .sub { margin: 20px 0 0; font: 500 30px/1.3 var(--text); color: #3C4A58; }
+  .text .title.both ~ .sub { font-size: 25px; }
+  .text .mark { margin-top: 38px; }
+  .text .mark img { display: block; width: 104px; height: 57px; }
 </style>
 </head>
 <body data-og data-design="any">
 <div class="og">
-  <div class="ogh"></div>
-  <img class="ogd" id="drop" alt="">
-  <canvas id="parts" width="2400" height="1260"></canvas>
+  <div class="set">
+    <div class="env under-card"><img class="shade" src="/g/env/shade.webp" alt=""><img class="flap-in" src="/g/env/flap-in.webp" alt=""><img class="back" src="/g/env/back.webp" alt=""></div>
+    <div class="out"><article class="card"><div class="art"></div><div class="words"></div></article></div>
+    <div class="env over-card"><img class="front" src="/g/env/front.webp" alt=""></div>
+  </div>
   <div class="text">
     <h1 class="title" id="title"></h1>
-    <p class="greet" id="greet"></p>
+    <p class="greet2" id="greet"></p>
     <p class="sub" id="sub"></p>
     <div class="mark"><img src="/img/logo.svg" alt=""></div>
   </div>
@@ -51,32 +50,21 @@
     var W = {
       ru: { title: ['Вам', 'подарок'], sub: 'Откройте открытку', greet: G.T.ru.greet },
       kk: { title: ['Сізге', 'сыйлық'], sub: 'Ашықхатты ашыңыз', greet: G.T.kk.greet },
-      both: { title: ['Вам подарок', 'Сізге сыйлық'], sub: 'Откройте открытку · Ашықхатты ашыңыз' }
+      both: { title: ['Вам подарок', 'Сізге сыйлық'], sub: 'Откройте открытку · Ашықхатты ашыңыз' },
+      // a friend's invite (i/og.jpg)
+      invite: { title: ['Вам скидка', 'Сізге жеңілдік'], sub: 'Подарок от подруги · Құрбыңыздың сыйлығы' }
     }[l];
-    var title = document.getElementById('title');
-    W.title.forEach(function (t) { var s = document.createElement('span'); s.textContent = t; title.appendChild(s); });
-    if (l === 'both') title.classList.add('both');
-    document.getElementById('sub').textContent = W.sub;
-    // the occasion's greeting; not for «any» («Это вам!» after «Вам подарок») nor on the bilingual picture
-    var greet = document.getElementById('greet');
-    greet.hidden = l === 'both' || d === 'any';
-    if (!greet.hidden) greet.textContent = W.greet[d];
-    var drop = document.getElementById('drop');
-    var dropReady = new Promise(function (res) { drop.onload = res; drop.onerror = res; });
-    drop.src = G.DROP(d);
-    // a few of the occasion's drops and sparks in the sky, never over the words or the tile
-    var c = document.getElementById('parts'), ctx = c.getContext('2d'), k = G.KINDS[d], rnd = G.seeded(['birthday', 'newyear', 'march8', 'thanks', 'any'].indexOf(d) * 131 + 7);
-    ctx.scale(2, 2);
-    for (var i = 0, n = 0; i < 400 && n < 26; i++) {
-      var x = rnd() * 1200, y = rnd() * 630;
-      if (x > 620 && x < 1160 && y > 90 && y < 560) continue;       // the words
-      if (x > 110 && x < 490 && y > 110 && y < 520) continue;       // the tile
-      n++;
-      var shape = k.shapes[n % k.shapes.length], upright = shape === 'drop' || shape === 'heart';
-      ctx.save(); ctx.globalAlpha = 0.45 + rnd() * 0.4; ctx.translate(x, y); ctx.rotate(upright ? (rnd() - 0.5) * 0.5 : rnd() * 6.28);
-      G.drawShape(ctx, shape, 4 + rnd() * 5, k.colors[n % k.colors.length]); ctx.restore();
-    }
-    Promise.all([document.fonts.ready, dropReady]).then(function () { document.body.setAttribute('data-ready', '1'); });
+    document.fonts.load('300 100px "Teri Show"', 'Аа Әә Ққ').then(function () {
+      var title = document.getElementById('title'), greet = document.getElementById('greet');
+      G.setLines(title, W.title);
+      title.classList.toggle('both', l === 'both' || l === 'invite');
+      title.style.fontSize = G.showSize(W.title, 540, 150) + 'px';
+      document.getElementById('sub').textContent = W.sub;
+      // the occasion's greeting; not for «any» («Это вам!» after «Вам подарок») nor on the bilingual picture
+      greet.hidden = l === 'both' || l === 'invite' || d === 'any';
+      if (!greet.hidden) { greet.textContent = W.greet[d]; greet.style.fontSize = G.showSize([W.greet[d]], 530, 64) + 'px'; }
+      return document.fonts.ready;
+    }).then(function () { document.body.setAttribute('data-ready', '1'); });
   })();
 </script>
 </body>

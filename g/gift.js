@@ -1,12 +1,11 @@
-/* Teri: a gift card (27 Nov 2026, redesign of Step 53's page; Teri v15 since 21 Dec 2026). …/g/<lang>/<design>/?t=<token>
+/* Teri: a gift card (27 Nov 2026, redesign of Step 53's page; «Свет» since 26 Dec 2026). …/g/<lang>/<design>/?t=<token>
    (the older …/g/?t=<token> works the same). The card comes from the database (gift_card_view, with
    the app's publishable key, as in the app): the occasion, to whom, from whom, the wishes, the amount,
    and the code while the certificate can still be activated.
-   The app's first screen first: the sky, the coral silk and the glass tile with the occasion's drop; a tap on the drop
-   opens the gift: the greeting comes under the tile and the certificate on a white card. The code stays
-   hidden until she taps it, is hidden again when she leaves the page, and is never on the picture
-   for stories (no amount there either, and no link to this page). «Активировать в Teri» opens
-   teri://gift/<token>: the app shows the gift and activates it. */
+   As in the app (teri/src/app/gift/[token].tsx): the envelope with a wax seal in the window's light; a tap: the seal
+   melts, the flap turns, the card rises out of it, the envelope goes away. The code stays hidden until she taps it, is
+   hidden again when she leaves the page, and is never on the picture for stories (no amount there either, and no link to
+   this page). «Активировать в Teri» opens teri://gift/<token>: the app shows the gift and activates it. */
 (function () {
   'use strict';
 
@@ -17,19 +16,14 @@
   var PLAY = 'https://play.google.com/store/apps/details?id=kz.teri.app';
   var GO = 'https://teri.care/go/?c=gift';
   var LOGO = '/img/logo.svg';
-  var HERO = '/g/hero.jpg';
+  var SHOW = '"Teri Show", "Times New Roman", Georgia, serif', TEXT = 'Inter, system-ui, sans-serif';
   var DESIGNS = ['birthday', 'newyear', 'march8', 'thanks', 'any'];
-  // the occasion's drop, the same picture as in the app's card (assets/images/story/drop-*.png, its 150 × 226 box)
-  function DROP(d) { return '/g/drops/' + d + '.png'; }
-
 
   var T = {
     ru: {
       loading: 'Открываем открытку…',
-      over: 'Открытка',
-      titleName: ['{name},', 'вам подарок'], title: ['Вам', 'подарок'],
-      from: '{name} присылает открытку',
-      tap: 'Нажмите на каплю', open: 'Открыть подарок', seal: 'Открыть подарок',
+      titleFrom: ['{name}', 'шлёт вам подарок'], title: ['Вам прислали', 'подарок'],
+      tap: 'Нажмите на печать', seal: 'Открыть подарок',
       greet: { birthday: 'С днём рождения!', newyear: 'С Новым годом!', march8: 'С 8 Марта!', thanks: 'Спасибо!', any: 'Это вам!' },
       greetAfter: { birthday: 'с днём рождения!', newyear: 'с Новым годом!', march8: 'с 8 Марта!', thanks: 'спасибо!', any: 'это вам!' },
       wish: {
@@ -39,7 +33,7 @@
         thanks: 'Это маленький знак большой благодарности.',
         any: 'Просто так — чтобы порадовать. Пусть уход будет в удовольствие.'
       },
-      certificate: 'Подарочный сертификат',
+      certificate: 'Подарочный сертификат Teri',
       codeLabel: 'Код сертификата', reveal: 'Показать код', hide: 'Скрыть', copy: 'Скопировать', copied: 'Скопировано',
       lock: 'Код видите только вы. Не показывайте его в сторис и не пересылайте эту ссылку.',
       lockPhone: 'Активировать можно только с номера, который заканчивается на {hint}.',
@@ -65,15 +59,13 @@
       shareWish: 'Пожелание на картинке', shareNow: 'Поделиться', save: 'Сохранить картинку', close: 'Закрыть',
       holdHint: 'Если кнопка не сработала, нажмите на картинку и удерживайте, чтобы сохранить.',
       shareText: 'Мне подарили открытку Teri. Корейский уход, подобранный по селфи:',
-      storyGift: 'Подарочный сертификат Teri', storyTag: 'Корейский уход по селфи',
+      storyTag: 'Корейский уход по селфи',
       picture: 'Картинка для сторис'
     },
     kk: {
       loading: 'Ашықхатты ашып жатырмыз…',
-      over: 'Ашықхат',
-      titleName: ['{name},', 'сізге сыйлық'], title: ['Сізге', 'сыйлық'],
-      from: '{name} сізге ашықхат жолдады',
-      tap: 'Тамшыны басыңыз', open: 'Сыйлықты ашу', seal: 'Сыйлықты ашу',
+      titleFrom: ['{name}', 'сізге сыйлық жіберді'], title: ['Сізге сыйлық', 'келді'],
+      tap: 'Ашу үшін мөрді түртіңіз', seal: 'Сыйлықты ашу',
       greet: { birthday: 'Туған күніңізбен!', newyear: 'Жаңа жылыңызбен!', march8: '8 наурыз мерекесімен!', thanks: 'Рахмет!', any: 'Бұл — сізге!' },
       greetAfter: { birthday: 'туған күніңізбен!', newyear: 'Жаңа жылыңызбен!', march8: '8 наурыз мерекесімен!', thanks: 'рахмет!', any: 'бұл — сізге!' },
       wish: {
@@ -83,7 +75,7 @@
         thanks: 'Бұл — үлкен алғысымның кішкентай белгісі.',
         any: 'Жай ғана — сізді қуантқым келді. Күтім ләззат сыйласын.'
       },
-      certificate: 'Сыйлық сертификаты',
+      certificate: 'Teri сыйлық сертификаты',
       codeLabel: 'Сертификат коды', reveal: 'Кодты көрсету', hide: 'Жасыру', copy: 'Көшіру', copied: 'Көшірілді',
       lock: 'Кодты тек сіз көресіз. Оны стористе көрсетпеңіз және бұл сілтемені ешкімге жібермеңіз.',
       lockPhone: 'Тек соңы {hint} болатын нөмірден іске қосуға болады.',
@@ -109,17 +101,22 @@
       shareWish: 'Тілек суретте көрінсін', shareNow: 'Бөлісу', save: 'Суретті сақтау', close: 'Жабу',
       holdHint: 'Батырма жұмыс істемесе, суретті басып тұрып сақтаңыз.',
       shareText: 'Маған Teri ашықхатын сыйлады. Селфи бойынша таңдалған корей күтімі:',
-      storyGift: 'Teri сыйлық сертификаты', storyTag: 'Селфи бойынша корей күтімі',
+      storyTag: 'Селфи бойынша корей күтімі',
       picture: 'Сторис үшін сурет'
     }
   };
+
+  // «Teri-де», «App Store-дан» do not break at their hyphen
+  (function bind(o) {
+    for (var k in o) if (typeof o[k] === 'string') o[k] = o[k].replace(/-(?=[а-яәғқңөұүһі])/g, '\u2011'); else bind(o[k]);
+  })(T.kk);
 
   // drawn icons, one style (the app's icons.tsx)
   function icon(d, extra) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || '') + '>' + d + '</svg>';
   }
   var I = {
-    up: icon('<path d="M12 19V6"/><path d="M6.5 11.5L12 6l5.5 5.5"/>'),
+    go: icon('<path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/>'),
     share: icon('<path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M6.5 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5"/>'),
     copy: icon('<rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 9V6.4A2.4 2.4 0 0 0 12.6 4H6.4A2.4 2.4 0 0 0 4 6.4v6.2A2.4 2.4 0 0 0 6.4 15H9"/>'),
     eye: icon('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'),
@@ -128,8 +125,7 @@
     check: icon('<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/>'),
     down: icon('<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>'),
     again: icon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'),
-    close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
-    drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c2.7 3.7 5.8 7.1 5.8 11a5.8 5.8 0 0 1-11.6 0c0-3.9 3.1-7.3 5.8-11z" fill="currentColor"/></svg>'
+    close: icon('<path d="M6 6l12 12M18 6L6 18"/>')
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -164,126 +160,6 @@
       input.type = 'checkbox'; input.setAttribute('switch', '');
       label.appendChild(input); document.head.appendChild(label); label.click(); document.head.removeChild(label);
     } catch (e) {}
-  }
-
-  /* ---------- the tile: the occasion's drop in the app's glass tile ---------- */
-  function buildTile() {
-    var img = $('dropImg');
-    if (img.getAttribute('src') !== DROP(design)) img.src = DROP(design);
-  }
-
-  /* ---------- particles: a few drifting in the sky, and a burst when the gift opens (Teri v15: coral, blush, white) ---------- */
-  var KINDS = {
-    birthday: { drift: 'up', shapes: ['drop', 'conf', 'dot', 'conf'], colors: ['#EB6A80', '#F2A7BA', '#D85367', '#F9D5DC', '#FFFFFF'] },
-    newyear: { drift: 'down', shapes: ['snow', 'snow', 'spark', 'snow'], colors: ['#FFFFFF', '#FFFFFF', '#F9D5DC', '#F2A7BA'] },
-    march8: { drift: 'down', shapes: ['petal', 'petal', 'drop', 'dot'], colors: ['#F2A7BA', '#EB6A80', '#F9D5DC', '#FFFFFF'] },
-    thanks: { drift: 'up', shapes: ['heart', 'drop', 'dot', 'heart'], colors: ['#EB6A80', '#F2A7BA', '#F9D5DC', '#FFFFFF'] },
-    any: { drift: 'up', shapes: ['drop', 'spark', 'heart', 'dot'], colors: ['#EB6A80', '#F2A7BA', '#D85367', '#FFFFFF'] }
-  };
-  function drawShape(ctx, shape, s, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    if (shape === 'conf') { ctx.rect(-s, -s * 0.45, s * 2, s * 0.9); }
-    else if (shape === 'dot') { ctx.arc(0, 0, s * 0.55, 0, Math.PI * 2); }
-    else if (shape === 'snow') { ctx.arc(0, 0, s * 0.6, 0, Math.PI * 2); }
-    else if (shape === 'petal') { ctx.ellipse(0, 0, s, s * 0.52, 0, 0, Math.PI * 2); }
-    else if (shape === 'leaf') {
-      ctx.moveTo(-s * 1.1, 0); ctx.quadraticCurveTo(0, -s * 0.9, s * 1.1, 0); ctx.quadraticCurveTo(0, s * 0.9, -s * 1.1, 0);
-    } else if (shape === 'heart') {
-      var h = s * 1.1;
-      ctx.moveTo(0, h * 0.35);
-      ctx.bezierCurveTo(-h * 1.1, -h * 0.35, -h * 0.45, -h * 1.05, 0, -h * 0.45);
-      ctx.bezierCurveTo(h * 0.45, -h * 1.05, h * 1.1, -h * 0.35, 0, h * 0.35);
-    } else if (shape === 'drop') {
-      var d = s * 1.25;
-      ctx.moveTo(0, -d);
-      ctx.bezierCurveTo(d * 0.5, -d * 0.35, d * 0.72, d * 0.1, d * 0.72, d * 0.38);
-      ctx.arc(0, d * 0.38, d * 0.72, 0, Math.PI, false);
-      ctx.bezierCurveTo(-d * 0.72, d * 0.1, -d * 0.5, -d * 0.35, 0, -d);
-    } else if (shape === 'spark') {
-      var r = s * 1.2, k = r * 0.2;
-      ctx.moveTo(0, -r); ctx.quadraticCurveTo(k, -k, r, 0); ctx.quadraticCurveTo(k, k, 0, r);
-      ctx.quadraticCurveTo(-k, k, -r, 0); ctx.quadraticCurveTo(-k, -k, 0, -r);
-    }
-    ctx.fill();
-  }
-  function fitCanvas(c) {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
-    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    var ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx: ctx, w: w, h: h };
-  }
-  var ambient = { run: false, parts: [], raf: 0 };
-  function ambientStart() {
-    var c = $('ambient');
-    if (reduce || !c.getContext) { c.hidden = true; return; }
-    var k = KINDS[design], f = fitCanvas(c);
-    var n = innerWidth > 700 ? 18 : 10;
-    ambient.parts = [];
-    for (var i = 0; i < n; i++) ambient.parts.push(newDrift(k, f, true));
-    ambient.f = f; ambient.k = k;
-    if (!ambient.run) { ambient.run = true; ambient.last = 0; ambient.raf = requestAnimationFrame(ambientFrame); }
-  }
-  function newDrift(k, f, anywhere) {
-    var up = k.drift === 'up';
-    var shape = k.shapes[Math.floor(Math.random() * k.shapes.length)], upright = shape === 'drop' || shape === 'heart';
-    return {
-      x: Math.random() * f.w,
-      y: anywhere ? Math.random() * f.h : (up ? f.h + 20 : -20),
-      s: 2.6 + Math.random() * 3.6, rot: upright ? (Math.random() - 0.5) * 0.5 : Math.random() * 6.28, vr: upright ? 0 : (Math.random() - 0.5) * 0.02,
-      vy: (up ? -1 : 1) * (0.16 + Math.random() * 0.28), sway: 0.6 + Math.random() * 1.2, ph: Math.random() * 6.28,
-      a: 0.28 + Math.random() * 0.36,
-      shape: shape, color: k.colors[Math.floor(Math.random() * k.colors.length)]
-    };
-  }
-  function ambientFrame(now) {
-    if (!ambient.run) return;
-    var dt = ambient.last ? Math.min(3, (now - ambient.last) / 16.7) : 1; ambient.last = now;
-    var f = ambient.f, ctx = f.ctx;
-    ctx.clearRect(0, 0, f.w, f.h);
-    for (var i = 0; i < ambient.parts.length; i++) {
-      var p = ambient.parts[i];
-      p.ph += 0.012 * dt; p.y += p.vy * dt; p.x += Math.sin(p.ph) * 0.25 * p.sway * dt; p.rot += p.vr * dt;
-      if (p.y > f.h + 30 || p.y < -30) ambient.parts[i] = newDrift(ambient.k, f, false);
-      ctx.save(); ctx.globalAlpha = p.a; ctx.translate(p.x, p.y); ctx.rotate(p.rot); drawShape(ctx, p.shape, p.s, p.color); ctx.restore();
-    }
-    ambient.raf = requestAnimationFrame(ambientFrame);
-  }
-  function ambientStop() { ambient.run = false; cancelAnimationFrame(ambient.raf); }
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { ambientStop(); hideCode(); } else if (state !== 'loading' && state !== 'problem') ambientStart();
-  });
-  window.addEventListener('resize', function () { if (ambient.run) { ambient.f = fitCanvas($('ambient')); } });
-
-  function burst(ox, oy) {
-    var c = $('burst');
-    if (reduce || !c.getContext) return;
-    var f = fitCanvas(c), ctx = f.ctx, k = KINDS[design], parts = [];
-    c.hidden = false;
-    for (var i = 0; i < 110; i++) {
-      var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.1, v = 5 + Math.random() * 9;
-      var shape = k.shapes[i % k.shapes.length], upright = shape === 'drop' || shape === 'heart';
-      parts.push({ x: ox + (Math.random() - 0.5) * 50, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: 3 + Math.random() * 4,
-        rot: upright ? (Math.random() - 0.5) * 0.6 : Math.random() * 6.28, vr: upright ? 0 : (Math.random() - 0.5) * 0.35, ph: Math.random() * 6.28,
-        shape: shape, color: k.colors[i % k.colors.length] });
-    }
-    var t0 = 0, last = 0;
-    (function frame(now) {
-      if (!t0) t0 = now;
-      var dt = last ? Math.min(3, (now - last) / 16.7) : 1; last = now;
-      var age = now - t0;
-      ctx.clearRect(0, 0, f.w, f.h);
-      ctx.globalAlpha = age > 2200 ? Math.max(0, 1 - (age - 2200) / 900) : 1;
-      for (var j = 0; j < parts.length; j++) {
-        var p = parts[j];
-        p.vy += 0.22 * dt; p.vx *= Math.pow(0.985, dt); p.vy *= Math.pow(0.985, dt);
-        p.ph += 0.08 * dt; p.x += (p.vx + Math.sin(p.ph) * 0.6) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        if (p.shape !== 'drop' && p.shape !== 'heart') ctx.scale(1, 0.55 + Math.abs(Math.sin(p.ph)) * 0.45);
-        drawShape(ctx, p.shape, p.s, p.color); ctx.restore();
-      }
-      if (age < 3100) requestAnimationFrame(frame); else { ctx.clearRect(0, 0, f.w, f.h); c.hidden = true; }
-    })(performance.now());
   }
 
   /* ---------- the hidden code: shimmering dust until she taps it ---------- */
@@ -365,12 +241,110 @@
     dustStart();
   }
 
+  /* ---------- big words: as large as their row allows ---------- */
+  var ruler = document.createElement('canvas').getContext('2d');
+  /** the width of a line of Teri Display at size 1 */
+  function showWidth(line) { ruler.font = '300 100px ' + SHOW; return ruler.measureText(line).width / 100 - 0.01 * line.length; }
+  function showSize(lines, room, max) {
+    var w = Math.max.apply(null, lines.map(showWidth).concat(0.1));
+    return Math.min(max, room / w);
+  }
+  function setLines(el, lines) {
+    el.textContent = '';
+    lines.forEach(function (l) { var sp = document.createElement('span'); sp.textContent = l; el.appendChild(sp); });
+  }
+  /** the greeting in one or two lines (the app's gift-card-view.tsx): «Айгерим, / с днём рождения!», «С днём / рождения!» */
+  function greeting(w, to) {
+    if (to) return [to + ',', w.greetAfter[design]];
+    var g = w.greet[design], at = g.split(' '), best = null;
+    if (showWidth(g) <= 4.2) return [g];
+    for (var i = 1; i < at.length; i++) {
+      if (at[i - 1].length <= 2 || /^[—–-]/.test(at[i])) continue;
+      var pair = [at.slice(0, i).join(' '), at.slice(i).join(' ')], wide = Math.max(showWidth(pair[0]), showWidth(pair[1]));
+      if (!best || wide < best.wide) best = { wide: wide, lines: pair };
+    }
+    return best ? best.lines : [g];
+  }
+
+  /* ---------- the envelope (the app's components/light/envelope.tsx), its layers on a 1000 × 640 grid ---------- */
+  var OPEN_MS = 2500;
+  function span(p, from, to) {
+    var x = Math.min(1, Math.max(0, (p - from) / (to - from)));
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  }
+  // the seal lights up and melts, the flap turns, the card rises, the envelope goes away, the card takes its place
+  function film(p) {
+    return {
+      wax: p < 0.09 ? 1 + 0.4 * (p / 0.09) : 1.4 * (1 - span(p, 0.09, 0.24)),
+      flap: span(p, 0.18, 0.42), card: span(p, 0.36, 0.8), away: span(p, 0.68, 1), grow: span(p, 0.6, 1)
+    };
+  }
+  function lerp(x, x0, x1, y0, y1) { return y0 + (y1 - y0) * Math.min(1, Math.max(0, (x - x0) / (x1 - x0))); }
+  var geo = null, seen = null;
+
+  // the card's width in the page, then where the envelope lies under the title on this screen
+  function place() {
+    var stage = $('stage'), col = Math.round(stage.clientWidth);
+    if (!col) return;
+    seen = { w: window.innerWidth, h: window.innerHeight };
+    var room = window.innerHeight - stage.getBoundingClientRect().top - window.scrollY;
+    // the open card and the button under it fit the screen where they can
+    var W = Math.round(Math.max(Math.min(col, 380, (room - 96) / 1.389), Math.min(col, 310)));
+    $('card').style.setProperty('--u', (W / 1080) + 'px');
+    $('cut').style.width = W + 'px';
+    var greet = $('greet'), lines = [].map.call(greet.children, function (x) { return x.textContent; });
+    greet.style.setProperty('--s', Math.floor(W / 1080 * showSize(lines, 930, 148) * 10) / 10 + 'px');
+    if (state !== 'closed') return;
+    var w = Math.min(col, 380), h = w * 0.64, title = $('title');
+    var tl = [].map.call(title.children, function (x) { return x.textContent; });
+    title.style.fontSize = Math.floor(showSize(tl, col - 20, Math.min(66, room * 0.115)) * 10) / 10 + 'px';
+    var th = title.offsetHeight, top = Math.max(th + 22, Math.min(room - h - 104, th + 190));
+    geo = { W: W, H: $('card').offsetHeight, w: w, h: h, top: top, small: Math.min(1, 0.9 * w / W) };
+    stage.style.setProperty('--w', w + 'px');
+    title.style.top = Math.max(6, (top - th) * 0.46) + 'px';
+    $('seal').style.top = top + 'px';
+    $('tap').style.top = top + h + 24 + 'px';
+    stage.style.minHeight = top + h + 84 + 'px';
+    pose(film(0));
+  }
+
+  // every layer where the film has it
+  function pose(f) {
+    var g = geo, k = g.w / 1000, inside = g.H * g.small;
+    var rise = Math.max(0, inside - g.h * 0.42);
+    // the card rises to its place at the top of the stage: where the envelope lies too high, it sinks under the card
+    var sink = Math.max(0, rise - 26 * k - g.top);
+    var down = sink * f.card, gone = 260 * f.away;
+    var under = $('envUnder').style, over = $('envOver').style;
+    under.transform = over.transform = 'translateY(' + (g.top + down + gone) + 'px)';
+    under.opacity = over.opacity = lerp(f.away, 0.35, 1, 1, 0);
+    var y = g.top + down + 26 * k - f.card * rise, scale = g.small + (1 - g.small) * f.grow;
+    $('card').style.transform = 'translateY(' + y * (1 - f.grow) + 'px) scale(' + scale + ')';
+    var cut = $('cut').style;
+    cut.visibility = f.flap > 0.02 ? 'visible' : 'hidden';
+    cut.clipPath = f.away >= 1 ? 'none' : 'inset(-400px -80px ' + (g.H - (g.top + down + gone + g.h - 6 * k)) + 'px -80px)';
+    var turn = f.flap * 180;
+    $('flap').style.transform = 'perspective(900px) rotateX(' + turn + 'deg)';
+    $('flap').style.opacity = turn < 90 ? 1 : 0;
+    $('flapIn').style.transform = 'perspective(900px) rotateX(' + (turn - 180) + 'deg)';
+    $('flapIn').style.opacity = turn < 90 ? 0 : 1;
+    $('wax').style.opacity = lerp(f.wax, 0, 0.35, 0, 1);
+    $('wax').style.transform = 'scale(' + lerp(f.wax, 0, 1.4, 0.5, 1.16) + ')';
+    $('glow').style.opacity = f.wax > 1 ? lerp(f.wax, 1, 1.4, 0, 0.9) : lerp(f.wax, 0.4, 1, 0.9, 0) * Math.min(1, f.wax / 0.4);
+  }
+
+  function lie() {
+    ['cut', 'card'].forEach(function (id) { var st = $(id).style; st.transform = ''; st.clipPath = ''; st.visibility = ''; });
+    $('stage').style.minHeight = '';
+  }
+
   /* ---------- the page ---------- */
   function setTexts() {
     var w = t();
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { var v = w[el.getAttribute('data-t')]; if (typeof v === 'string') el.textContent = v; });
     $('preview').alt = w.picture;
+    $('sheetClose').setAttribute('aria-label', w.close);
     document.querySelectorAll('.langs [data-lang]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-lang') === lang ? 'true' : 'false'); });
   }
 
@@ -378,30 +352,22 @@
     var w = t(), c = card;
     design = DESIGNS.indexOf(c.design) >= 0 ? c.design : 'any';
     document.body.setAttribute('data-design', design);
-    buildTile();
-    // the gift, closed
     var to = (c.to_name || '').trim(), from = (c.from_name || '').trim();
-    var tt = to ? w.titleName : w.title;
-    $('titleA').textContent = fill(tt[0], to);
-    $('titleB').textContent = tt[1];
-    $('from').hidden = !from;
-    $('from').textContent = fill(w.from, from);
+    // the envelope: who sends it, and to whom on its pocket
+    setLines($('title'), from ? [fill(w.titleFrom[0], from), w.titleFrom[1]] : w.title);
+    $('name').hidden = !to;
+    $('name').textContent = to;
     $('seal').setAttribute('aria-label', w.seal);
-    // the gift, open
-    $('to').hidden = !to;
-    $('to').textContent = to + ',';
-    $('greet').textContent = to ? w.greetAfter[design] : w.greet[design];
+    // the card
+    var greet = greeting(w, to);
+    setLines($('greet'), greet);
+    $('greet').classList.toggle('one', greet.length === 1);
     var wish = (c.message || '').trim() || w.wish[design];
-    var wishEl = $('wish');
-    wishEl.className = 'wish' + (wish.length > 120 ? ' long' : '');
-    wishEl.innerHTML = wish.split(/(\s+)/).map(function (part) {
-      if (!part) return '';
-      if (/^\s+$/.test(part)) return part.indexOf('\n') >= 0 ? '<br>' : ' ';
-      return '<span class="w">' + esc(part) + '</span>';
-    }).join('');
+    $('wish').classList.toggle('long', wish.length > 120);
+    $('wish').textContent = wish;
     $('sign').hidden = !from;
     $('sign').textContent = '— ' + from;
-    $('amount').textContent = money(c.amount);
+    $('amount').innerHTML = esc(money(c.amount).replace(/\s*₸$/, '')) + '<small>\u00A0₸</small>';
     var unused = c.status === 'paid' && !!c.code;
     $('code').hidden = !unused;
     $('done').hidden = c.status !== 'redeemed';
@@ -426,13 +392,17 @@
 
   function show(next) {
     state = next;
+    var there = next === 'closed' || next === 'opening' || next === 'open', lying = next === 'open';
     $('loading').hidden = next !== 'loading';
     $('problem').hidden = next !== 'problem';
-    $('sceneAll').hidden = !(next === 'closed' || next === 'open' || next === 'opening');
-    $('scene').hidden = !(next === 'closed' || next === 'open' || next === 'opening');
+    $('stage').hidden = !there;
     document.body.classList.toggle('is-closed', next === 'closed');
-    $('closed').hidden = !(next === 'closed' || next === 'opening');
-    $('open').hidden = !(next === 'open' || next === 'opening');
+    $('cut').setAttribute('aria-hidden', lying ? 'false' : 'true');
+    $('cut').classList.toggle('out', lying);
+    ['title', 'envUnder', 'envOver', 'tap'].forEach(function (id) { $(id).hidden = lying; });
+    $('seal').hidden = next !== 'closed';
+    $('under').hidden = !lying;
+    if (lying) lie();
     if (next === 'problem') {
       $('problemText').textContent = t()[problem];
       $('retry').hidden = problem !== 'error';
@@ -443,121 +413,57 @@
     setTexts();
     if (card) renderCard();
     show(state);
-    if (state === 'open') placePerf();
+    if (card) place();
   }
+  // a phone's bar that slides away while she scrolls is not a new screen
+  window.addEventListener('resize', function () {
+    if (!card || state === 'opening' || !seen) return;
+    if (window.innerWidth === seen.w && (state === 'open' || Math.abs(window.innerHeight - seen.h) < 130)) return;
+    place();
+  });
 
-  // the perforation's notches sit exactly on the dashed line
-  function placePerf() {
-    var cardEl = $('card'), perf = $('perf');
-    if (!cardEl || !perf || cardEl.offsetParent === null) return;
-    cardEl.style.setProperty('--py', (perf.offsetTop + 1) + 'px');
-  }
-  window.addEventListener('resize', placePerf);
-
-  // the parts of the card arrive one after another
-  function stagger(instant) {
-    var list = ['to', 'greet'].map($);
-    var words = $('wish').querySelectorAll('.w');
-    var rest = ['sign', 'certLabel', 'amount', 'perf', 'codeLabel', 'codeBox', 'codeTools', 'lock', 'done', 'activate', 'shareBtn', 'storeRow', 'how', 'again'].map($);
-    var all = [], d = 0;
-    list.forEach(function (el) { if (el && !el.hidden) { all.push([el, d]); d += 70; } });
-    var step = Math.max(14, Math.min(40, 900 / Math.max(1, words.length)));
-    for (var i = 0; i < words.length; i++) { all.push([words[i], d]); d += step; }
-    d += 60;
-    rest.forEach(function (el) { if (el && !el.hidden) { all.push([el, d]); d += 55; } });
-    all.forEach(function (x) {
-      x[0].classList.add('in');
-      x[0].classList.remove('on');
-      x[0].style.setProperty('--d', (instant ? 0 : x[1]) + 'ms');
-    });
-    // one frame so the start is painted, then everything moves to its place
-    requestAnimationFrame(function () { requestAnimationFrame(function () {
-      all.forEach(function (x) { x[0].classList.add('on'); });
-    }); });
-    setTimeout(function () {
-      var a = $('amount'); a.classList.remove('shine'); void a.offsetWidth; a.classList.add('shine');
-    }, instant ? 200 : Math.min(d, 1600));
-    var gl = $('gloss'); gl.classList.remove('go');
-    if (!instant) setTimeout(function () { void gl.offsetWidth; gl.classList.add('go'); }, 700);
-    setTimeout(dustStart, instant ? 50 : 400);
-  }
-
-  function enterOpen(animated) {
+  function enterOpen(come) {
     show('open');
-    placePerf();
-    if (!animated || reduce) { stagger(reduce); return; }
-    anim($('cardWrap'), [{ opacity: 0, transform: 'translateY(26px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 720, easing: 'cubic-bezier(.23,1,.32,1)' });
-    stagger(false);
+    place();
+    $('under').classList.toggle('come', !!come && !reduce);
+    setTimeout(dustStart, 60);
   }
 
-  var opening = false;
-  // the drop gives a little squeeze, a soft coral light spreads from the tile, a few drops fly out; the words of the
-  // closed gift leave and the greeting comes under the tile, then the certificate
   function openGift() {
-    if (state !== 'closed' || opening) return;
-    opening = true;
+    if (state !== 'closed' || !geo) return;
     if (!demo) store('teri.gift.' + token, 'opened');
     haptic();
-    if (reduce) {
-      anim($('closed'), [{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: 'ease' }).then(function () {
-        $('closed').style.opacity = ''; enterOpen(false); opening = false;
-      });
-      return;
-    }
-    state = 'opening';
-    document.body.classList.remove('is-closed');
-    var drop = $('dropImg');
-    anim(drop, [
-      { transform: 'translateY(0) scale(1)' },
-      { transform: 'translateY(3%) scale(.9, .93)', offset: 0.22 },
-      { transform: 'translateY(-6%) scale(1.1)', offset: 0.56 },
-      { transform: 'translateY(0) scale(1)' }
-    ], { duration: 780, easing: 'cubic-bezier(.34,1.2,.5,1)', fill: 'none' });
-    anim($('halo'), [{ opacity: 0, transform: 'scale(.45)' }, { opacity: 1, transform: 'scale(1)', offset: 0.35 }, { opacity: 0, transform: 'scale(1.7)' }],
-      { duration: 1300, delay: 120, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'none' });
-    setTimeout(function () {
-      var r = $('seal').getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + r.height * 0.42);
-    }, 230);
-    anim($('closedText'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 380, delay: 90, easing: 'cubic-bezier(.23,1,.32,1)' });
-    anim($('tap'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease' });
-    anim($('closedFoot'), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 340, delay: 40, easing: 'cubic-bezier(.23,1,.32,1)' });
-    wait(470).then(function () {
-      show('opening');
-      placePerf();
-      stagger(false);
-      anim($('cardWrap'), [{ opacity: 0, transform: 'translateY(28px) scale(.985)' }, { opacity: 1, transform: 'none' }],
-        { duration: 820, delay: 420, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
-      return wait(700);
-    }).then(function () {
-      show('open');
-      resetTile();
-      opening = false;
+    if (reduce) { enterOpen(false); return; }
+    show('opening');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    [['title', -14], ['tap', 10]].forEach(function (x) {
+      anim($(x[0]), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(' + x[1] + 'px)' }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' });
+    });
+    var t0 = 0;
+    requestAnimationFrame(function frame(now) {
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / OPEN_MS);
+      if (state !== 'opening') return;
+      pose(film(p));
+      if (p < 1) { requestAnimationFrame(frame); return; }
+      still(['title', 'tap']);
+      enterOpen(true);
     });
   }
-
-  function resetTile() {
-    ['seal', 'dropImg', 'halo', 'closed', 'closedText', 'closedFoot', 'tap'].forEach(function (id) {
-      var el = $(id); if (!el) return;
-      if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); });
-      el.style.opacity = '';
-    });
+  function still(ids) {
+    ids.forEach(function (id) { var el = $(id); if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); }); });
   }
 
   function replay() {
     hideCode();
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    resetTile();
+    window.scrollTo({ top: 0, behavior: 'auto' });
     show('closed');
+    place();
   }
 
-  /* ---------- the picture for stories: the card without the code and the amount ---------- */
+  /* ---------- the picture for stories: the card's picture whole, the words, and Teri; no code, no amount ---------- */
   function loadImg(src) {
     return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = src; });
-  }
-  function rr(ctx, x, y, w, h, r) {
-    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
   function wrapLines(ctx, text, max) {
     var out = [];
@@ -572,64 +478,60 @@
     });
     return out;
   }
-  function seeded(seed) { var s = seed >>> 0; return function () { s += 0x6D2B79F5; var r = Math.imul(s ^ (s >>> 15), 1 | s); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
-
-  // the picture for stories in Teri v15 (21 Dec 2026): the app's sky with the silk and the glass tile, the occasion's
-  // drop in it, the greeting and her wishes under it, the certificate's name, and Teri at the bottom. No code, no amount.
+  /** the logo in the picture's own ink */
+  function inked(im, w, h, color) {
+    var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var ctx = cv.getContext('2d');
+    ctx.drawImage(im, 0, 0, w, h); ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = color; ctx.fillRect(0, 0, w, h);
+    return cv;
+  }
+  function artOf(name) { return getComputedStyle(document.body).getPropertyValue('--art' + name).trim(); }
   function drawStory(withWish) {
     var W = 1080, H = 1920, w = t(), c = card;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var ctx = cv.getContext('2d');
-    var fonts = ['300 86px "Inter Display"', '400 40px Inter', '500 38px Inter', '600 30px Inter'];
+    var fonts = ['300 86px "Teri Show"', '400 40px Inter', '500 38px Inter', '600 30px Inter'];
     var ready = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'АӘҒҚҢӨҰҮҺІ аәғқңөұүһі ₸'); })).catch(function () {}) : Promise.resolve();
+    var src = (artOf('').match(/url\(["']?([^"')]+)/) || [])[1];
     return ready.then(function () {
-      return Promise.all([loadImg(HERO), loadImg(DROP(design)), loadImg(LOGO).catch(function () { return null; })]);
+      return Promise.all([loadImg(src), loadImg(LOGO).catch(function () { return null; })]);
     }).then(function (imgs) {
-      var ink = '#192B3A', ink2 = '#4B5866', coral = '#B33A4F', display = '"Inter Display", Inter, system-ui, sans-serif', text = 'Inter, system-ui, sans-serif';
-      // the sky: the hero picture, and its calm lower sky stretched to the bottom (as the app's v15-ground.jpg)
-      ctx.fillStyle = '#D6E0EB'; ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(imgs[0], 0, 0, 1080, 860);
-      ctx.drawImage(imgs[0], 0, 740, 1080, 120, 0, 740, 1080, H - 740);
-      // the drop in the tile (444 × 444 at 318, 225), as the app's TileDrop: 236 tall
-      var k = 236 / 222, bw = 150 * k, bh = 226 * k;
-      ctx.drawImage(imgs[1], 540 - bw / 2, 225 + (444 - bh) / 2 + 6, bw, bh);
-      // the words under the tile
+      var ink = artOf('-ink'), soft = artOf('-soft');
+      // as the app's 9 : 16 picture: the art a little up, the words from 1010 down
+      ctx.fillStyle = artOf('-ground'); ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(imgs[0], (W - 1980 * 9 / 16) / 2, -60, 1980 * 9 / 16, 1980);
       var to = (c.to_name || '').trim(), from = (c.from_name || '').trim();
+      var lines = greeting(w, to), size = showSize(lines, 930, 144), lead = size * 0.98;
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      var y = 225 + 444 + 118;
-      ctx.font = '300 86px ' + display;
-      var head = [];
-      if (to) wrapLines(ctx, to + ',', 920).forEach(function (l) { head.push([l, ink]); });
-      wrapLines(ctx, to ? w.greetAfter[design] : w.greet[design], 920).forEach(function (l) { head.push([l, coral]); });
-      head.forEach(function (l, i) { ctx.fillStyle = l[1]; ctx.fillText(l[0], W / 2, y + i * 94); });
-      y += (head.length - 1) * 94;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = (-0.01 * size) + 'px';
+      ctx.font = '300 ' + size + 'px ' + SHOW; ctx.fillStyle = ink;
+      var y = 1034 + (lines.length === 1 ? 70 : 0);
+      lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y + i * lead); });
+      y += (lines.length - 1) * lead;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
       if (withWish) {
-        var wishText = (c.message || '').trim() || w.wish[design], size = 40, lines = [];
-        for (; size >= 32; size -= 2) {
-          ctx.font = '400 ' + size + 'px ' + text;
-          lines = wrapLines(ctx, wishText, 860);
-          if (lines.length <= 6) break;
+        var wishText = (c.message || '').trim() || w.wish[design], ws = 40, rows = [];
+        for (; ws >= 32; ws -= 2) {
+          ctx.font = '400 ' + ws + 'px ' + TEXT;
+          rows = wrapLines(ctx, wishText, 830);
+          if (rows.length <= 6) break;
         }
-        if (lines.length > 6) { lines = lines.slice(0, 6); lines[5] = lines[5].replace(/[\s,;:]*\S*$/, '') + '…'; }
-        ctx.fillStyle = ink2;
-        y += 96;
-        lines.forEach(function (l, i) { ctx.fillText(l, W / 2, y + i * size * 1.45); });
-        y += (lines.length - 1) * size * 1.45;
+        if (rows.length > 6) { rows = rows.slice(0, 6); rows[5] = rows[5].replace(/[\s,;:]*\S*$/, '') + '…'; }
+        ctx.fillStyle = soft;
+        y += 86;
+        rows.forEach(function (l, i) { ctx.fillText(l, W / 2, y + i * ws * 1.4); });
+        y += (rows.length - 1) * ws * 1.4;
       }
       if (from) {
-        y += 76; ctx.font = '500 38px ' + text; ctx.fillStyle = ink;
+        y += 68; ctx.font = '500 38px ' + TEXT; ctx.fillStyle = ink;
         ctx.fillText('— ' + from, W / 2, y);
       }
-      // Teri on a white sheet at the bottom, as the app's share pictures: the logo, the certificate, what Teri is
-      var sx = 60, sw = 960, sh = 330, sy = 1860 - sh;
-      ctx.save(); ctx.shadowColor = 'rgba(25, 43, 58, .16)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26;
-      rr(ctx, sx, sy, sw, sh, 60); ctx.fillStyle = 'rgba(255, 255, 255, .92)'; ctx.fill(); ctx.restore();
-      rr(ctx, sx, sy, sw, sh, 60); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
-      if (imgs[2]) ctx.drawImage(imgs[2], W / 2 - 76, sy + 58, 152, 152 * 154.5 / 284.5);
-      ctx.font = '600 34px ' + text; ctx.fillStyle = coral;
-      ctx.fillText(w.storyGift, W / 2, sy + 210);
-      ctx.font = '400 30px ' + text; ctx.fillStyle = ink2;
-      ctx.fillText(w.storyTag, W / 2, sy + 262);
+      // what it is, at the foot
+      if (imgs[1]) ctx.drawImage(inked(imgs[1], 456, Math.round(456 * 154.5 / 284.5), ink), W / 2 - 76, 1640, 152, 152 * 154.5 / 284.5);
+      ctx.font = '600 34px ' + TEXT; ctx.fillStyle = ink;
+      ctx.fillText(w.certificate, W / 2, 1784);
+      ctx.font = '400 30px ' + TEXT; ctx.fillStyle = soft;
+      ctx.fillText(w.storyTag, W / 2, 1832);
       return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, 'image/png'); });
     });
   }
@@ -656,13 +558,15 @@
     var sh = $('sheet');
     hideCode();
     sh.hidden = false;
+    var head = $('sheetTitle');
+    head.style.fontSize = Math.floor(showSize([head.textContent], head.clientWidth, 38) * 10) / 10 + 'px';
     requestAnimationFrame(function () { requestAnimationFrame(function () { sh.classList.add('on'); }); });
     var file = new File([new Blob([''], { type: 'image/png' })], 'x.png', { type: 'image/png' });
     var canFiles = !!(navigator.canShare && navigator.share && (function () { try { return navigator.canShare({ files: [file] }); } catch (e) { return false; } })());
     $('shareNow').hidden = !canFiles;
     $('holdHint').hidden = canFiles;
     makeStory();
-    setTimeout(function () { $('sheetClose').focus(); }, 60);
+    setTimeout(function () { $('sheetClose').focus({ preventScroll: true }); }, 60);
   }
   function closeSheet() {
     var sh = $('sheet');
@@ -680,7 +584,7 @@
   /* ---------- loading ---------- */
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var need = ['300 44px "Inter Display"', '400 17px Inter', '500 16px Inter', '600 17px Inter'];
+    var need = ['300 60px "Teri Show"', '400 17px Inter', '500 16px Inter', '600 17px Inter'];
     return Promise.race([Promise.all(need.map(function (f) { return document.fonts.load(f, 'Аа Әә Ққ Ңң Өө Ұұ Үү Іі ₸'); })), wait(1500)]).catch(function () {});
   }
 
@@ -692,7 +596,6 @@
     var opened = c.status === 'redeemed' || (!demo && store('teri.gift.' + token) === 'opened');
     state = opened ? 'open' : 'closed';
     render();
-    ambientStart();
     if (opened) enterOpen(true);
   }
 
@@ -724,13 +627,14 @@
   }
 
   /* ---------- wiring ---------- */
-  // the link-preview pictures are drawn from the same drops, words and particles (_build/og.html)
+  // the link-preview pictures are made of the same words and layers (_build/og.html)
   if (document.body.hasAttribute('data-og')) {
-    window.TeriGift = { DROP: DROP, T: T, KINDS: KINDS, drawShape: drawShape, seeded: seeded };
+    window.TeriGift = { T: T, showSize: showSize, setLines: setLines };
     return;
   }
-  $('seal').addEventListener('click', openGift);
-  $('openBtn').addEventListener('click', openGift);
+  // the seal is the button; a tap beside it opens the gift too
+  $('stage').addEventListener('click', openGift);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) hideCode(); });
   $('retry').addEventListener('click', load);
   $('again').addEventListener('click', replay);
   $('codeBox').addEventListener('click', function (e) { if (codeShown) return; showCode(e); });
@@ -765,20 +669,20 @@
       e.preventDefault();
       if (state === 'opening') return;
       lang = a.getAttribute('data-lang'); store('teri.lang', lang); render();
-      if (state === 'open') { placePerf(); }
+      if (state === 'open') dustStart();
     });
   });
 
   // icons into the static buttons
-  $('tapIcon').innerHTML = I.up;
+  $('goIcon').innerHTML = I.go;
   $('preview').alt = '';
   $('shareBtn').insertAdjacentHTML('afterbegin', I.share);
-  $('activate').insertAdjacentHTML('afterbegin', I.drop);
   $('lockIcon').innerHTML = I.lock;
   $('doneIcon').innerHTML = I.check;
   $('revealIcon').innerHTML = I.eye;
   $('again').insertAdjacentHTML('afterbegin', I.again);
   $('subIcon').innerHTML = I.lock;
+  $('sheetClose').innerHTML = I.close;
   $('save').insertAdjacentHTML('afterbegin', I.down);
   $('shareNow').insertAdjacentHTML('afterbegin', I.share);
   $('appstore').href = APPSTORE; $('playLink').href = PLAY; $('noAppStore').href = PLAY_LIVE && ANDROID ? PLAY : APPSTORE;

@@ -2,125 +2,165 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teri — подарок от друга</title>
-<meta name="description" content="Скидка на первый заказ в Teri — приложении магазина корейской косметики с подбором ухода по фото.">
-<meta property="og:title" content="Подарок в Teri: скидка на первый заказ">
-<meta property="og:description" content="Корейская косметика и бесплатный подбор ухода по фото. Откройте ссылку, чтобы получить код.">
-<meta property="og:image" content="https://teri.care/icon.png?v=15">
-<link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teri: подруга дарит вам скидку · құрбыңыз сізге жеңілдік сыйлайды</title>
+<meta name="description" content="Скидка на первый заказ в Teri, магазине корейской косметики с подбором ухода по фото.">
+<meta property="og:title" content="Подруга дарит вам скидку · Құрбыңыз сізге жеңілдік сыйлайды">
+<meta property="og:description" content="Откройте ссылку, чтобы получить код на первый заказ в Teri. Teri-дегі алғашқы тапсырысқа арналған кодты алу үшін сілтемені ашыңыз.">
+<meta property="og:image" content="https://teri.care/i/og.jpg?v=f0a171a9">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://teri.care/i/og.jpg?v=f0a171a9">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EAE4ED">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/teri-display-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/g/gift.css?v=f0a171a9">
 <style>
-  .hero { text-align: center; padding: 28px 0 8px; }
-  .hero img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 6px 20px rgba(25, 43, 58, 0.18); }
-  .hero h1 { margin: 18px 0 6px; font-size: 32px; }
-  .hero p { color: var(--muted); margin: 0 auto; max-width: 440px; }
-  .code { max-width: 360px; margin: 22px auto 0; text-align: center; background: var(--soft); border-radius: 18px; padding: 18px; }
-  .code .label { color: var(--muted); font-size: 14px; }
-  .code .value { font-size: 32px; font-weight: 600; letter-spacing: 4px; color: var(--text); margin: 4px 0 10px; }
-  .code button { font: inherit; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
-  .actions { display: grid; gap: 10px; max-width: 360px; margin: 22px auto 0; }
-  .btn { display: block; text-align: center; padding: 15px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
-  .btn.main { background: var(--pistachio); color: var(--on-pistachio); box-shadow: 0 12px 24px -14px rgba(191, 68, 88, .7); }
-  .btn.alt { background: var(--card); color: var(--text); border: 1px solid #D4D5DD; }
-  .steps { max-width: 420px; margin: 22px auto 0; color: var(--muted); font-size: 14px; padding-left: 20px; }
-  .switch { text-align: center; margin-top: 28px; }
-  .switch a { margin: 0 8px; font-weight: 600; font-size: 14px; }
-  [hidden] { display: none !important; }
+  /* the invite as in the app (teri/src/app/invite/[code].tsx): the picture of two fills the top, the words lie on its calm part */
+  :root { --pw: 100vw; --up: 0px; }
+  body { background: var(--art-ground); color: var(--art-ink); }
+  @media (min-width: 481px) { body { background: linear-gradient(180deg, var(--art-top) 0, var(--art-ground) 760px); } }
+  .pic { position: absolute; z-index: 0; top: calc(-1 * var(--up)); left: 50%; width: var(--pw); height: calc(var(--pw) * 1.7778); margin-left: calc(var(--pw) / -2); pointer-events: none;
+    background: var(--art) 0 0 / 100% 100% no-repeat; -webkit-mask: linear-gradient(180deg, #000 72%, transparent 100%); mask: linear-gradient(180deg, #000 72%, transparent 100%); }
+  @media (min-width: 481px) { :root { --pw: 480px; }
+    .pic { -webkit-mask: linear-gradient(180deg, #000 72%, transparent 100%), linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); -webkit-mask-composite: source-in;
+      mask: linear-gradient(180deg, #000 72%, transparent 100%), linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; } }
+  @media (max-height: 599px) { :root { --up: 58px; } .wrap .brand { visibility: hidden; } }
+  .brand img { filter: var(--art-logo); }
+  .words2 { margin-top: calc(var(--pw) * .9 - 58px - var(--up)); text-align: center; }
+  .words2 .title { margin: 0; font: 300 47px/1.02 var(--show); letter-spacing: -.01em; color: var(--art-ink); }
+  .words2 .title > span { display: block; white-space: nowrap; }
+  .words2 .what { margin: 10px 0 0; font: 500 17px/1.32 var(--text); color: var(--art-soft); text-wrap: balance; }
+  .own { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 8px 8px 8px 22px; border-radius: 999px; background: #FFFFFF; color: var(--ink); text-align: left; }
+  .own small { display: block; font: 400 14px/1.25 var(--text); color: var(--ink-2); }
+  .own b { display: block; font: 600 20px/1.25 var(--text); letter-spacing: .1em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .own button { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--ice); color: var(--ink); font: 600 15px/1 var(--text); cursor: pointer; }
+  .own button svg { width: 18px; height: 18px; }
+  .own button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+  .next { display: grid; gap: 6px; margin-top: 12px; }
+  .store, .store .link, .steps, .langs .link, .langs .link[aria-current="true"], footer { color: var(--art-ink); }
+  .steps { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; line-height: 1.45; text-align: center; text-wrap: balance; color: var(--art-soft); }
+  .langs .link, footer { color: var(--art-soft); }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="hero">
-    <img src="../icon.png" alt="Teri">
-    <h1 data-t="title"></h1>
-    <p data-t="text"></p>
+<body data-design="two">
+<!-- Made by _build/build-gift.mjs from its template there: change the template, then run the script. -->
+<div class="pic" aria-hidden="true"></div>
+<main class="wrap">
+  <a class="brand" href="/" aria-label="Teri" translate="no"><img src="/img/logo.svg" alt="" width="58" height="32"></a>
+  <div class="words2">
+    <h1 class="title" id="title"></h1>
+    <p class="what" data-t="what"></p>
+    <div class="own" id="own" hidden>
+      <span><small data-t="codeLabel"></small><b id="code" translate="no"></b></span>
+      <button type="button" id="copy"><span aria-hidden="true" id="copyIcon"></span><span id="copyText" data-t="copy"></span></button>
+    </div>
   </div>
-  <div class="code" id="codeBox" hidden>
-    <div class="label" data-t="codeLabel"></div>
-    <div class="value" id="code"></div>
-    <button type="button" id="copy" data-t="copy"></button>
+  <div class="next">
+    <a class="btn main go" id="open" href="teri://"><span data-t="open"></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></svg></i></a>
+    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" hidden>Google Play</a></p>
   </div>
-  <div class="actions">
-    <a class="btn main" id="open" href="teri://" data-t="open"></a>
-    <a class="btn alt" id="appstore" href="https://apps.apple.com/kz/app/id6825749281" data-t="appstore"></a>
-    <a class="btn alt" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" data-t="play" hidden></a>
-  </div>
-  <ol class="steps" id="steps" hidden>
+  <ul class="steps" id="steps" hidden>
     <li data-t="step1"></li>
     <li data-t="step2"></li>
-  </ol>
-  <div class="switch"><a href="#" data-lang="ru">Русский</a><a href="#" data-lang="kk">Қазақша</a></div>
-  <footer><a href="../">Teri</a> · <a href="../privacy.html">Конфиденциальность · Құпиялылық</a> · <a href="../docs.html">Документы · Құжаттар</a></footer>
-</div>
+  </ul>
+  <div class="foot">
+    <nav class="langs" aria-label="Язык · Тіл"><a class="link" href="#" data-lang="ru">Русский</a><a class="link" href="#" data-lang="kk">Қазақша</a></nav>
+    <footer><a href="/">Teri</a> · <a href="/privacy.html">Конфиденциальность · Құпиялылық</a></footer>
+  </div>
+</main>
 <script>
-  // Teri 1.0.1 (12 Nov 2026): an invite from a friend, …/i/?c=AB3D9K.
+  // Teri 1.0.1 (12 Nov 2026): an invite from a friend, …/i/?c=AB3D9K; in the look of the app's own page since 26 Dec 2026.
   // «Открыть в Teri» opens teri://invite/AB3D9K: the app keeps the code and fills it in at the
   // checkout. Without Teri: the store, then this link again (or the code typed at the checkout).
   // The discount itself is the shop's setting in Teri Admin; the app shows it.
-  var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
-  var T = {
-    ru: {
-      title: 'Вам подарок от друга',
-      titleNoCode: 'Teri — уход за кожей',
-      text: 'Скидка на первый заказ в Teri — магазине корейской косметики. Сделайте селфи, и Teri бесплатно подберёт уход на утро и вечер.',
-      textNoCode: 'Магазин корейской косметики с бесплатным подбором ухода по фото: селфи — и уход на утро и вечер готов.',
-      codeLabel: 'Код друга',
-      copy: 'Скопировать код',
-      copied: 'Скопировано',
-      open: 'Открыть в Teri',
-      appstore: 'Скачать в App Store',
-      play: 'Скачать в Google Play',
-      step1: 'Нет Teri? Установите приложение и откройте эту ссылку ещё раз — код подставится сам.',
-      step2: 'Или введите код при оформлении заказа, в поле «Промокод или код друга».'
-    },
-    kk: {
-      title: 'Досыңыздан сыйлық',
-      titleNoCode: 'Teri — теріге күтім',
-      text: 'Teri-дегі алғашқы тапсырысқа жеңілдік — корей косметикасы дүкені. Селфи жасаңыз, Teri таңертеңгі және кешкі күтімді тегін таңдайды.',
-      textNoCode: 'Фото бойынша тегін күтім таңдайтын корей косметикасы дүкені: селфи — және таңертеңгі мен кешкі күтім дайын.',
-      codeLabel: 'Досыңыздың коды',
-      copy: 'Кодты көшіру',
-      copied: 'Көшірілді',
-      open: 'Teri-де ашу',
-      appstore: 'App Store-дан жүктеу',
-      play: 'Google Play-ден жүктеу',
-      step1: 'Teri жоқ па? Қосымшаны орнатып, осы сілтемені қайта ашыңыз — код өзі қойылады.',
-      step2: 'Немесе тапсырыс рәсімдегенде кодты «Промокод немесе досыңыздың коды» жолына енгізіңіз.'
+  (function () {
+    'use strict';
+    var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
+    var T = {
+      ru: {
+        title: ['Подруга дарит', 'вам скидку'], titleNo: ['Уход', 'за вашей кожей'],
+        what: 'на первый заказ в Teri, магазине корейской косметики',
+        whatNo: 'Teri подберёт корейскую косметику по фото, бесплатно',
+        codeLabel: 'Код на скидку', copy: 'Скопировать', copied: 'Скопировано',
+        open: 'Открыть в Teri', noApp: 'Ещё нет Teri?',
+        step1: 'Установите Teri и откройте эту ссылку ещё раз: код подставится сам.',
+        step2: 'Или введите его при оформлении заказа, в поле «Промокод или код друга».'
+      },
+      kk: {
+        title: ['Құрбыңыз сізге', 'жеңілдік сыйлайды'], titleNo: ['Теріңізге', 'сай күтім'],
+        what: 'Teri корей косметикасы дүкеніндегі алғашқы тапсырысқа',
+        whatNo: 'Teri корей косметикасын фото бойынша тегін таңдап береді',
+        codeLabel: 'Жеңілдік коды', copy: 'Көшіру', copied: 'Көшірілді',
+        open: 'Teri-де ашу', noApp: 'Teri әлі жоқ па?',
+        step1: 'Teri-ді орнатып, осы сілтемені қайта ашыңыз: код өзі қойылады.',
+        step2: 'Немесе оны тапсырыс рәсімдегенде «Промокод немесе досыңыздың коды» жолына енгізіңіз.'
+      }
+    };
+    var ICON = {
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M15 9V6.4A2.4 2.4 0 0 0 12.6 4H6.4A2.4 2.4 0 0 0 4 6.4v6.2A2.4 2.4 0 0 0 6.4 15H9"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/></svg>'
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var raw = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
+    var code = /^[A-Z0-9-]{3,24}$/.test(raw) ? raw : '';
+    var lang = 'ru';
+    $('open').href = code ? 'teri://invite/' + code : 'teri://';
+    $('play').hidden = !PLAY_LIVE;
+    $('own').hidden = !code;
+    $('steps').hidden = !code;
+    $('code').textContent = code;
+    $('copyIcon').innerHTML = ICON.copy;
+    // the title as large as its row allows, in either language
+    var ruler = document.createElement('canvas').getContext('2d');
+    function fit() {
+      var el = $('title'), room = el.clientWidth;
+      ruler.font = '300 100px "Teri Show"';
+      var wide = Math.max.apply(null, [].map.call(el.children, function (s) { return ruler.measureText(s.textContent).width / 100 - 0.01 * s.textContent.length; }));
+      if (room && wide > 0) el.style.fontSize = Math.min(48, Math.floor(room / wide * 10) / 10) + 'px';
     }
-  };
-  var raw = (new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
-  var code = /^[A-Z0-9-]{3,24}$/.test(raw) ? raw : '';
-  var lang = 'ru';
-  document.getElementById('open').href = code ? 'teri://invite/' + code : 'teri://';
-  document.getElementById('play').hidden = !PLAY_LIVE;
-  document.getElementById('codeBox').hidden = !code;
-  document.getElementById('steps').hidden = !code;
-  document.getElementById('code').textContent = code;
-  function show(l) {
-    lang = l;
-    var t = T[l];
-    document.documentElement.lang = l;
-    document.querySelectorAll('[data-t]').forEach(function (el) {
-      var k = el.getAttribute('data-t');
-      if (!code && (k === 'title' || k === 'text')) k = k + 'NoCode';
-      el.textContent = t[k];
+    function show(l) {
+      lang = l;
+      var t = T[l];
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-t]').forEach(function (el) {
+        var k = el.getAttribute('data-t');
+        if (!code && k === 'what') k = 'whatNo';
+        el.textContent = l === 'kk' ? t[k].replace(/-(?=[а-яәғқңөұүһі])/g, '\u2011') : t[k];
+      });
+      var title = $('title');
+      title.textContent = '';
+      (code ? t.title : t.titleNo).forEach(function (line) { var s = document.createElement('span'); s.textContent = line; title.appendChild(s); });
+      document.querySelectorAll('.langs [data-lang]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-lang') === l ? 'true' : 'false'); });
+      fit();
+    }
+    $('copy').addEventListener('click', function () {
+      var done = function () {
+        $('copyText').textContent = T[lang].copied; $('copyIcon').innerHTML = ICON.check;
+        setTimeout(function () { $('copyText').textContent = T[lang].copy; $('copyIcon').innerHTML = ICON.copy; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () {});
     });
-    try { localStorage.setItem('teri.lang', l); } catch (e) {}
-  }
-  document.getElementById('copy').addEventListener('click', function () {
-    var b = this;
-    var done = function () { b.textContent = T[lang].copied; setTimeout(function () { b.textContent = T[lang].copy; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(done, function () {});
-    }
-  });
-  var saved = null;
-  try { saved = localStorage.getItem('teri.lang'); } catch (e) {}
-  show(saved === 'kk' || saved === 'ru' ? saved : /^kk/i.test(navigator.language || '') ? 'kk' : 'ru');
-  document.querySelectorAll('[data-lang]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-lang')); });
-  });
+    var saved = null;
+    try { saved = localStorage.getItem('teri.lang'); } catch (e) {}
+    show(saved === 'kk' || saved === 'ru' ? saved : /^kk/i.test(navigator.language || '') ? 'kk' : 'ru');
+    if (document.fonts && document.fonts.load) document.fonts.load('300 50px "Teri Show"', 'Аа Әә Ққ').then(fit, function () {});
+    window.addEventListener('resize', fit);
+    document.querySelectorAll('.langs [data-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        show(a.getAttribute('data-lang'));
+        try { localStorage.setItem('teri.lang', lang); } catch (x) {}
+      });
+    });
+  })();
 </script>
 </body>
 </html>
