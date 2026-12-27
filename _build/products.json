@@ -1,0 +1,302 @@
+{
+"3": {
+"path": "brand/CRX-GEL-150.webp"
+},
+"8": {
+"path": "brand/CRX-SNL-100.webp"
+},
+"11": {
+"path": "abl/CRX-SNL-CR-100.webp"
+},
+"29": {
+"path": "brand/ANUA-015.webp"
+},
+"30": {
+"path": "brand/ANUA-016.webp"
+},
+"52": {
+"path": "brand/ANUA-037.webp"
+},
+"64": {
+"path": "brand/ANUA-049.webp"
+},
+"66": {
+"path": "brand/ANUA-051.webp"
+},
+"69": {
+"path": "abl/CELIMA-054.webp"
+},
+"72": {
+"path": "abl/CELIMA-057.webp"
+},
+"73": {
+"path": "brand/CELIMA-058.webp"
+},
+"75": {
+"path": "brand/CELIMA-060.webp"
+},
+"82": {
+"path": "abl/CELIMA-067.webp"
+},
+"83": {
+"path": "abl/CELIMA-068.webp"
+},
+"89": {
+"path": "abl/CELIMA-073-40PADS.webp"
+},
+"90": {
+"path": "abl/CELIMA-074.webp"
+},
+"92": {
+"path": "abl/CELIMA-076.webp"
+},
+"95": {
+"path": "abl/CELIMA-079.webp"
+},
+"97": {
+"path": "brand/CELIMA-081.webp"
+},
+"100": {
+"path": "brand/CELIMA-084.webp"
+},
+"101": {
+"path": "abl/CELIMA-085.webp"
+},
+"103": {
+"path": "brand/CELIMA-087.webp"
+},
+"105": {
+"path": "abl/BYWISH-089.webp"
+},
+"159": {
+"path": "brand/MEDICU-142.webp"
+},
+"163": {
+"path": "brand/MEDICU-146.webp"
+},
+"207": {
+"path": "abl/DRPLIN-190.webp"
+},
+"209": {
+"path": "abl/DRPLIN-192.webp"
+},
+"238": {
+"path": "brand/AXISY-220.webp"
+},
+"241": {
+"path": "brand/AXISY-223.webp"
+},
+"245": {
+"path": "brand/AXISY-227.webp"
+},
+"249": {
+"path": "brand/AXISY-231-100ML.webp"
+},
+"254": {
+"path": "brand/AXISY-235.webp"
+},
+"315": {
+"path": "abl/ROUNDL-296.webp"
+},
+"345": {
+"path": "abl/SKIN10-325.webp"
+},
+"346": {
+"path": "brand/SKIN10-326.webp"
+},
+"349": {
+"path": "abl/SKIN10-329.webp"
+},
+"354": {
+"path": "abl/SKIN10-334.webp"
+},
+"368": {
+"path": "brand/SKIN10-347.webp"
+},
+"372": {
+"path": "abl/SKIN10-351.webp"
+},
+"374": {
+"path": "brand/SKIN10-353.webp"
+},
+"409": {
+"path": "brand/ROUNDL-388.webp"
+},
+"416": {
+"path": "abl/ROUNDL-395.webp"
+},
+"421": {
+"path": "abl/ROUNDL-400.webp"
+},
+"423": {
+"path": "brand/ROUNDL-402.webp"
+},
+"429": {
+"path": "brand/DRALTH-408.webp"
+},
+"431": {
+"path": "brand/DRALTH-410.webp"
+},
+"433": {
+"path": "brand/DRALTH-411-100ML.webp"
+},
+"434": {
+"path": "brand/DRALTH-412.webp"
+},
+"443": {
+"path": "brand/DRALTH-421.webp"
+},
+"448": {
+"path": "brand/DRALTH-425.webp"
+},
+"449": {
+"path": "abl/DRALTH-426.webp"
+},
+"451": {
+"path": "brand/DRALTH-428.webp"
+},
+"457": {
+"path": "abl/MEDIPE-434.webp"
+},
+"466": {
+"path": "abl/MEDIPE-443.webp"
+},
+"470": {
+"path": "brand/MEDIPE-447.webp"
+},
+"504": {
+"path": "abl/SKINLA-480.webp"
+},
+"546": {
+"path": "abl/DRCEUR-T003.webp"
+},
+"547": {
+"path": "abl/LAGOM-T004.webp"
+},
+"548": {
+"path": "abl/ROUNDL-T006.webp"
+},
+"549": {
+"path": "brand/ROUNDL-T012.webp"
+},
+"554": {
+"path": "brand/MEDIPE-T038.webp"
+},
+"558": {
+"path": "abl/MEDIPE-T048.webp"
+},
+"570": {
+"path": "abl/FARMST-T090.webp"
+},
+"574": {
+"path": "brand/COSRX-T096.webp"
+},
+"576": {
+"path": "abl/MEDIHE-T098.webp"
+},
+"580": {
+"path": "abl/MANYO-268-50ML.webp"
+},
+"581": {
+"path": "abl/DRPLIN-189-80ML.webp"
+},
+"582": {
+"path": "abl/COSRX-A088.webp"
+},
+"583": {
+"path": "brand/COSRX-A072.webp"
+},
+"584": {
+"path": "abl/COSRX-A038.webp"
+},
+"585": {
+"path": "abl/COSRX-A030.webp"
+},
+"586": {
+"path": "abl/DRCEUR-A087.webp"
+},
+"587": {
+"path": "abl/ATOPAL-A100.webp"
+},
+"588": {
+"path": "abl/ATOPAL-A090.webp"
+},
+"589": {
+"path": "brand/ANUA-A017.webp"
+},
+"590": {
+"path": "abl/CENTEL-A076.webp"
+},
+"591": {
+"path": "abl/CENTEL-A033.webp"
+},
+"592": {
+"path": "brand/DRALTH-A068.webp"
+},
+"593": {
+"path": "brand/DRALTH-A066.webp"
+},
+"594": {
+"path": "brand/MEDIPE-A097.webp"
+},
+"595": {
+"path": "brand/MEDIPE-A096.webp"
+},
+"596": {
+"path": "brand/MEDIPE-A081.webp"
+},
+"597": {
+"path": "abl/ROUNDL-A082.webp"
+},
+"598": {
+"path": "brand/ROUNDL-A073.webp"
+},
+"599": {
+"path": "brand/SKIN10-A042.webp"
+},
+"600": {
+"path": "abl/CELIMA-A085.webp"
+},
+"601": {
+"path": "abl/HEIMIS-A018.webp"
+},
+"602": {
+"path": "brand/MANYO-A077.webp"
+},
+"603": {
+"path": "abl/MANYO-A053.webp"
+},
+"604": {
+"path": "brand/MANYO-A029.webp"
+},
+"605": {
+"path": "brand/MEDICU-A056.webp"
+},
+"606": {
+"path": "abl/MEDICU-A055.webp"
+},
+"607": {
+"path": "abl/KAINE-A089.webp"
+},
+"608": {
+"path": "abl/KAINE-A060.webp"
+},
+"609": {
+"path": "brand/MARYMA-A059.webp"
+},
+"610": {
+"path": "abl/NUMBUZ-A058.webp"
+},
+"611": {
+"path": "abl/NUMBUZ-A057.webp"
+},
+"612": {
+"path": "abl/NUMBUZ-A039.webp"
+},
+"613": {
+"path": "abl/ATOPAL-193-100ML.webp"
+},
+"614": {
+"path": "abl/BIODAN-195-4PCS.webp"
+}
+}
