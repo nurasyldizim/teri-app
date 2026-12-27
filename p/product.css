@@ -1,7 +1,7 @@
 /* Teri: a shared product (27 Dec 2026, the owner's choice of the new ideas): it stands in the window's light, as on the gift
    pages (g/gift.css holds the light, the letters and the buttons), then its name, its price today, whether it is there and
    for which skin. */
-.shot { position: relative; display: flex; align-items: flex-end; justify-content: center; height: min(38vh, 400px); height: min(38svh, 400px); min-height: 210px; margin: 6px 0 0; }
+.shot { position: relative; display: flex; align-items: flex-end; justify-content: center; height: min(38vh, 400px); height: max(128px, min(38svh, 400px, calc(100svh - 476px))); margin: 6px 0 0; }
 .shot::after { content: ""; position: absolute; z-index: 0; left: 50%; bottom: -8px; width: 62%; height: 30px; margin-left: -31%; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(var(--shadow), .3), rgba(var(--shadow), 0)); }
 .shot.empty::after { display: none; }
@@ -27,4 +27,8 @@
 .shot img { animation: stand 720ms var(--ease-out) both; }
 @keyframes stand { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .shot img, .price, .stock, .chips { animation: none; } }
-@media (max-height: 640px) { .shot { height: 220px; } .name { font-size: 32px; } }
+/* a phone with the browser's own bars leaves little height (an iPhone 13: 664 points, an iPhone SE: 553): the product gets smaller,
+   so that its price and whether it is there are seen above the button */
+@media (max-height: 700px) { .light { -webkit-mask: linear-gradient(180deg, #000 0, #000 36svh, rgba(0, 0, 0, .38) 60svh, transparent 82svh); mask: linear-gradient(180deg, #000 0, #000 36svh, rgba(0, 0, 0, .38) 60svh, transparent 82svh); }
+  .kind { margin-top: 16px; } .name { font-size: 34px; } .name.long { font-size: 28px; } .price { margin-top: 10px; } .next { padding-top: 16px; } }
+@media (max-height: 600px) { .shot { margin-top: 0; } .kind { margin-top: 12px; } .name { margin-top: 4px; font-size: 28px; } .name.long { font-size: 24px; } .price { margin-top: 6px; font-size: 22px; } .stock { margin-top: 2px; } .next { padding-top: 12px; } }
