@@ -10,7 +10,7 @@ const results = [];
 function check(name, ok, info = '') { results.push([name, !!ok]); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  ← ' + info}`); }
 
 const browser = ENGINE === 'webkit' ? await webkit.launch() : await chromium.launch({ executablePath: process.env.CHROME || undefined });
-async function open(path, card, { reduced = false, status = 200, saved = {}, ua } = {}) {
+async function open(path, card, { reduced = false, status = 200, saved = {}, ua, voice = null } = {}) {
   const ctx = await browser.newContext({ ...devices['iPhone 13'], ...(ua ? { userAgent: ua } : {}), reducedMotion: reduced ? 'reduce' : 'no-preference' });
   if (ENGINE === 'chromium') await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:8200' });
   const page = await ctx.newPage();
@@ -18,6 +18,8 @@ async function open(path, card, { reduced = false, status = 200, saved = {}, ua 
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   let calls = 0, reply = { status, card };
+  page.voiceCalls = 0;
+  await page.route('**/rest/v1/rpc/gift_voice', (r) => { page.voiceCalls++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(voice) }); });
   await page.route('**/rest/v1/rpc/gift_card_view', async (route) => {
     calls++;
     const body = route.request().postDataJSON();
@@ -185,6 +187,38 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
   check('android: the first step names Google Play', (await text(page, 'step1')).includes('Google Play'));
   check('no errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
+}
+
+// 8. the giver's voice (27 Dec 2026): heard by a tap, never by itself; a card without one has no player
+{
+  // two seconds of a quiet tone, as a WAV made here
+  const n = 16000, wav = Buffer.alloc(44 + n * 2);
+  wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) wav.writeInt16LE(Math.round(900 * Math.sin(i / 3)), 44 + i * 2);
+  const peaks = Array.from({ length: 40 }, (_, i) => (i * 37) % 100);
+  const withVoice = { ...paid, voice: { ms: 2000, peaks, at: '2026-12-27T12:00:00Z' } };
+  const { ctx, page, errors } = await open(`/ru/birthday/?t=${TOKEN}`, withVoice, { voice: { mime: 'audio/wav', ms: 2000, peaks, audio: wav.toString('base64') } });
+  await openIt(page);
+  check('voice: whose it is and how long', (await vis(page, 'voice')) && (await text(page, 'vtext')) === 'Послушайте, что говорит Бота' && (await text(page, 'vtime')) === '0:02', await text(page, 'vtext'));
+  check('voice: forty columns, twice', await page.evaluate(() => [...document.querySelectorAll('#vwave path')].map((x) => (x.getAttribute('d').match(/M/g) || []).length).join()) === '40,40');
+  check('voice: fetched once and silent until she taps', page.voiceCalls === 1 && (await page.getAttribute('#vplay', 'aria-label')) === 'Послушать' && (await page.getAttribute('#vplay', 'aria-busy')) === 'false');
+  await page.click('#vplay');
+  await page.waitForTimeout(900);
+  check('voice: a tap plays it', (await page.getAttribute('#vplay', 'aria-label')) === 'Пауза' && await page.evaluate(() => parseFloat(document.getElementById('vwave').style.getPropertyValue('--at')) > 15));
+  await page.waitForTimeout(1900);
+  check('voice: at its end it is ready to be heard again', (await page.getAttribute('#vplay', 'aria-label')) === 'Послушать' && (await text(page, 'vtime')) === '0:02', await text(page, 'vtime'));
+  check('no errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+  const plain = await open(`/ru/birthday/?t=${TOKEN}`, paid);
+  await openIt(plain.page);
+  check('voice: none, no player and nothing asked', !(await vis(plain.page, 'voice')) && plain.page.voiceCalls === 0);
+  await plain.ctx.close();
+  // the recording does not come: the card stays as it is, without the player
+  const lost = await open(`/ru/birthday/?t=${TOKEN}`, withVoice);
+  await openIt(lost.page);
+  check('voice: it did not come, the gift is still there', !(await vis(lost.page, 'voice')) && await vis(lost.page, 'activate'));
+  await lost.ctx.close();
 }
 
 await browser.close();

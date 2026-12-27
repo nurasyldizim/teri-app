@@ -73,6 +73,16 @@
   </div>
 
   <section class="under" id="under" hidden>
+    <!-- the giver's own voice (27 Dec 2026), as in the app -->
+    <section class="panel voice" id="voice" hidden>
+      <div class="vrow">
+        <button class="vplay" id="vplay" type="button" aria-describedby="vtext"></button>
+        <div class="vwave" id="vwave" aria-hidden="true"></div>
+        <span class="vtime" id="vtime"></span>
+      </div>
+      <p id="vtext"></p>
+    </section>
+
     <div class="actions">
       <a class="btn main go" id="activate" href="teri://gift-cards"><span></span><i id="goIcon"></i></a>
       <p class="noapp" id="noApp" hidden><span id="noAppText"></span> <a class="link" id="noAppStore" href="#">App Store</a></p>

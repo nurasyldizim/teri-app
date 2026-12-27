@@ -131,6 +131,22 @@ body.is-closed .cut { visibility: hidden; }
   font: 600 15px/1.2 var(--text); color: var(--ink); text-decoration: none; border-radius: 12px; }
 .link svg { width: 17px; height: 17px; }
 
+/* ---------- the giver's voice (the app's components/gift/voice.tsx) ---------- */
+.voice { display: grid; gap: 10px; padding: 18px; }
+.vrow { display: flex; align-items: center; gap: 14px; }
+.vplay { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--coral); color: #FFFFFF; cursor: pointer;
+  touch-action: manipulation; transition: transform 140ms var(--ease-out); }
+.vplay:active { transform: scale(.94); }
+.vplay:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+.vplay svg { width: 20px; height: 20px; }
+.vplay[aria-busy="true"] svg { animation: turn 900ms linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.vwave { position: relative; flex: 1; min-width: 0; color: #E3C9D0; }
+.vwave svg { display: block; width: 100%; height: auto; }
+.vwave svg + svg { position: absolute; inset: 0; color: var(--coral); clip-path: inset(0 calc(100% - var(--at, 0%)) 0 0); }
+.vtime { flex: none; min-width: 34px; font: 600 16px/1 var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+.voice p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+
 /* ---------- under the card: what to do next ---------- */
 .under { display: grid; gap: 14px; width: 100%; max-width: 424px; margin: 22px auto 0; }
 .under > * { min-width: 0; }
@@ -230,7 +246,7 @@ footer { font-size: 13px; color: var(--muted); }
 footer a { display: inline-block; padding: 8px 2px; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
-  body.is-closed .tap, body.is-closed .env .seal, .wait svg, .under.come > * { animation: none !important; }
+  body.is-closed .tap, body.is-closed .env .seal, .wait svg, .vplay svg, .under.come > * { animation: none !important; }
   .code-value { filter: none; }
   .sheet-in, .btn { transition: none; }
 }

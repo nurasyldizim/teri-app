@@ -33,6 +33,7 @@
         thanks: 'Это маленький знак большой благодарности.',
         any: 'Просто так — чтобы порадовать. Пусть уход будет в удовольствие.'
       },
+      voiceFrom: 'Послушайте, что говорит {name}', voice: 'Вам оставили голос', play: 'Послушать', pause: 'Пауза',
       certificate: 'Подарочный сертификат Teri',
       codeLabel: 'Код сертификата', reveal: 'Показать код', hide: 'Скрыть', copy: 'Скопировать', copied: 'Скопировано',
       lock: 'Код видите только вы. Не показывайте его в сторис и не пересылайте эту ссылку.',
@@ -75,6 +76,7 @@
         thanks: 'Бұл — үлкен алғысымның кішкентай белгісі.',
         any: 'Жай ғана — сізді қуантқым келді. Күтім ләззат сыйласын.'
       },
+      voiceFrom: '{name} не айтқанын тыңдаңыз', voice: 'Сізге арнап дауысын қалдырды', play: 'Тыңдау', pause: 'Кідірту',
       certificate: 'Teri сыйлық сертификаты',
       codeLabel: 'Сертификат коды', reveal: 'Кодты көрсету', hide: 'Жасыру', copy: 'Көшіру', copied: 'Көшірілді',
       lock: 'Кодты тек сіз көресіз. Оны стористе көрсетпеңіз және бұл сілтемені ешкімге жібермеңіз.',
@@ -125,7 +127,10 @@
     check: icon('<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.6"/>'),
     down: icon('<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>'),
     again: icon('<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'),
-    close: icon('<path d="M6 6l12 12M18 6L6 18"/>')
+    close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.4" y="5" width="4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4" height="14" rx="1.4"/></svg>',
+    busy: icon('<path d="M12 3a9 9 0 0 1 9 9"/>')
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -240,6 +245,68 @@
     $('toggleCode').innerHTML = I.eye + '<span>' + esc(t().reveal) + '</span>';
     dustStart();
   }
+
+  /* ---------- the giver's voice, up to 15 seconds: played only by a tap ---------- */
+  var voice = { sound: null, raf: 0 };
+  function clock(ms) { var s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  /** how loud it was, as little columns with round ends (each in 6 points of 237, 44 high) */
+  function wave(peaks) {
+    var d = '', n = 40, list = peaks && peaks.length ? peaks : [];
+    for (var i = 0; i < n; i++) {
+      var p = list.length ? Number(list[Math.min(list.length - 1, Math.floor(i * list.length / n))]) || 0 : 26 + 16 * Math.sin(i * 1.7);
+      var h = 5 + Math.min(100, Math.max(0, p)) / 100 * 34, x = i * 6 + 1.5;
+      d += 'M' + x + ' ' + ((44 - h) / 2).toFixed(1) + 'V' + ((44 + h) / 2).toFixed(1);
+    }
+    var one = '<svg viewBox="0 0 237 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="' + d + '"/></svg>';
+    return one + one;
+  }
+  function voiceNow() {
+    var a = voice.sound, ms = card.voice.ms, on = !!a && !a.paused && !a.ended, w = t(), b = $('vplay');
+    b.innerHTML = !a ? I.busy : on ? I.pause : I.play;
+    b.setAttribute('aria-busy', a ? 'false' : 'true');
+    b.setAttribute('aria-label', on ? w.pause : w.play);
+    $('vtime').textContent = clock(on || (a && a.currentTime > 0) ? a.currentTime * 1000 : ms);
+    $('vwave').style.setProperty('--at', (a ? Math.min(100, a.currentTime * 100000 / ms) : 0) + '%');
+    cancelAnimationFrame(voice.raf);
+    if (on) voice.raf = requestAnimationFrame(function step() {
+      $('vwave').style.setProperty('--at', Math.min(100, a.currentTime * 100000 / ms) + '%');
+      $('vtime').textContent = clock(a.currentTime * 1000);
+      voice.raf = requestAnimationFrame(step);
+    });
+  }
+  function renderVoice(from) {
+    var v = card.voice, w = t();
+    $('voice').hidden = !v;
+    if (!v) return;
+    if (!$('vwave').firstChild) $('vwave').innerHTML = wave(v.peaks);
+    $('vtext').textContent = from ? fill(w.voiceFrom, from) : w.voice;
+    voiceNow();
+  }
+  /** fetched with the card, so that the tap itself starts it (a phone's browser plays nothing later than the tap) */
+  function loadVoice() {
+    if (!card.voice || voice.sound || demo) return;
+    fetch(SUPABASE_URL + '/rest/v1/rpc/gift_voice', {
+      method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_token: token })
+    }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (r) {
+      if (!r || !r.audio) throw new Error('none');
+      var raw = atob(r.audio), bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      var a = new Audio(URL.createObjectURL(new Blob([bytes], { type: r.mime })));
+      a.preload = 'auto';
+      ['play', 'pause'].forEach(function (e) { a.addEventListener(e, voiceNow); });
+      a.addEventListener('ended', function () { a.currentTime = 0; voiceNow(); });
+      voice.sound = a;
+      voiceNow();
+    }).catch(function () { card.voice = null; $('voice').hidden = true; });
+  }
+  function voiceTap() {
+    var a = voice.sound;
+    if (!a) return;
+    if (!a.paused) { a.pause(); return; }
+    var p = a.play();
+    if (p && p.catch) p.catch(voiceNow);
+  }
+  function hush() { if (voice.sound && !voice.sound.paused) voice.sound.pause(); }
 
   /* ---------- big words: as large as their row allows ---------- */
   var ruler = document.createElement('canvas').getContext('2d');
@@ -371,6 +438,7 @@
     var unused = c.status === 'paid' && !!c.code;
     $('code').hidden = !unused;
     $('done').hidden = c.status !== 'redeemed';
+    renderVoice(from);
     $('lockText').textContent = !c.confirm && c.phone_hint ? w.lockPhone.replace('{hint}', c.phone_hint) : w.lock;
     $('codeValue').textContent = codeShown ? c.code || '' : '';
     $('codeBox').setAttribute('aria-label', codeShown ? c.code : w.reveal);
@@ -456,6 +524,7 @@
 
   function replay() {
     hideCode();
+    hush();
     window.scrollTo({ top: 0, behavior: 'auto' });
     show('closed');
     place();
@@ -596,6 +665,7 @@
     var opened = c.status === 'redeemed' || (!demo && store('teri.gift.' + token) === 'opened');
     state = opened ? 'open' : 'closed';
     render();
+    loadVoice();
     if (opened) enterOpen(true);
   }
 
@@ -634,7 +704,8 @@
   }
   // the seal is the button; a tap beside it opens the gift too
   $('stage').addEventListener('click', openGift);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) hideCode(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { hideCode(); hush(); } });
+  $('vplay').addEventListener('click', voiceTap);
   $('retry').addEventListener('click', load);
   $('again').addEventListener('click', replay);
   $('codeBox').addEventListener('click', function (e) { if (codeShown) return; showCode(e); });
