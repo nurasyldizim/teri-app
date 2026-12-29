@@ -5,12 +5,15 @@
   p/<id>/index.html      the link the apps send since then: the same page, and WhatsApp, Telegram and the rest show the
   p/<id>/kk/index.html   product's photo and name in the link's preview, in Russian or in Kazakh
   p/<id>/og.jpg          that preview: the product in the window's light
+  p/<id>/s.webp          the product alone, cut to its own edges: it stands on the shelves of the home page and of the catalogue
+  p/all.json             what those two pages know of the products (teri.care's source: src/data/shop.ts reads it)
+  p/sitemap.xml          the products' pages for search engines
 
 What it knows comes from the catalogue with the app's publishable key (what anybody may read); the price is asked by the page
 when it is opened, so nothing here gets old. Only what changed is written; a product the shop has no longer loses its folder
 (404.html leads its link to p/?id=…, which says so). Every night .github/workflows/products.yml runs it by itself.
 Folders starting with «_» are not published by GitHub Pages."""
-import hashlib, html, io, json, pathlib, re, shutil, sys, urllib.parse, urllib.request
+import datetime, hashlib, html, io, json, pathlib, re, shutil, sys, urllib.parse, urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -31,6 +34,7 @@ ANY = {
     'desc': 'Корейская косметика и подбор ухода по фото. Корей косметикасы және фото бойынша күтім таңдау.',
 }
 ML = {'ru': 'мл', 'kk': 'мл'}
+MORE = {}
 
 
 def get(url, **headers):
@@ -40,7 +44,8 @@ def get(url, **headers):
 
 def catalogue():
     q = urllib.parse.urlencode({
-        'select': 'id,name_ru,name_kk,step,volume_ml,image_path,irritation_level,fragrance_free,brands(name),product_skin_types(skin),product_concerns(strength,concerns(code,name_ru,name_kk))',
+        'select': 'id,name_ru,name_kk,step,volume_ml,image_path,irritation_level,fragrance_free,brands(name),product_skin_types(skin,fit),product_concerns(strength,concerns(code,name_ru,name_kk)),'
+                  'price_kzt,sale_pct,sale_ends_on,texture,pregnancy_safe,days_supply,use_am,use_pm',
         'is_active': 'eq.true', 'order': 'id', 'limit': '2000',
     })
     out = []
@@ -51,7 +56,47 @@ def catalogue():
             'skins': sorted(k['skin'] for k in p['product_skin_types']), 'sensitive': p['irritation_level'] <= 1 and bool(p['fragrance_free']),
             'helps': [{'ru': c['concerns']['name_ru'], 'kk': c['concerns']['name_kk']} for c in helps],
         })
+        # for p/all.json only: the product's own page does not carry it
+        MORE[p['id']] = {
+            'price': today(p), 'fit': {k['skin']: k['fit'] for k in p['product_skin_types']}, 'works': {c['concerns']['code']: c['strength'] for c in p['product_concerns']},
+            'harsh': p['irritation_level'], 'clean': bool(p['fragrance_free']), 'baby': bool(p['pregnancy_safe']), 'texture': p['texture'], 'days': p['days_supply'],
+            'am': bool(p['use_am']), 'pm': bool(p['use_pm']),
+        }
     return out
+
+
+def rows(table, **q):
+    """all rows of a table, a thousand at a time"""
+    out = []
+    while True:
+        part = json.loads(get(f'{BASE}/rest/v1/{table}?{urllib.parse.urlencode({**q, "limit": "1000", "offset": str(len(out))})}', apikey=KEY))
+        out += part
+        if len(part) < 1000:
+            return out
+
+
+def almaty():
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5)).date()
+
+
+def today(p):
+    """the price of today, as private.price_now counts it"""
+    on = p['sale_pct'] is not None and (p['sale_ends_on'] is None or p['sale_ends_on'] >= almaty().isoformat())
+    return max(10, int(p['price_kzt'] * (100 - p['sale_pct']) / 1000 + .5) * 10) if on else p['price_kzt']
+
+
+def composition(ids):
+    """what a skin can react to in each product, and whether its whole list is known (private.whole_list: five names or more, not the key ones only)"""
+    names, has, n, whole = {}, {}, {}, set()
+    for i in rows('ingredients', select='id,react_groups', order='id'):
+        names[i['id']] = i['react_groups'] or []
+    for r in rows('product_ingredients', select='product_id,ingredient_id,is_key', product_id=f"in.({','.join(map(str, ids))})", order='product_id,ingredient_id'):
+        k = r['product_id']
+        n[k] = n.get(k, 0) + 1
+        has.setdefault(k, set()).update(names.get(r['ingredient_id'], []))
+        if not r['is_key']:
+            whole.add(k)
+    return {k: (sorted(has.get(k, ())), n.get(k, 0) >= 5 and k in whole) for k in ids}
 
 
 def photo(path):
@@ -77,6 +122,17 @@ def preview(im):
     b = io.BytesIO()
     wall.save(b, 'JPEG', quality=80, optimize=True, progressive=True)
     return b.getvalue()
+
+
+def alone(im):
+    """the product without the empty space around it, 560 pixels at most: (webp, how wide it is for its height)"""
+    im = im.convert('RGBA')
+    im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 12 else 0).getbbox() or (0, 0, *im.size))
+    k = min(1, 560 / im.height, 560 / im.width)
+    im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+    b = io.BytesIO()
+    im.save(b, 'WEBP', quality=82, alpha_quality=92, method=6)
+    return b.getvalue(), round(im.width / im.height, 3)
 
 
 def write(path, data):
@@ -109,15 +165,20 @@ def main():
     assert len(items) > 20, 'the catalogue is suspiciously short: nothing is changed'
     for p in items:
         d = ROOT / 'p' / str(p['id'])
-        og = d / 'og.jpg'
+        og, own = d / 'og.jpg', d / 's.webp'
         src = was.get(str(p['id']), {})
-        if p['image_path'] and (every or not og.exists() or src.get('path') != p['image_path']):
+        wide = src.get('wide')
+        if p['image_path'] and (every or not og.exists() or not own.exists() or not wide or src.get('path') != p['image_path']):
             try:
-                pics += write(og, preview(Image.open(io.BytesIO(get(photo(p['image_path']))))))
+                im = Image.open(io.BytesIO(get(photo(p['image_path']))))
+                if every or not og.exists() or src.get('path') != p['image_path']:
+                    pics += write(og, preview(im))
+                cut, wide = alone(im)
+                pics += write(own, cut)
             except Exception as e:  # a photo that does not load: the page without it, tried again the next night
                 missing.append(f"{p['id']}: {e}")
         mark = hashlib.sha1(og.read_bytes()).hexdigest()[:8] if og.exists() else None
-        now[str(p['id'])] = {'path': p['image_path'] if mark else None}
+        now[str(p['id'])] = {'path': p['image_path'] if mark else None, 'wide': wide if own.exists() else None}
         ml = f", {float(p['volume_ml']):g}\u00a0" if p['volume_ml'] else ''
         data = json.dumps(p, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
         for lang in ('ru', 'kk'):
@@ -131,6 +192,21 @@ def main():
     gone = [d for d in (ROOT / 'p').iterdir() if d.is_dir() and d.name.isdigit() and d.name not in now]
     for d in gone:
         shutil.rmtree(d)
+    # the shelves of the home page and of the catalogue
+    inside = composition([p['id'] for p in items])
+    shelf = [{
+        'id': p['id'], 'brand': p['brand'], 'ru': p['name_ru'], 'kk': p['name_kk'], 'step': p['step'], 'ml': p['volume_ml'], 'wide': now[str(p['id'])]['wide'],
+        'pic': hashlib.sha1((ROOT / f"p/{p['id']}/s.webp").read_bytes()).hexdigest()[:6] if now[str(p['id'])]['wide'] else None,
+        **MORE[p['id']], 'reacts': inside[p['id']][0], 'known': inside[p['id']][1],
+    } for p in items]
+    caps = {}
+    for c in rows('tier_price_caps', select='tier,step,max_kzt', order='tier,step'):
+        caps.setdefault(c['tier'], {})[c['step']] = c['max_kzt']
+    body = json.dumps({'caps': caps, 'items': shelf}, ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"')
+    n += write(ROOT / 'p/all.json', body + '\n')
+    alt = lambda i: f'<xhtml:link rel="alternate" hreflang="ru" href="{SITE}/p/{i}/"/><xhtml:link rel="alternate" hreflang="kk" href="{SITE}/p/{i}/kk/"/>'
+    urls = '\n'.join(f'<url><loc>{SITE}/p/{p["id"]}/{tail}</loc>{alt(p["id"])}</url>' for p in items for tail in ('', 'kk/'))
+    n += write(ROOT / 'p/sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
     write(STATE, json.dumps(now, ensure_ascii=False, indent=0) + '\n')
     print(f'products {len(items)}, pages written {n}, previews {pics}, gone {len(gone)}, version {version}')
     if missing:
