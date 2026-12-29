@@ -7,13 +7,15 @@
   p/<id>/og.jpg          that preview: the product in the window's light
   p/<id>/s.webp          the product alone, cut to its own edges: it stands on the shelves of the home page and of the catalogue
   p/all.json             what those two pages know of the products (teri.care's source: src/data/shop.ts reads it)
+  p/wall.webp, wall-m    every product of the shop on a few ledges, by colour from white to blue: for a wide page and for a phone
+  p/wall.json            where each of them stands on the wide one; p/wall.jpg is the same wall as the catalogue's preview
   p/sitemap.xml          the products' pages for search engines
 
 What it knows comes from the catalogue with the app's publishable key (what anybody may read); the price is asked by the page
 when it is opened, so nothing here gets old. Only what changed is written; a product the shop has no longer loses its folder
 (404.html leads its link to p/?id=…, which says so). Every night .github/workflows/products.yml runs it by itself.
 Folders starting with «_» are not published by GitHub Pages."""
-import datetime, hashlib, html, io, json, pathlib, re, shutil, sys, urllib.parse, urllib.request
+import colorsys, datetime, hashlib, html, io, json, math, pathlib, re, shutil, sys, urllib.parse, urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -135,6 +137,79 @@ def alone(im):
     return b.getvalue(), round(im.width / im.height, 3)
 
 
+# how tall a product stands next to the oil's bottle (1), as in the app and on the site (src/data/stand.ts)
+TALL = dict(cleanser_oil=1, cleanser=.92, toner=.96, serum=.8, spot_care=.62, eye_care=.66, moisturizer=.82, sunscreen=.78, mask=.72)
+
+
+def tall(p):
+    h = TALL.get(p['step'], .8)
+    return min(h, .6 / p['wide']) if p['wide'] > .72 else h
+
+
+def colour(im):
+    """its place in the row: white first, then pink, red, orange, yellow, green, blue, violet, the dark ones last"""
+    x = y = c = light = n = 0
+    for r, g, b, a in zip(*[iter(im.resize((24, 24), Image.BOX).tobytes())] * 4):
+        if a < 200:
+            continue
+        hue, l, _ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        k = (max(r, g, b) - min(r, g, b)) / 255
+        x, y, c, light, n = x + math.cos(hue * math.tau) * k, y + math.sin(hue * math.tau) * k, c + k, light + l, n + 1
+    n = n or 1
+    if c / n < .075:
+        return (0, -light / n) if light / n > .62 else (9, -light / n)
+    return (1, (math.atan2(y, x) / math.tau + .09) % 1)
+
+
+def wall(products, width, rows, edge):
+    """all of them on so many ledges: the picture with clear air and where each one stands"""
+    lines = [products[i::rows] for i in range(rows)]
+    size = min((width - 2 * edge) / (sum(tall(p) * p['wide'] for p, _ in l) + .14 * (len(l) - 1)) for l in lines)
+    row, foot = round(size * 1.24), round(size * .1)
+    out, shade, stand = Image.new('RGBA', (width, row * rows), (0, 0, 0, 0)), Image.new('L', (width, row * rows), 0), []
+    for r, l in enumerate(lines):
+        base, x = row * (r + 1) - foot, edge
+        gap = (width - 2 * edge - sum(tall(p) * p['wide'] * size for p, _ in l)) / max(1, len(l) - 1)
+        for p, im in l:
+            h = max(1, round(tall(p) * size))
+            w = max(1, round(h * p['wide']))
+            stand.append((p, im.resize((w, h), Image.LANCZOS), round(x), base - h))
+            x += tall(p) * p['wide'] * size + gap
+    # each throws its own outline to the left; the ledge cuts it off
+    for _, im, x, y in stand:
+        a = im.getchannel('A')
+        shade.paste(255, (round(x - size * .095), round(y + size * .035)), a)
+    shade = shade.filter(ImageFilter.GaussianBlur(size * .032))
+    cut = Image.new('L', shade.size, 0)
+    for r in range(rows):
+        cut.paste(shade.crop((0, row * r, width, row * (r + 1) - foot)), (0, row * r))
+    # the ledges: a lit top, the front, and the shade they throw on the wall below
+    under = Image.new('L', shade.size, 0)
+    d = ImageDraw.Draw(under)
+    for r in range(rows):
+        top = row * (r + 1) - foot + round(foot * .52)
+        d.rectangle((0, top, width, top + round(foot * .5)), fill=150)
+    under = under.filter(ImageFilter.GaussianBlur(foot * .42))
+    for mask, k in ((under, .3), (cut, .32)):
+        ink = Image.new('RGBA', out.size, (40, 62, 80, 0))
+        ink.putalpha(mask.point(lambda v, k=k: round(v * k)))
+        out.alpha_composite(ink)
+    d = ImageDraw.Draw(out)
+    for r in range(rows):
+        base = row * (r + 1) - foot
+        d.rectangle((0, base, width, base + round(foot * .2)), fill=(255, 255, 255, 255))
+        d.rectangle((0, base + round(foot * .2) + 1, width, base + round(foot * .56)), fill=(202, 215, 224, 255))
+    for _, im, x, y in stand:
+        out.alpha_composite(im, (x, y))
+    return out, [[p['id'], x, y, im.width, im.height] for p, im, x, y in stand]
+
+
+def webp(im, quality):
+    b = io.BytesIO()
+    im.save(b, 'WEBP', quality=quality, alpha_quality=88, method=6)
+    return b.getvalue()
+
+
 def write(path, data):
     data = data.encode() if isinstance(data, str) else data
     if path.exists() and path.read_bytes() == data:
@@ -204,6 +279,24 @@ def main():
         caps.setdefault(c['tier'], {})[c['step']] = c['max_kzt']
     body = json.dumps({'caps': caps, 'items': shelf}, ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"')
     n += write(ROOT / 'p/all.json', body + '\n')
+    # the wall is drawn again only when what stands on it has changed
+    photos = [(p, ROOT / f"p/{p['id']}/s.webp") for p in shelf if p['wide']]
+    mark = hashlib.sha1(json.dumps([[p['id'], p['pic'], p['step']] for p, _ in photos]).encode() + pathlib.Path(__file__).read_bytes()).hexdigest()[:8]
+    old = ROOT / 'p/wall.json'
+    if every or not old.exists() or json.loads(old.read_text()).get('mark') != mark:
+        standing = sorted(((p, Image.open(f).convert('RGBA')) for p, f in photos), key=lambda x: colour(x[1]))
+        wide, at = wall(standing, 2400, max(2, round(len(standing) / 25)), 56)
+        pics += write(ROOT / 'p/wall.webp', webp(wide, 80))
+        small, _ = wall(standing, 1170, max(4, round(len(standing) / 11)), 28)
+        pics += write(ROOT / 'p/wall-m.webp', webp(small, 78))
+        # the catalogue's preview for links: the middle of a wall, in the window's light
+        card, _ = wall(standing, 1200, max(4, round(len(standing) / 16)), 24)
+        back = Image.open(ROOT / 'g/light.webp').convert('RGB').resize((1200, 2133), Image.LANCZOS).crop((0, 170, 1200, 800)).convert('RGBA')
+        back.alpha_composite(card.crop((0, 0, 1200, min(630, card.height))))
+        b = io.BytesIO()
+        back.convert('RGB').save(b, 'JPEG', quality=82, optimize=True, progressive=True)
+        pics += write(ROOT / 'p/wall.jpg', b.getvalue())
+        n += write(old, json.dumps({'mark': mark, 'size': wide.size, 'small': small.size, 'at': at}, separators=(',', ':')) + '\n')
     alt = lambda i: f'<xhtml:link rel="alternate" hreflang="ru" href="{SITE}/p/{i}/"/><xhtml:link rel="alternate" hreflang="kk" href="{SITE}/p/{i}/kk/"/>'
     urls = '\n'.join(f'<url><loc>{SITE}/p/{p["id"]}/{tail}</loc>{alt(p["id"])}</url>' for p in items for tail in ('', 'kk/'))
     n += write(ROOT / 'p/sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
