@@ -1,4 +1,4 @@
-import{C as s,D as e,E as P,O as r,S as i,T as a,_ as o,a as t,b as c,c as l,d as u,f as d,g as f,h as p,i as m,k as h,l as g,m as _,n as v,o as y,p as b,r as x,s as S,t as C,u as w,v as T,w as E,x as D,y as O}from"./shop.CYJN0dhN.js";var k=`// The portrait in moving light. The photo stays the photo: the shader only decides where the sun falls.
+import{C as s,D as e,E as P,O as r,S as i,T as a,_ as o,a as t,b as c,c as l,d as u,f as d,g as f,h as p,i as m,k as h,l as g,m as _,n as v,o as y,p as b,r as x,s as S,t as C,u as w,v as T,w as E,x as D,y as O}from"./shop.By0DISK7.js";var k=`// The portrait in moving light. The photo stays the photo: the shader only decides where the sun falls.
 uniform sampler2D tFace;     // cut-out portrait, premultiplied
 uniform sampler2D tNorm;     // rg normal, b depth
 uniform sampler2D tSkin;     // tile of skin relief: finer than any photo of this size can hold

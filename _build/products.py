@@ -6,7 +6,8 @@
   p/<id>/kk/index.html   product's photo and name in the link's preview, in Russian or in Kazakh
   p/<id>/og.jpg          that preview: the product in the window's light
   p/<id>/s.webp          the product alone, cut to its own edges: it stands on the shelves of the home page and of the catalogue
-  p/all.json             what those two pages know of the products (teri.care's source: src/data/shop.ts reads it)
+  p/all.json             what those two pages know of the products and which server to ask for the prices of this minute
+                         (teri.care's source: src/data/shop.ts reads it)
   p/wall.webp, wall-m    every product of the shop on a few ledges, by colour from white to blue: for a wide page and for a phone
   p/wall.json            where each of them stands on the wide one; p/wall.jpg is the same wall as the catalogue's preview
   p/sitemap.xml          the products' pages for search engines
@@ -21,7 +22,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://teri.care'
-BASE, KEY = 'https://czoqtfpljmfhczwvqyfh.supabase.co', 'sb_publishable_ZJZq3Ja1BYEUalUcIYGS4g_tq31fFUC'
+# the shop's server and its publishable key stand once, in the script of a product's page (_build/kazakhstan.mjs changes them there)
+BASE, KEY = re.search(r"URL_ = '([^']+)', KEY = '([^']+)'", (ROOT / 'p/product.js').read_text()).groups()
 STATE = ROOT / '_build/products.json'
 STEP = {
     'ru': dict(cleanser_oil='гидрофильное масло', cleanser='для умывания', toner='тонер', serum='сыворотка', moisturizer='крем', eye_care='для кожи вокруг глаз', sunscreen='солнцезащитный крем', spot_care='точечный уход', mask='маска'),
@@ -281,7 +283,7 @@ def main():
     caps = {}
     for c in rows('tier_price_caps', select='tier,step,max_kzt', order='tier,step'):
         caps.setdefault(c['tier'], {})[c['step']] = c['max_kzt']
-    body = json.dumps({'caps': caps, 'items': shelf}, ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"')
+    body = json.dumps({'server': {'url': BASE, 'key': KEY}, 'caps': caps, 'items': shelf}, ensure_ascii=False, separators=(',', ':')).replace('},{"id"', '},\n{"id"')
     n += write(ROOT / 'p/all.json', body + '\n')
     # the wall is drawn again only when what stands on it has changed
     photos = [(p, ROOT / f"p/{p['id']}/s.webp") for p in shelf if p['wide']]
