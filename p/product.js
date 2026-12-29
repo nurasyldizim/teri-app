@@ -55,6 +55,7 @@
     $('open').href = link();
     // a computer has no Teri: only where to get it
     $('open').hidden = !phone;
+    if ($('back')) $('back').href = (lang === 'kk' ? '/' : '/ru/') + 'catalog/';
     document.querySelectorAll('.langs [data-lang]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-lang') === lang ? 'true' : 'false'); });
     var shot = $('shot'), img = shot.querySelector('img'), src = gone ? '' : photo(x.image_path);
     if (src === broken) src = '';

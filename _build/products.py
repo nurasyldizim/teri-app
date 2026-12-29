@@ -225,12 +225,14 @@ def main():
     version = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('g/gift.css', 'p/product.css', 'p/product.js'))).hexdigest()[:8]
     was = json.loads(STATE.read_text()) if STATE.exists() else {}
     now, n, pics, missing = {}, 0, 0, []
+    # the way back to the shelves, while the site has its catalogue page
+    back = '<a class="link back" id="back" href="/ru/catalog/">Каталог</a>\n  ' if (ROOT / 'catalog/index.html').exists() else ''
 
     def page(file, v):
         t = tpl
         # what is a tag or a script already goes in as it is
-        raw = {'PHOTO', 'JSON'}
-        for k, val in {**v, 'VERSION': version}.items():
+        raw = {'PHOTO', 'JSON', 'SAME', 'BACK'}
+        for k, val in {'SAME': '', 'BACK': back, **v, 'VERSION': version}.items():
             t = t.replace('{{%s}}' % k, str(val) if k in raw else html.escape(str(val)))
         assert not re.search(r'\{\{[A-Z]+\}\}', t), f'a placeholder is left in {file}'
         return write(ROOT / file, t)
@@ -259,11 +261,13 @@ def main():
         for lang in ('ru', 'kk'):
             name = p['name_kk'] if lang == 'kk' else p['name_ru']
             tail = '' if lang == 'ru' else 'kk/'
+            # the same page in the other language, for search engines
+            same = f'<link rel="canonical" href="{SITE}/p/{p["id"]}/{tail}">\n' + ''.join(f'<link rel="alternate" hreflang="{h}" href="{SITE}/p/{p["id"]}/{t}">\n' for h, t in (('ru', ''), ('kk', 'kk/')))
             pic = f'<img src="{html.escape(photo(p["image_path"]))}" alt="{html.escape(p["brand"] + " " + name)}" fetchpriority="high">' if p['image_path'] else ''
             n += page(f"p/{p['id']}/{tail}index.html", dict(
                 LANG=lang, TITLE=f"{p['brand']} {name}", DESC=DESC[lang], URL=f"{SITE}/p/{p['id']}/{tail}", ARG=f", app-argument=teri://product/{p['id']}",
                 IMAGE=f"{SITE}/p/{p['id']}/og.jpg?v={mark}" if mark else f'{SITE}/m/og-{lang}.jpg',
-                PHOTO=pic, KIND=f"{p['brand']} · {STEP[lang].get(p['step'], '')}{ml + ML[lang] if ml else ''}", NAME=name, JSON=data))
+                PHOTO=pic, SAME=same, KIND=f"{p['brand']} · {STEP[lang].get(p['step'], '')}{ml + ML[lang] if ml else ''}", NAME=name, JSON=data))
     gone = [d for d in (ROOT / 'p').iterdir() if d.is_dir() and d.name.isdigit() and d.name not in now]
     for d in gone:
         shutil.rmtree(d)
