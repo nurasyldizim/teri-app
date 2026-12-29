@@ -33,7 +33,7 @@
 [data-design="newyear"] { --art: url(/g/art/newyear.webp?v=b0cead8a); --art-ink: #3A1D28; --art-soft: #6A4853; --art-line: rgba(58,29,40,0.18); --art-ground: #E7ECEB; --art-top: #163634; }
 [data-design="march8"] { --art: url(/g/art/march8.webp?v=d0281207); --art-ink: #3A1D28; --art-soft: #6A4853; --art-line: rgba(58,29,40,0.18); --art-ground: #EEE6E9; --art-top: #E6DFEB; }
 [data-design="thanks"] { --art: url(/g/art/thanks.webp?v=12d8f8bf); --art-ink: #3A1D28; --art-soft: #6A4853; --art-line: rgba(58,29,40,0.18); --art-ground: #F0E1DC; --art-top: #F1E9E5; }
-[data-design="two"] { --art: url(/g/art/two.webp?v=3fe21ef9); --art-ink: #23262B; --art-soft: #565B61; --art-line: rgba(35,38,43,0.18); --art-ground: #E3ECE8; --art-top: #B8C6BB; }
+[data-design="two"] { --art: url(/g/art/two.webp?v=6b5659f9); --art-ink: #23262B; --art-soft: #565B61; --art-line: rgba(35,38,43,0.18); --art-ground: #E3E9F3; --art-top: #B4BCC5; }
 /* end of art */
 
 * { box-sizing: border-box; }
