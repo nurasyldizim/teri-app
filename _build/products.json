@@ -4,7 +4,7 @@
 "wide": 0.466
 },
 "8": {
-"path": "brand/CRX-SNL-100.webp#b1e65695",
+"path": "brand2/CRX-SNL-100.webp",
 "wide": 0.263
 },
 "11": {
@@ -16,7 +16,7 @@
 "wide": 0.395
 },
 "30": {
-"path": "brand/ANUA-016.webp#06acb73f",
+"path": "brand2/ANUA-016.webp",
 "wide": 0.277
 },
 "52": {
@@ -32,11 +32,11 @@
 "wide": 0.316
 },
 "69": {
-"path": "abl/CELIMA-054.webp#7dee12ec",
+"path": "brand2/CELIMA-054.webp",
 "wide": 0.221
 },
 "72": {
-"path": "abl/CELIMA-057.webp#b5a23e05",
+"path": "brand2/CELIMA-057.webp",
 "wide": 0.364
 },
 "73": {
@@ -48,39 +48,39 @@
 "wide": 0.27
 },
 "82": {
-"path": "abl/CELIMA-067.webp#28696679",
+"path": "brand2/CELIMA-067.webp",
 "wide": 1.013
 },
 "83": {
-"path": "abl/CELIMA-068.webp#79e2e8dc",
+"path": "brand2/CELIMA-068.webp",
 "wide": 1.024
 },
 "89": {
-"path": "abl/CELIMA-073-40PADS.webp#ca4a055c",
+"path": "brand2/CELIMA-073-40PADS.webp",
 "wide": 1.308
 },
 "90": {
-"path": "abl/CELIMA-074.webp#8590b275",
+"path": "brand2/CELIMA-074.webp",
 "wide": 0.509
 },
 "92": {
-"path": "abl/CELIMA-076.webp#fb363456",
+"path": "brand2/CELIMA-076.webp",
 "wide": 0.373
 },
 "95": {
-"path": "abl/CELIMA-079.webp#f6905f01",
+"path": "brand2/CELIMA-079.webp",
 "wide": 0.648
 },
 "97": {
-"path": "brand/CELIMA-081.webp#67672ded",
+"path": "brand2/CELIMA-081.webp",
 "wide": 0.4
 },
 "100": {
-"path": "brand/CELIMA-084.webp#dfee49c6",
+"path": "brand2/CELIMA-084.webp",
 "wide": 0.402
 },
 "101": {
-"path": "abl/CELIMA-085.webp#26551b2f",
+"path": "brand2/CELIMA-085.webp",
 "wide": 0.379
 },
 "103": {
@@ -88,7 +88,7 @@
 "wide": 0.314
 },
 "105": {
-"path": "abl/BYWISH-089.webp#296550a6",
+"path": "brand2/BYWISH-089.webp",
 "wide": 0.296
 },
 "159": {
@@ -96,15 +96,15 @@
 "wide": 0.266
 },
 "163": {
-"path": "brand/MEDICU-146.webp#16b5d778",
+"path": "brand2/MEDICU-146.webp",
 "wide": 0.993
 },
 "207": {
-"path": "abl/DRPLIN-190.webp#499ff5c7",
+"path": "brand2/DRPLIN-190.webp",
 "wide": 0.28
 },
 "209": {
-"path": "abl/DRPLIN-192.webp#b14518dc",
+"path": "brand2/DRPLIN-192.webp",
 "wide": 0.398
 },
 "238": {
@@ -128,11 +128,11 @@
 "wide": 0.352
 },
 "315": {
-"path": "abl/ROUNDL-296.webp#cb08ea71",
+"path": "brand2/ROUNDL-296.webp",
 "wide": 0.396
 },
 "345": {
-"path": "abl/SKIN10-325.webp#46070028",
+"path": "brand2/SKIN10-325.webp",
 "wide": 0.316
 },
 "346": {
@@ -140,11 +140,11 @@
 "wide": 0.355
 },
 "349": {
-"path": "abl/SKIN10-329.webp#8013479e",
+"path": "brand2/SKIN10-329.webp",
 "wide": 0.4
 },
 "354": {
-"path": "abl/SKIN10-334.webp#74895721",
+"path": "brand2/SKIN10-334.webp",
 "wide": 0.466
 },
 "368": {
@@ -164,19 +164,19 @@
 "wide": 0.391
 },
 "416": {
-"path": "abl/ROUNDL-395.webp#b8739fe9",
+"path": "brand2/ROUNDL-395.webp",
 "wide": 1.154
 },
 "421": {
-"path": "abl/ROUNDL-400.webp#017c2764",
+"path": "brand2/ROUNDL-400.webp",
 "wide": 0.389
 },
 "423": {
-"path": "brand/ROUNDL-402.webp#907694f5",
+"path": "brand2/ROUNDL-402.webp",
 "wide": 0.473
 },
 "429": {
-"path": "brand/DRALTH-408.webp#9d057c0c",
+"path": "brand2/DRALTH-408.webp",
 "wide": 0.314
 },
 "431": {
@@ -184,15 +184,15 @@
 "wide": 0.302
 },
 "433": {
-"path": "brand/DRALTH-411-100ML.webp#afc8b6c8",
+"path": "brand2/DRALTH-411-100ML.webp",
 "wide": 0.245
 },
 "434": {
-"path": "brand/DRALTH-412.webp#b10a8cff",
+"path": "brand2/DRALTH-412.webp",
 "wide": 0.316
 },
 "443": {
-"path": "brand/DRALTH-421.webp#b7a6942f",
+"path": "brand2/DRALTH-421.webp",
 "wide": 0.904
 },
 "448": {
@@ -200,15 +200,15 @@
 "wide": 0.264
 },
 "449": {
-"path": "abl/DRALTH-426.webp#53020005",
+"path": "brand2/DRALTH-426.webp",
 "wide": 0.277
 },
 "451": {
-"path": "brand/DRALTH-428.webp#f747d8ef",
+"path": "brand2/DRALTH-428.webp",
 "wide": 0.464
 },
 "457": {
-"path": "abl/MEDIPE-434.webp#a02f1c8b",
+"path": "brand2/MEDIPE-434.webp",
 "wide": 0.305
 },
 "466": {
@@ -216,31 +216,31 @@
 "wide": 1.138
 },
 "470": {
-"path": "brand/MEDIPE-447.webp#acbd9219",
+"path": "brand2/MEDIPE-447.webp",
 "wide": 0.277
 },
 "504": {
-"path": "abl/SKINLA-480.webp#d1dbefe8",
+"path": "brand2/SKINLA-480.webp",
 "wide": 0.455
 },
 "546": {
-"path": "abl/DRCEUR-T003.webp#850f1316",
+"path": "brand2/DRCEUR-T003.webp",
 "wide": 0.393
 },
 "547": {
-"path": "abl/LAGOM-T004.webp#86786bfc",
+"path": "brand2/LAGOM-T004.webp",
 "wide": 0.434
 },
 "548": {
-"path": "abl/ROUNDL-T006.webp#a7b3a22a",
+"path": "brand2/ROUNDL-T006.webp",
 "wide": 0.404
 },
 "549": {
-"path": "brand/ROUNDL-T012.webp#e66f6e6f",
+"path": "brand2/ROUNDL-T012.webp",
 "wide": 0.402
 },
 "554": {
-"path": "brand/MEDIPE-T038.webp#0f95dcbe",
+"path": "brand2/MEDIPE-T038.webp",
 "wide": 0.275
 },
 "558": {
@@ -248,7 +248,7 @@
 "wide": 0.68
 },
 "570": {
-"path": "abl/FARMST-T090.webp#d5a6bebd",
+"path": "brand2/FARMST-T090.webp",
 "wide": 0.413
 },
 "574": {
@@ -256,19 +256,19 @@
 "wide": 0.573
 },
 "576": {
-"path": "abl/MEDIHE-T098.webp#c76ceb04",
+"path": "brand2/MEDIHE-T098.webp",
 "wide": 0.909
 },
 "580": {
-"path": "abl/MANYO-268-50ML.webp#459e97f5",
+"path": "brand2/MANYO-268-50ML.webp",
 "wide": 0.32
 },
 "581": {
-"path": "abl/DRPLIN-189-80ML.webp#495513ee",
+"path": "brand2/DRPLIN-189-80ML.webp",
 "wide": 0.354
 },
 "582": {
-"path": "abl/COSRX-A088.webp#1999fa96",
+"path": "brand2/COSRX-A088.webp",
 "wide": 0.346
 },
 "583": {
@@ -276,23 +276,23 @@
 "wide": 0.352
 },
 "584": {
-"path": "abl/COSRX-A038.webp#45ecf5c2",
+"path": "brand2/COSRX-A038.webp",
 "wide": 1.181
 },
 "585": {
-"path": "abl/COSRX-A030.webp#7de5a7c5",
+"path": "brand2/COSRX-A030.webp",
 "wide": 0.263
 },
 "586": {
-"path": "abl/DRCEUR-A087.webp#d868a9f1",
+"path": "brand2/DRCEUR-A087.webp",
 "wide": 0.311
 },
 "587": {
-"path": "abl/ATOPAL-A100.webp#25fe7044",
+"path": "brand2/ATOPAL-A100.webp",
 "wide": 0.252
 },
 "588": {
-"path": "abl/ATOPAL-A090.webp#f454e1b8",
+"path": "brand2/ATOPAL-A090.webp",
 "wide": 0.514
 },
 "589": {
@@ -300,7 +300,7 @@
 "wide": 0.402
 },
 "590": {
-"path": "abl/CENTEL-A076.webp#305ce6e4",
+"path": "brand2/CENTEL-A076.webp",
 "wide": 0.312
 },
 "591": {
@@ -312,11 +312,11 @@
 "wide": 0.214
 },
 "593": {
-"path": "brand/DRALTH-A066.webp#398b0e89",
+"path": "brand2/DRALTH-A066.webp",
 "wide": 0.241
 },
 "594": {
-"path": "brand/MEDIPE-A097.webp#1107de4c",
+"path": "brand2/MEDIPE-A097.webp",
 "wide": 1.522
 },
 "595": {
@@ -324,15 +324,15 @@
 "wide": 0.198
 },
 "596": {
-"path": "brand/MEDIPE-A081.webp#569de73f",
+"path": "brand2/MEDIPE-A081.webp",
 "wide": 1.169
 },
 "597": {
-"path": "abl/ROUNDL-A082.webp#43b14ac6",
+"path": "brand2/ROUNDL-A082.webp",
 "wide": 0.32
 },
 "598": {
-"path": "brand/ROUNDL-A073.webp#6e7cf1e2",
+"path": "brand2/ROUNDL-A073.webp",
 "wide": 0.961
 },
 "599": {
@@ -340,11 +340,11 @@
 "wide": 0.395
 },
 "600": {
-"path": "abl/CELIMA-A085.webp#9f954ffd",
+"path": "brand2/CELIMA-A085.webp",
 "wide": 0.361
 },
 "601": {
-"path": "abl/HEIMIS-A018.webp#a428cc52",
+"path": "brand2/HEIMIS-A018.webp",
 "wide": 1.321
 },
 "602": {
@@ -352,7 +352,7 @@
 "wide": 0.302
 },
 "603": {
-"path": "abl/MANYO-A053.webp#2219adc1",
+"path": "brand2/MANYO-A053.webp",
 "wide": 0.339
 },
 "604": {
@@ -364,15 +364,15 @@
 "wide": 0.386
 },
 "606": {
-"path": "abl/MEDICU-A055.webp#385acfd0",
+"path": "brand2/MEDICU-A055.webp",
 "wide": 0.404
 },
 "607": {
-"path": "abl/KAINE-A089.webp#dcdef851",
+"path": "brand2/KAINE-A089.webp",
 "wide": 0.338
 },
 "608": {
-"path": "abl/KAINE-A060.webp#f6b0a43f",
+"path": "brand2/KAINE-A060.webp",
 "wide": 0.463
 },
 "609": {
@@ -380,23 +380,23 @@
 "wide": 0.336
 },
 "610": {
-"path": "abl/NUMBUZ-A058.webp#3a44cf0a",
+"path": "brand2/NUMBUZ-A058.webp",
 "wide": 0.438
 },
 "611": {
-"path": "abl/NUMBUZ-A057.webp#eac59309",
+"path": "brand2/NUMBUZ-A057.webp",
 "wide": 0.407
 },
 "612": {
-"path": "abl/NUMBUZ-A039.webp#dbc5886b",
+"path": "brand2/NUMBUZ-A039.webp",
 "wide": 1.041
 },
 "613": {
-"path": "abl/ATOPAL-193-100ML.webp#e0fdb121",
+"path": "brand2/ATOPAL-193-100ML.webp",
 "wide": 0.927
 },
 "614": {
-"path": "abl/BIODAN-195-4PCS.webp#1e76984e",
+"path": "brand2/BIODAN-195-4PCS.webp",
 "wide": 0.991
 }
 }
