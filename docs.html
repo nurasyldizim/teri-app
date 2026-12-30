@@ -8,7 +8,7 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* The shop's documents (26 Nov 2026, Steps 62–63): the same texts as in the app, read from the
+  /* The shop's documents: the same texts as in the app, read from the
      shop's database; the seller's details are filled in from its settings. */
   .doc { margin-top: 28px; padding-top: 8px; border-top: 1px solid var(--border); scroll-margin-top: 12px; }
   .doc h1 { font-size: 23px; }
@@ -39,13 +39,13 @@
 </nav>
 
 <h1 id="title">Документы магазина</h1>
-<p class="muted" id="lead">Те же тексты, что в приложении Teri: Профиль → «О продавце и условия».</p>
+<p class="muted" id="lead">Те же тексты, что в приложении Teri: Профиль → «Помощь и магазин» → «О продавце и условия».</p>
 
 <div class="card seller" id="seller" hidden></div>
 <nav class="toc" id="toc" aria-label="Документы"></nav>
 <p class="state" id="state">Загружаем документы…</p>
 <div id="docs"></div>
-<noscript><p>Чтобы прочитать документы, включите JavaScript или откройте их в приложении Teri: Профиль → «О продавце и условия».</p></noscript>
+<noscript><p>Чтобы прочитать документы, включите JavaScript или откройте их в приложении Teri: Профиль → «Помощь и магазин» → «О продавце и условия».</p></noscript>
 
 <footer>
   © 2026 Teri · <a href="./">Поддержка · Қолдау · Support</a> · <a href="privacy.html">Политика конфиденциальности · Құпиялылық саясаты · Privacy Policy</a>
@@ -60,13 +60,13 @@
   var TEXT = {
     ru: {
       title: 'Документы магазина',
-      lead: 'Те же тексты, что в приложении Teri: Профиль → «О продавце и условия».',
+      lead: 'Те же тексты, что в приложении Teri: Профиль → «Помощь и магазин» → «О продавце и условия».',
       loading: 'Загружаем документы…',
-      failed: 'Не удалось загрузить документы. Обновите страницу или откройте их в приложении Teri: Профиль → «О продавце и условия».',
-      none: 'Документы пока не опубликованы.',
+      failed: 'Не удалось загрузить документы. Обновите страницу или откройте их в приложении Teri: Профиль → «Помощь и магазин» → «О продавце и условия».',
+      none: 'Документы сейчас недоступны.',
       updated: 'Обновлено',
       seller: 'Продавец', bin: 'ИИН/БИН', reg: 'Регистрация', address: 'Адрес', email: 'E-mail',
-      sellerEmpty: 'Данные продавца появятся здесь, когда магазин их заполнит.',
+      sellerEmpty: 'Данные продавца сейчас недоступны.',
       toc: 'Документы',
       pages: {
         offer: 'Публичная оферта', delivery: 'Доставка и оплата', returns: 'Возврат и обмен',
@@ -77,13 +77,13 @@
     },
     kk: {
       title: 'Дүкен құжаттары',
-      lead: 'Teri қосымшасындағы мәтіндер: Профиль → «Сатушы және шарттар».',
+      lead: 'Teri қосымшасындағы мәтіндер: Профиль → «Көмек және дүкен» → «Сатушы және шарттар».',
       loading: 'Құжаттарды жүктеп жатырмыз…',
-      failed: 'Құжаттарды жүктеу мүмкін болмады. Бетті жаңартыңыз немесе оларды Teri қосымшасында ашыңыз: Профиль → «Сатушы және шарттар».',
-      none: 'Құжаттар әлі жарияланбаған.',
+      failed: 'Құжаттарды жүктеу мүмкін болмады. Бетті жаңартыңыз немесе оларды Teri қосымшасында ашыңыз: Профиль → «Көмек және дүкен» → «Сатушы және шарттар».',
+      none: 'Құжаттар қазір қолжетімсіз.',
       updated: 'Жаңартылды',
-      seller: 'Сатушы', bin: 'ЖСН/БСН', reg: 'Тіркеу', address: 'Мекенжай', email: 'E-mail',
-      sellerEmpty: 'Дүкен толтырғанда сатушы туралы деректер осында шығады.',
+      seller: 'Сатушы', bin: 'ЖСН/БСН', reg: 'Тіркелуі', address: 'Мекенжайы', email: 'E-mail',
+      sellerEmpty: 'Сатушы деректері қазір қолжетімсіз.',
       toc: 'Құжаттар',
       pages: {
         offer: 'Жария оферта', delivery: 'Жеткізу және төлем', returns: 'Қайтару және айырбастау',
@@ -94,7 +94,14 @@
     }
   };
   var EMPTY = '—';
-  var money = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; };
+  var money = function (n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₸'; };
+  // a phone number stays on one line
+  var whole = function (v) { return v && v.replace(/ /g, '\u00a0'); };
+  // the shop types delivery times in Russian; the Kazakh text says them in Kazakh («1–2 күн», «2 апта»)
+  var days = function (v, lang) {
+    var m = lang === 'kk' && /^(\d+(?:\s*[–—-]\s*\d+)?)\s*(день|дня|дней|дн|неделя|недели|недель|нед)\.?$/i.exec((v || '').trim());
+    return m ? m[1] + ' ' + (/^нед/i.test(m[2]) ? 'апта' : 'күн') : v;
+  };
   var pick = function (s, lang, ru, kk) { return (lang === 'kk' && s[kk] && String(s[kk]).trim()) || s[ru]; };
   // the settings a document may name (src/lib/legal.ts)
   var FIELDS = {
@@ -104,14 +111,14 @@
     seller_address: function (s, l) { return pick(s, l, 'seller_address', 'seller_address_kk'); },
     shop_address: function (s, l) { return pick(s, l, 'shop_address', 'shop_address_kk'); },
     shop_hours: function (s, l) { return pick(s, l, 'shop_hours', 'shop_hours_kk'); },
-    support_phone: function (s) { return s.support_phone; },
-    support_whatsapp: function (s) { return s.support_whatsapp; },
+    support_phone: function (s) { return whole(s.support_phone); },
+    support_whatsapp: function (s) { return whole(s.support_whatsapp); },
     support_email: function (s) { return s.support_email; },
     delivery_almaty_kzt: function (s) { return s.delivery_almaty_kzt != null ? money(s.delivery_almaty_kzt) : null; },
     delivery_kz_kzt: function (s) { return s.delivery_kz_kzt != null ? money(s.delivery_kz_kzt) : null; },
     free_delivery_from_kzt: function (s) { return s.free_delivery_from_kzt != null ? money(s.free_delivery_from_kzt) : null; },
-    delivery_days_almaty: function (s) { return s.delivery_days_almaty; },
-    delivery_days_kz: function (s) { return s.delivery_days_kz; },
+    delivery_days_almaty: function (s, l) { return days(s.delivery_days_almaty, l); },
+    delivery_days_kz: function (s, l) { return days(s.delivery_days_kz, l); },
     order_hold_hours: function (s) { return s.order_hold_hours; },
     short_min_days: function (s) { return s.short_min_days != null ? s.short_min_days : 30; }
   };
@@ -244,13 +251,13 @@
   };
   draw();
   Promise.all([
-    // every column: md_ru/md_kk (the texts as written, since Step 62) where the database has them
+    // every column: md_ru and md_kk are the texts as written
     get('shop_pages?select=*'),
     get('app_settings?select=' + SETTINGS + '&limit=1').catch(function () { return []; })
   ]).then(function (res) {
     pages = {};
     (res[0] || []).forEach(function (p) {
-      // the written text (### headings, - lists, {{fields}}); before Step 62 body_* is all there is
+      // the written text: ### headings, - lists, {{fields}}
       if (p.md_ru != null) p.body_ru = p.md_ru;
       if (p.md_kk != null) p.body_kk = p.md_kk;
       pages[p.slug] = p;
