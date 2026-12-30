@@ -64,7 +64,7 @@
   </div>
   <div class="next">
     <a class="btn main go" id="open" href="teri://"><span data-t="open"></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></svg></i></a>
-    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" hidden>Google Play</a></p>
+    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" href="https://play.google.com/store/apps/details?id=kz.teri.app">Google Play</a></p>
   </div>
   <ul class="steps" id="steps" hidden>
     <li data-t="step1"></li>
@@ -76,13 +76,12 @@
   </div>
 </main>
 <script>
-  // Teri 1.0.1 (12 Nov 2026): an invite from a friend, …/i/?c=AB3D9K; in the look of the app's own page since 26 Dec 2026.
+  // An invite from a friend, …/i/?c=AB3D9K, in the look of the app's own page.
   // «Открыть в Teri» opens teri://invite/AB3D9K: the app keeps the code and fills it in at the
   // checkout. Without Teri: the store, then this link again (or the code typed at the checkout).
   // The discount itself is the shop's setting in Teri Admin; the app shows it.
   (function () {
     'use strict';
-    var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
     var T = {
       ru: {
         title: ['Подруга дарит', 'вам скидку'], titleNo: ['Уход', 'за вашей кожей'],
@@ -99,7 +98,7 @@
         whatNo: 'Teri корей косметикасын фото бойынша тегін таңдап береді',
         codeLabel: 'Жеңілдік коды', copy: 'Көшіру', copied: 'Көшірілді',
         open: 'Teri-де ашу', noApp: 'Teri әлі жоқ па?',
-        step1: 'Teri-ді орнатып, осы сілтемені қайта ашыңыз: код өзі қойылады.',
+        step1: 'Teri-ні орнатып, осы сілтемені қайта ашыңыз: код өзі қойылады.',
         step2: 'Немесе оны тапсырыс рәсімдегенде «Промокод немесе досыңыздың коды» жолына енгізіңіз.'
       }
     };
@@ -112,7 +111,6 @@
     var code = /^[A-Z0-9-]{3,24}$/.test(raw) ? raw : '';
     var lang = 'ru';
     $('open').href = code ? 'teri://invite/' + code : 'teri://';
-    $('play').hidden = !PLAY_LIVE;
     $('own').hidden = !code;
     $('steps').hidden = !code;
     $('code').textContent = code;

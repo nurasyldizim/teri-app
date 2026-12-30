@@ -24,7 +24,6 @@
   .btn { display: block; text-align: center; padding: 15px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
   .btn.main { background: var(--pistachio); color: var(--on-pistachio); box-shadow: 0 12px 24px -14px rgba(191, 68, 88, .7); }
   .btn.alt { background: var(--card); color: var(--text); border: 1px solid #D4D5DD; }
-  .btn.soon { background: transparent; color: var(--muted); border: 1px dashed var(--border); font-weight: 600; cursor: default; }
   .opening { text-align: center; max-width: 440px; margin: 18px auto 0; font-weight: 600; text-wrap: balance; }
   .note { text-align: center; max-width: 440px; margin: 10px auto 0; color: var(--muted); font-size: 14px; text-wrap: balance; }
   .switch { text-align: center; margin-top: 28px; }
@@ -45,10 +44,10 @@
     <li data-t="step3">Таңғы және кешкі күтіміңіз дайын</li>
   </ol>
   <div class="actions" id="actions">
-    <a class="btn soon" id="ios" aria-disabled="true">Жақында App Store-да</a>
-    <a class="btn soon" id="android" aria-disabled="true">Жақында Google Play-де</a>
+    <a class="btn main" id="ios" href="https://apps.apple.com/kz/app/id6825749281" data-t="ios">App Store-дан жүктеу</a>
+    <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=kz.teri.app" data-t="android">Google Play-ден жүктеу</a>
   </div>
-  <p class="opening" id="opening"></p>
+  <p class="opening" data-t="shop">Дүкен ашық. Қазақстан бойынша жеткіземіз.</p>
   <p class="note" data-t="photo">Біз фотоны сақтамаймыз: талдаудан кейін бізде тек нәтиже қалады.</p>
   <p class="note" data-t="disclaimer">Медициналық диагноз емес, косметикалық кеңес.</p>
   <div class="switch"><a href="#" data-lang="kk">Қазақша</a><a href="#" data-lang="ru">Русский</a></div>
@@ -60,11 +59,6 @@
   //   App Store Connect, Analytics: campaigns (pt = this developer account, ct = the tag);
   //   Google Play Console: store listing acquisition by UTM source (utm_source = the tag).
   // ?l=kk or ?l=ru opens the page in that language.
-  var IOS_LIVE = true;   // App Store: Teri is there since 24 Nov 2026 (1.0.4 on 25 Nov)
-  var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there (also in ../i/index.html and ../p/index.html)
-  // The shop is opened by hand (Teri Admin → «Открытие магазина»): set to true on that day. No date switches this page by
-  // itself since 22 Dec 2026: it promised «26 декабря» after the opening had moved to the end of January.
-  var SHOP_OPEN = false;
   var APPLE_ID = '6825749281';
   var APPLE_PT = '129650158';
   var PLAY_ID = 'kz.teri.app';
@@ -78,12 +72,8 @@
       step2: 'Бірнеше сұраққа жауап бересіз',
       step3: 'Таңғы және кешкі күтіміңіз дайын',
       ios: 'App Store-дан жүктеу',
-      iosSoon: 'Жақында App Store-да',
       android: 'Google Play-ден жүктеу',
-      androidSoon: 'Жақында Google Play-де',
-      appSoon: 'Teri жақында шығады. Дүкен 2027 жылғы қаңтардың соңында ашылады.',
-      shopSoon: 'Дүкен 2027 жылғы қаңтардың соңында ашылады. Тері талдауы қазірдің өзінде тегін.',
-      shopOpen: 'Дүкен ашық. Қазақстан бойынша жеткіземіз.',
+      shop: 'Дүкен ашық. Қазақстан бойынша жеткіземіз.',
       photo: 'Біз фотоны сақтамаймыз: талдаудан кейін бізде тек нәтиже қалады.',
       disclaimer: 'Медициналық диагноз емес, косметикалық кеңес.'
     },
@@ -95,12 +85,8 @@
       step2: 'Отвечаете на несколько вопросов',
       step3: 'Уход на утро и вечер готов',
       ios: 'Скачать в App Store',
-      iosSoon: 'Скоро в App Store',
       android: 'Скачать в Google Play',
-      androidSoon: 'Скоро в Google Play',
-      appSoon: 'Teri скоро выйдет. Магазин откроется в конце января 2027 года.',
-      shopSoon: 'Магазин откроется в конце января 2027 года. Анализ кожи бесплатный уже сейчас.',
-      shopOpen: 'Магазин открыт. Доставляем по Казахстану.',
+      shop: 'Магазин открыт. Доставляем по Казахстану.',
       photo: 'Мы не храним фото: после анализа у нас остаются только результаты.',
       disclaimer: 'Косметическая рекомендация, не диагноз.'
     }
@@ -116,27 +102,21 @@
     '&referrer=' + encodeURIComponent('utm_source=' + tag + '&utm_medium=link&utm_campaign=go');
   var lang = 'kk';
 
-  function setButton(el, live, url, label, soonLabel, main) {
-    el.textContent = live ? label : soonLabel;
-    el.className = 'btn ' + (live ? (main ? 'main' : 'alt') : 'soon');
-    if (live) { el.setAttribute('href', url); el.removeAttribute('aria-disabled'); }
-    else { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); }
+  // an Android phone gets its own store first
+  var ios = document.getElementById('ios');
+  var android = document.getElementById('android');
+  ios.href = IOS_URL;
+  android.href = PLAY_URL;
+  if (/Android/i.test(navigator.userAgent || '')) {
+    android.parentNode.insertBefore(android, ios);
+    android.className = 'btn main';
+    ios.className = 'btn alt';
   }
   function render() {
     var t = T[lang];
     document.documentElement.lang = lang;
     document.title = t.pageTitle;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')]; });
-    var ios = document.getElementById('ios');
-    var android = document.getElementById('android');
-    // an Android phone gets its own store first
-    var androidFirst = /Android/i.test(navigator.userAgent || '');
-    var box = document.getElementById('actions');
-    box.insertBefore(androidFirst ? android : ios, box.firstChild);
-    var iosMain = IOS_LIVE && (!androidFirst || !PLAY_LIVE);
-    setButton(ios, IOS_LIVE, IOS_URL, t.ios, t.iosSoon, iosMain);
-    setButton(android, PLAY_LIVE, PLAY_URL, t.android, t.androidSoon, PLAY_LIVE && !iosMain);
-    document.getElementById('opening').textContent = !IOS_LIVE && !PLAY_LIVE ? t.appSoon : SHOP_OPEN ? t.shopOpen : t.shopSoon;
   }
   function show(l, remember) {
     lang = l;
@@ -153,18 +133,6 @@
   document.querySelectorAll('[data-lang]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-lang'), true); });
   });
-
-  // Until IOS_LIVE is switched on by hand, ask the App Store whether Teri is already there:
-  // the button turns on by itself on release day. A failed or blocked request changes nothing.
-  if (!IOS_LIVE) {
-    window.teriInStore = function (r) {
-      if (r && r.resultCount > 0) { IOS_LIVE = true; render(); }
-    };
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://itunes.apple.com/lookup?id=' + APPLE_ID + '&country=kz&callback=teriInStore';
-    document.head.appendChild(s);
-  }
 </script>
 </body>
 </html>

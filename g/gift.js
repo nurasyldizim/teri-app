@@ -1,4 +1,4 @@
-/* Teri: a gift card (27 Nov 2026, redesign of Step 53's page; «Свет» since 26 Dec 2026). …/g/<lang>/<design>/?t=<token>
+/* Teri: a gift card, …/g/<lang>/<design>/?t=<token>
    (the older …/g/?t=<token> works the same). The card comes from the database (gift_card_view, with
    the app's publishable key, as in the app): the occasion, to whom, from whom, the wishes, the amount,
    and the code while the certificate can still be activated.
@@ -11,7 +11,6 @@
 
   var SUPABASE_URL = 'https://czoqtfpljmfhczwvqyfh.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_ZJZq3Ja1BYEUalUcIYGS4g_tq31fFUC';
-  var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there (also in ../go, ../i, ../p)
   var APPSTORE = 'https://apps.apple.com/kz/app/id6825749281';
   var PLAY = 'https://play.google.com/store/apps/details?id=kz.teri.app';
   var GO = 'https://teri.care/go/?c=gift';
@@ -39,10 +38,9 @@
       lock: 'Код видите только вы. Не показывайте его в сторис и не пересылайте эту ссылку.',
       lockPhone: 'Активировать можно только с номера, который заканчивается на {hint}.',
       activate: 'Активировать в Teri', openApp: 'Открыть Teri', share: 'Поделиться в сторис',
-      noApp: 'Ещё нет Teri?', playSoon: 'Google Play — скоро',
+      noApp: 'Ещё нет Teri?',
       howTitle: 'Как получить подарок',
-      step1: 'Скачайте Teri в App Store.', step1Play: 'Скачайте Teri в App Store или Google Play.',
-      step1Android: 'Teri для Android скоро появится в Google Play — сохраните эту ссылку, подарок вас дождётся. На iPhone Teri уже в App Store.',
+      step1: 'Скачайте Teri в App Store или Google Play.',
       noAppYet: 'Если Teri не открылся, сначала скачайте его, а потом вернитесь к этой открытке.',
       step2: 'Вернитесь к этой открытке и нажмите «Активировать в Teri». Войдите по email, через Apple или Google.',
       step3Name: '{name} подтвердит активацию — и сумма появится на вашем счёте в Teri.',
@@ -81,11 +79,10 @@
       codeLabel: 'Сертификат коды', reveal: 'Кодты көрсету', hide: 'Жасыру', copy: 'Көшіру', copied: 'Көшірілді',
       lock: 'Кодты тек сіз көресіз. Оны стористе көрсетпеңіз және бұл сілтемені ешкімге жібермеңіз.',
       lockPhone: 'Тек соңы {hint} болатын нөмірден іске қосуға болады.',
-      activate: 'Teri-де іске қосу', openApp: 'Teri-ді ашу', share: 'Стористе бөлісу',
-      noApp: 'Teri әлі жоқ па?', playSoon: 'Google Play — жақында',
+      activate: 'Teri-де іске қосу', openApp: 'Teri-ні ашу', share: 'Стористе бөлісу',
+      noApp: 'Teri әлі жоқ па?',
       howTitle: 'Сыйлықты қалай алуға болады',
-      step1: 'Teri-ді App Store-дан жүктеңіз.', step1Play: 'Teri-ді App Store-дан не Google Play-ден жүктеңіз.',
-      step1Android: 'Android-қа арналған Teri жақында Google Play-де болады — осы сілтемені сақтап қойыңыз, сыйлық сізді күтеді. iPhone-да Teri App Store-да бар.',
+      step1: 'Teri-ні App Store-дан не Google Play-ден жүктеңіз.',
       noAppYet: 'Teri ашылмаса, алдымен оны жүктеп алыңыз, сосын осы ашықхатқа оралыңыз.',
       step2: 'Осы ашықхатқа оралып, «Teri-де іске қосу» батырмасын басыңыз. Электрондық пошта, Apple не Google арқылы кіріңіз.',
       step3Name: '{name} іске қосуды растайды — сосын сома Teri-дегі шотыңызға түседі.',
@@ -451,10 +448,8 @@
     act.href = unused && !demo ? 'teri://gift/' + encodeURIComponent(token) : 'teri://gift-cards';
     $('shareBtn').querySelector('span').textContent = w.share;
     $('how').hidden = !unused;
-    $('step1').textContent = PLAY_LIVE ? w.step1Play : ANDROID ? w.step1Android : w.step1;
     $('noAppText').textContent = w.noAppYet;
     $('step3').textContent = c.confirm ? (from ? fill(w.step3Name, from) : w.step3Anon) : w.step3Now;
-    $('playLink').hidden = !PLAY_LIVE; $('playSoon').hidden = PLAY_LIVE;
     $('again').querySelector('span').textContent = w.again;
   }
 
@@ -756,7 +751,7 @@
   $('sheetClose').innerHTML = I.close;
   $('save').insertAdjacentHTML('afterbegin', I.down);
   $('shareNow').insertAdjacentHTML('afterbegin', I.share);
-  $('appstore').href = APPSTORE; $('playLink').href = PLAY; $('noAppStore').href = PLAY_LIVE && ANDROID ? PLAY : APPSTORE;
+  $('appstore').href = APPSTORE; $('playLink').href = PLAY; $('noAppStore').href = ANDROID ? PLAY : APPSTORE; $('noAppStore').textContent = ANDROID ? 'Google Play' : 'App Store';
 
   var saved = store('teri.lang'), askLang = (q.get('l') || '').toLowerCase(), pageLang = document.body.getAttribute('data-page-lang');
   lang = demo && (askLang === 'kk' || askLang === 'ru') ? askLang

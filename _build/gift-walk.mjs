@@ -1,8 +1,8 @@
-// The gift card page, every state, against a mocked gift_card_view (27 Nov 2026). With the site served at
+// The gift card page, every state, against a mocked gift_card_view. With the site served at
 // http://127.0.0.1:8200/ (python3 -m http.server 8200 from the site folder) and Playwright:
-//   node _build/gift-walk.mjs chromium   ·   node _build/gift-walk.mjs webkit
+//   PLAYWRIGHT_DIR=<a folder with playwright>/ node _build/gift-walk.mjs chromium   ·   … webkit
 import { createRequire } from 'node:module';
-const { chromium, webkit, devices } = createRequire('/opt/npm-tools/node_modules/')('playwright');
+const { chromium, webkit, devices } = createRequire(process.env.PLAYWRIGHT_DIR || '/opt/npm-tools/node_modules/')('playwright');
 const ENGINE = process.argv[2] || 'chromium';
 const BASE = 'http://127.0.0.1:8200/g';
 const TOKEN = 'ab12cd34ef56gh78jk90';
@@ -183,13 +183,13 @@ const paid = { status: 'paid', amount: 25000, design: 'birthday', to_name: 'Ай
   await page.click('#seal');
   await page.waitForTimeout(250);
   check('reduced motion: the card without the opening film', await lies(page));
-  // Google Play is open since 6 Dec 2026 (PLAY_LIVE): both stores in the first step
-  check('android: the first step names Google Play', (await text(page, 'step1')).includes('Google Play'));
+  check('the first step names both stores', /App Store.*Google Play/.test(await text(page, 'step1')), await text(page, 'step1'));
+  check('android without Teri: the hint names Google Play and leads there', (await text(page, 'noAppStore')) === 'Google Play' && (await page.getAttribute('#noAppStore', 'href')).includes('play.google.com'), await text(page, 'noAppStore'));
   check('no errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
 
-// 8. the giver's voice (27 Dec 2026): heard by a tap, never by itself; a card without one has no player
+// 8. the giver's voice: heard by a tap, never by itself; a card without one has no player
 {
   // two seconds of a quiet tone, as a WAV made here
   const n = 16000, wav = Buffer.alloc(44 + n * 2);

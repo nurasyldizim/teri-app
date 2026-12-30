@@ -1,7 +1,7 @@
-// The invite page, every state (26 Dec 2026). With the site served at http://127.0.0.1:8200/ and Playwright:
-//   node _build/invite-walk.mjs chromium   ·   node _build/invite-walk.mjs webkit
+// The invite page, every state. With the site served at http://127.0.0.1:8200/ and Playwright:
+//   PLAYWRIGHT_DIR=<a folder with playwright>/ node _build/invite-walk.mjs chromium   ·   … webkit
 import { createRequire } from 'node:module';
-const { chromium, webkit, devices } = createRequire('/opt/npm-tools/node_modules/')('playwright');
+const { chromium, webkit, devices } = createRequire(process.env.PLAYWRIGHT_DIR || '/opt/npm-tools/node_modules/')('playwright');
 const ENGINE = process.argv[2] || 'chromium';
 const results = [];
 function check(name, ok, info = '') { results.push(!!ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  ← ' + info}`); }

@@ -7,13 +7,13 @@
 <meta name="description" content="Скидка на первый заказ в Teri, магазине корейской косметики с подбором ухода по фото.">
 <meta property="og:title" content="Подруга дарит вам скидку · Құрбыңыз сізге жеңілдік сыйлайды">
 <meta property="og:description" content="Откройте ссылку, чтобы получить код на первый заказ в Teri. Teri-дегі алғашқы тапсырысқа арналған кодты алу үшін сілтемені ашыңыз.">
-<meta property="og:image" content="https://teri.care/i/og.jpg?v=db5653be">
+<meta property="og:image" content="https://teri.care/i/og.jpg?v=fbca459b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Teri">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://teri.care/i/og.jpg?v=db5653be">
+<meta name="twitter:image" content="https://teri.care/i/og.jpg?v=fbca459b">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#B4BCC5">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/teri-display-light.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/g/gift.css?v=db5653be">
+<link rel="stylesheet" href="/g/gift.css?v=fbca459b">
 <style>
   /* the invite as in the app (teri/src/app/invite/[code].tsx): the picture of two fills the top, the words lie on its calm part */
   :root { --pw: 100vw; --up: 0px; }
@@ -64,7 +64,7 @@
   </div>
   <div class="next">
     <a class="btn main go" id="open" href="teri://"><span data-t="open"></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></svg></i></a>
-    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" hidden>Google Play</a></p>
+    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" href="https://play.google.com/store/apps/details?id=kz.teri.app">Google Play</a></p>
   </div>
   <ul class="steps" id="steps" hidden>
     <li data-t="step1"></li>
@@ -76,13 +76,12 @@
   </div>
 </main>
 <script>
-  // Teri 1.0.1 (12 Nov 2026): an invite from a friend, …/i/?c=AB3D9K; in the look of the app's own page since 26 Dec 2026.
+  // An invite from a friend, …/i/?c=AB3D9K, in the look of the app's own page.
   // «Открыть в Teri» opens teri://invite/AB3D9K: the app keeps the code and fills it in at the
   // checkout. Without Teri: the store, then this link again (or the code typed at the checkout).
   // The discount itself is the shop's setting in Teri Admin; the app shows it.
   (function () {
     'use strict';
-    var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
     var T = {
       ru: {
         title: ['Подруга дарит', 'вам скидку'], titleNo: ['Уход', 'за вашей кожей'],
@@ -99,7 +98,7 @@
         whatNo: 'Teri корей косметикасын фото бойынша тегін таңдап береді',
         codeLabel: 'Жеңілдік коды', copy: 'Көшіру', copied: 'Көшірілді',
         open: 'Teri-де ашу', noApp: 'Teri әлі жоқ па?',
-        step1: 'Teri-ді орнатып, осы сілтемені қайта ашыңыз: код өзі қойылады.',
+        step1: 'Teri-ні орнатып, осы сілтемені қайта ашыңыз: код өзі қойылады.',
         step2: 'Немесе оны тапсырыс рәсімдегенде «Промокод немесе досыңыздың коды» жолына енгізіңіз.'
       }
     };
@@ -112,7 +111,6 @@
     var code = /^[A-Z0-9-]{3,24}$/.test(raw) ? raw : '';
     var lang = 'ru';
     $('open').href = code ? 'teri://invite/' + code : 'teri://';
-    $('play').hidden = !PLAY_LIVE;
     $('own').hidden = !code;
     $('steps').hidden = !code;
     $('code').textContent = code;

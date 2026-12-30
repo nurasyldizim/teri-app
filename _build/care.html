@@ -51,7 +51,7 @@
   <img class="shelf" id="shelf" src="/c/shelf.webp" alt="" width="800" height="800" hidden>
   <div class="next">
     <a class="btn main go" id="open" href="teri://"><span></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="M13.5 6l6 6-6 6"/></svg></i></a>
-    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" id="play" href="https://play.google.com/store/apps/details?id=kz.teri.app" hidden>Google Play</a></p>
+    <p class="store"><span data-t="noApp"></span><a class="link" href="https://apps.apple.com/kz/app/id6825749281">App Store</a><a class="link" href="https://play.google.com/store/apps/details?id=kz.teri.app">Google Play</a></p>
   </div>
   <p class="tip" id="tip" hidden></p>
   <div class="foot">
@@ -60,14 +60,13 @@
   </div>
 </main>
 <script>
-  // 25 Dec 2026: a care sent from Teri, …/c/?t=<36 letters and digits>; «Свет» and the products themselves since 26 Dec.
+  // A care sent from Teri, …/c/?t=<36 letters and digits>.
   // The list comes from the database (shared_care, with the app's publishable key, as in the app): from whom and the products
   // in their order; nothing else of the analysis is shown. «Открыть уход в Teri» opens teri://care/<token>: «Взять этот уход».
   // Without Teri: the store, then this link again. Without an answer the page says the same without the list.
   (function () {
     'use strict';
     var URL_ = 'https://czoqtfpljmfhczwvqyfh.supabase.co', KEY = 'sb_publishable_ZJZq3Ja1BYEUalUcIYGS4g_tq31fFUC';
-    var PLAY_LIVE = true;  // Google Play: set to true when Teri is public there
     var T = {
       ru: {
         from: ['{name}', 'отправляет вам уход'], title: ['Вам', 'подобрали уход'], none: ['Уход', 'за вашей кожей'], over: ['Ссылка больше', 'не работает'],
@@ -80,7 +79,7 @@
         from: ['{name}', 'сізге күтім жіберді'], title: ['Сізге', 'күтім таңдалды'], none: ['Теріңізге', 'сай күтім'], over: ['Сілтеме енді', 'жұмыс істемейді'],
         text: 'Өнімдер бір-біріне сай, реті бойынша тұр. Күтімді өзіңізге алыңыз: Teri таңертең және кешке еске салады.',
         textNone: 'Teri корей косметикасын фото бойынша тегін таңдап береді.', textOver: 'Ол 30 күн жарамды. Күтімді қайта жіберуін сұраңыз.',
-        open: 'Күтімді Teri-де ашу', openNone: 'Teri-ді ашу', noApp: 'Teri әлі жоқ па?', tip: 'Teri-ді орнатып, осы сілтемені қайта ашыңыз. Ол 30 күн жарамды.',
+        open: 'Күтімді Teri-де ашу', openNone: 'Teri-ні ашу', noApp: 'Teri әлі жоқ па?', tip: 'Teri-ні орнатып, осы сілтемені қайта ашыңыз. Ол 30 күн жарамды.',
         step: { cleanser_oil: 'Гидрофильді май', cleanser: 'Жуыну', toner: 'Тонер', serum: 'Сарысу', moisturizer: 'Крем', eye_care: 'Көз айналасы', sunscreen: 'SPF', spot_care: 'Нүктелік күтім', mask: 'Маска' }
       }
     };
@@ -88,7 +87,6 @@
     var raw = (new URLSearchParams(location.search).get('t') || '').trim().toLowerCase();
     var token = /^[0-9a-f]{36}$/.test(raw) ? raw : '', care, lang = 'ru';   // care: undefined while it is read, null when the link is over
     var ruler = document.createElement('canvas').getContext('2d');
-    $('play').hidden = !PLAY_LIVE;
     function whole(s) { return lang === 'kk' ? s.replace(/-(?=[а-яәғқңөұүһі])/g, '\u2011') : s; }
     function fit() {
       var el = $('title'), room = el.clientWidth;
