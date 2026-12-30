@@ -31,6 +31,7 @@
   var id = p.id || (/^[1-9]\d{0,8}$/.test(asked) ? Number(asked) : 0);
   var ua = navigator.userAgent, android = /Android/i.test(ua), phone = android || /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
+  // the page's own photo stands on its shadow; the shop's one is asked for only when the shop has got another in the meantime
   function photo(path) { return !path ? '' : /^http/.test(path) ? path : URL_ + '/storage/v1/object/public/products/' + path.split('/').map(encodeURIComponent).join('/'); }
   function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0') + '\u00A0₸'; }
   function whole(s) { return lang === 'kk' ? s.replace(/-(?=[а-яәғқңөұүһі])/g, '\u2011') : s; }
@@ -57,7 +58,7 @@
     $('open').hidden = !phone;
     if ($('back')) $('back').href = (lang === 'kk' ? '/' : '/ru/') + 'catalog/';
     document.querySelectorAll('.langs [data-lang]').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('data-lang') === lang ? 'true' : 'false'); });
-    var shot = $('shot'), img = shot.querySelector('img'), src = gone ? '' : photo(x.image_path);
+    var shot = $('shot'), img = shot.querySelector('img'), src = gone ? '' : p.photo && x.image_path === p.image_path ? p.photo : photo(x.image_path);
     if (src === broken) src = '';
     if (src && (!img || img.getAttribute('src') !== src)) { if (!img) { img = document.createElement('img'); shot.appendChild(img); } img.src = src; }
     if (img) {

@@ -6,11 +6,15 @@
   p/<id>/kk/index.html   product's photo and name in the link's preview, in Russian or in Kazakh
   p/<id>/og.jpg          that preview: the product in the window's light
   p/<id>/s.webp          the product alone, cut to its own edges: it stands on the shelves of the home page and of the catalogue
+  p/<id>/photo.webp      the same in full size: the product's page shows it, so it stands on its own shadow and not above it
   p/all.json             what those two pages know of the products and which server to ask for the prices of this minute
                          (teri.care's source: src/data/shop.ts reads it)
   p/wall.webp, wall-m    every product of the shop on a few ledges, by colour from white to blue: for a wide page and for a phone
   p/wall.json            where each of them stands on the wide one; p/wall.jpg is the same wall as the catalogue's preview
   p/sitemap.xml          the products' pages for search engines
+
+_build/photos/<id>.webp is a cleaner photo than the shop's one: it is taken instead while the shop still has the photo that
+_build/photos.json names for that product; once the shop gets another photo, the shop's own is shown again by itself.
 
 What it knows comes from the catalogue with the app's publishable key (what anybody may read); the price is asked by the page
 when it is opened, so nothing here gets old. Only what changed is written; a product the shop has no longer loses its folder
@@ -25,6 +29,7 @@ SITE = 'https://teri.care'
 # the shop's server and its publishable key stand once, in the script of a product's page (_build/kazakhstan.mjs changes them there)
 BASE, KEY = re.search(r"URL_ = '([^']+)', KEY = '([^']+)'", (ROOT / 'p/product.js').read_text()).groups()
 STATE = ROOT / '_build/products.json'
+CLEAN = ROOT / '_build/photos'
 STEP = {
     'ru': dict(cleanser_oil='гидрофильное масло', cleanser='для умывания', toner='тонер', serum='сыворотка', moisturizer='крем', eye_care='для кожи вокруг глаз', sunscreen='солнцезащитный крем', spot_care='точечный уход', mask='маска'),
     'kk': dict(cleanser_oil='гидрофильді май', cleanser='жуынуға арналған', toner='тонер', serum='сарысу', moisturizer='крем', eye_care='көз айналасына', sunscreen='күннен қорғайтын крем', spot_care='нүктелік күтім', mask='маска'),
@@ -128,14 +133,14 @@ def preview(im):
     return b.getvalue()
 
 
-def alone(im):
-    """the product without the empty space around it, 560 pixels at most: (webp, how wide it is for its height)"""
+def alone(im, most=560, quality=82):
+    """the product without the empty space around it, so many pixels at most: (webp, how wide it is for its height)"""
     im = im.convert('RGBA')
     im = im.crop(im.getchannel('A').point(lambda a: 255 if a > 12 else 0).getbbox() or (0, 0, *im.size))
-    k = min(1, 560 / im.height, 560 / im.width)
+    k = min(1, most / im.height, most / im.width)
     im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
     b = io.BytesIO()
-    im.save(b, 'WEBP', quality=82, alpha_quality=92, method=6)
+    im.save(b, 'WEBP', quality=quality, alpha_quality=92, method=6)
     return b.getvalue(), round(im.width / im.height, 3)
 
 
@@ -226,6 +231,7 @@ def main():
     tpl = (ROOT / '_build/product.html').read_text()
     version = hashlib.sha1(b''.join((ROOT / f).read_bytes() for f in ('g/gift.css', 'p/product.css', 'p/product.js'))).hexdigest()[:8]
     was = json.loads(STATE.read_text()) if STATE.exists() else {}
+    clean = json.loads((ROOT / '_build/photos.json').read_text()) if (ROOT / '_build/photos.json').exists() else {}
     now, n, pics, missing = {}, 0, 0, []
     # the way back to the shelves, while the site has its catalogue page
     back = '<a class="link back" id="back" href="/ru/catalog/">Каталог</a>\n  ' if (ROOT / 'catalog/index.html').exists() else ''
@@ -244,20 +250,29 @@ def main():
     assert len(items) > 20, 'the catalogue is suspiciously short: nothing is changed'
     for p in items:
         d = ROOT / 'p' / str(p['id'])
-        og, own = d / 'og.jpg', d / 's.webp'
+        og, own, full = d / 'og.jpg', d / 's.webp', d / 'photo.webp'
         src = was.get(str(p['id']), {})
         wide = src.get('wide')
-        if p['image_path'] and (every or not og.exists() or not own.exists() or not wide or src.get('path') != p['image_path']):
+        # which photo it is: the shop's own path, or that path and the mark of the cleaner one that stands in for it
+        path, ours = p['image_path'], CLEAN / f"{p['id']}.webp"
+        ours = ours if path and clean.get(str(p['id'])) == path and ours.exists() else None
+        if ours:
+            path += '#' + hashlib.sha1(ours.read_bytes()).hexdigest()[:8]
+        done = src.get('path')
+        if path and (every or not wide or done != path or not (og.exists() and own.exists() and full.exists())):
             try:
-                im = Image.open(io.BytesIO(get(photo(p['image_path']))))
-                if every or not og.exists() or src.get('path') != p['image_path']:
+                im = Image.open(ours or io.BytesIO(get(photo(path))))
+                if every or not og.exists() or done != path:
                     pics += write(og, preview(im))
                 cut, wide = alone(im)
-                pics += write(own, cut)
-            except Exception as e:  # a photo that does not load: the page without it, tried again the next night
+                pics += write(own, cut) + write(full, alone(im, 1200, 90)[0])
+                done = path
+            except Exception as e:  # a photo that does not load: the page asks the shop for it, tried again the next night
                 missing.append(f"{p['id']}: {e}")
         mark = hashlib.sha1(og.read_bytes()).hexdigest()[:8] if og.exists() else None
-        now[str(p['id'])] = {'path': p['image_path'] if mark else None, 'wide': wide if own.exists() else None}
+        now[str(p['id'])] = {'path': done if mark else None, 'wide': wide if own.exists() else None}
+        if path and done == path and full.exists():
+            p['photo'] = f"/p/{p['id']}/photo.webp?v={hashlib.sha1(full.read_bytes()).hexdigest()[:8]}"
         ml = f", {float(p['volume_ml']):g}\u00a0" if p['volume_ml'] else ''
         data = json.dumps(p, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
         for lang in ('ru', 'kk'):
@@ -265,7 +280,7 @@ def main():
             tail = '' if lang == 'ru' else 'kk/'
             # the same page in the other language, for search engines
             same = f'<link rel="canonical" href="{SITE}/p/{p["id"]}/{tail}">\n' + ''.join(f'<link rel="alternate" hreflang="{h}" href="{SITE}/p/{p["id"]}/{t}">\n' for h, t in (('ru', ''), ('kk', 'kk/')))
-            pic = f'<img src="{html.escape(photo(p["image_path"]))}" alt="{html.escape(p["brand"] + " " + name)}" fetchpriority="high">' if p['image_path'] else ''
+            pic = f'<img src="{html.escape(p.get("photo") or photo(p["image_path"]))}" alt="{html.escape(p["brand"] + " " + name)}" fetchpriority="high">' if p['image_path'] else ''
             n += page(f"p/{p['id']}/{tail}index.html", dict(
                 LANG=lang, TITLE=f"{p['brand']} {name}", DESC=DESC[lang], URL=f"{SITE}/p/{p['id']}/{tail}", ARG=f", app-argument=teri://product/{p['id']}",
                 IMAGE=f"{SITE}/p/{p['id']}/og.jpg?v={mark}" if mark else f'{SITE}/m/og-{lang}.jpg',
