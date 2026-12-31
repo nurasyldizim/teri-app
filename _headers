@@ -1,10 +1,53 @@
-# As on GitHub Pages: a page may be read from anywhere
+# What Cloudflare adds to the files. As on GitHub Pages: a page may be read from anywhere
 /*
   Access-Control-Allow-Origin: *
-# Files with a name of their own for every version: a browser keeps them for a week
+# Files with a name of their own for every version: a browser keeps them for a week.
+# Everything else it asks for again each time, so a change is seen at once
 /a/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=604800
 /m/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=604800
 /fonts/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+# Pages name their letters in the answer too, not only inside
+/
+  Content-Type: text/html; charset=utf-8
+/ru/
+  Content-Type: text/html; charset=utf-8
+/catalog/
+  Content-Type: text/html; charset=utf-8
+/ru/catalog/
+  Content-Type: text/html; charset=utf-8
+/support/
+  Content-Type: text/html; charset=utf-8
+/go/
+  Content-Type: text/html; charset=utf-8
+/i/
+  Content-Type: text/html; charset=utf-8
+/c/
+  Content-Type: text/html; charset=utf-8
+/g/
+  Content-Type: text/html; charset=utf-8
+/g/:lang/:for/
+  Content-Type: text/html; charset=utf-8
+/p/
+  Content-Type: text/html; charset=utf-8
+/p/:id/
+  Content-Type: text/html; charset=utf-8
+/p/:id/kk/
+  Content-Type: text/html; charset=utf-8
+/privacy
+  Content-Type: text/html; charset=utf-8
+/privacy.html
+  Content-Type: text/html; charset=utf-8
+/docs
+  Content-Type: text/html; charset=utf-8
+/docs.html
+  Content-Type: text/html; charset=utf-8
+/delete-account
+  Content-Type: text/html; charset=utf-8
+/delete-account.html
+  Content-Type: text/html; charset=utf-8
+# The trial address is not for search engines
+https://teri-care.dev-dizim-nurasyl.workers.dev/*
+  X-Robots-Tag: noindex
