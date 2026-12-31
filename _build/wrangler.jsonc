@@ -1,0 +1,14 @@
+{
+  // teri.care on Cloudflare: only files, no code of its own, so every visit is free (Workers Free, 31 Dec 2026).
+  // Cloudflare takes them from this repository after each push. What does not go out is in .assetsignore,
+  // how long browsers keep a file in _headers, addresses that end in .html in _redirects.
+  "name": "teri-care",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "..",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

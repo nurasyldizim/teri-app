@@ -1,0 +1,9 @@
+# lies in the repository, but is not the site
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+_build
+CNAME

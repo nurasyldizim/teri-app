@@ -1,0 +1,10 @@
+# As on GitHub Pages: a page may be read from anywhere
+/*
+  Access-Control-Allow-Origin: *
+# Files with a name of their own for every version: a browser keeps them for a week
+/a/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+/m/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=604800

@@ -1,0 +1,4 @@
+# The stores and the app keep these addresses with .html: they answer at once, without a hop to /privacy
+/privacy.html /privacy 200
+/docs.html /docs 200
+/delete-account.html /delete-account 200
