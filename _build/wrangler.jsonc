@@ -7,7 +7,7 @@
   // teri.care itself since 31 Dec 2026, 12:10. Take this line away and remove the route in Cloudflare (Workers & Pages, teri-care,
   // Domains), and the site is served by GitHub Pages again: the domain's records still lead there.
   "routes": [{ "pattern": "teri.care/*", "zone_name": "teri.care" }],
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
   "assets": {
     "directory": "..",

@@ -48,6 +48,3 @@
   Content-Type: text/html; charset=utf-8
 /delete-account.html
   Content-Type: text/html; charset=utf-8
-# The trial address is not for search engines
-https://teri-care.dev-dizim-nurasyl.workers.dev/*
-  X-Robots-Tag: noindex
